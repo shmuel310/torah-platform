@@ -48,8 +48,8 @@ function buildCmdTimeline() {
   } else if (cmdSortMode === 'polarity') {
     // ── Group by Positive (248) vs Negative (365) ──
     const groups = [
-      { id: 'pos', title: lang === 'zh' ? '積極誡命（當行之事）' : 'Positive Commandments (Mitzvot Aseh)', color: '#16A34A', count: 248, list: COMMANDMENTS.filter(c => c.type === 'positive') },
-      { id: 'neg', title: lang === 'zh' ? '消極禁令（禁止之事）' : 'Negative Commandments (Mitzvot Lo Ta\'aseh)', color: '#DC2626', count: 365, list: COMMANDMENTS.filter(c => c.type === 'negative') }
+      { id: 'pos', title: lang === 'zh' ? '積極誡命（當行之事）' : 'Positive Commandments (Mitzvot Aseh)', color: 'var(--pos-fg)', count: 248, list: COMMANDMENTS.filter(c => c.type === 'positive') },
+      { id: 'neg', title: lang === 'zh' ? '消極禁令（禁止之事）' : 'Negative Commandments (Mitzvot Lo Ta\'aseh)', color: 'var(--neg-fg)', count: 365, list: COMMANDMENTS.filter(c => c.type === 'negative') }
     ];
     groups.forEach((grp, idx) => {
       const partEl = document.createElement('div');
@@ -112,7 +112,7 @@ function renderCmdList(cmds, lang) {
   return cmds.map(c => {
     const title = lang === 'zh' ? (c.title_zh || c.title_en) : c.title_en;
     const ref = lang === 'zh' ? c.ref_zh : c.ref;
-    const typeColor = c.type === 'positive' ? '#16A34A' : '#DC2626';
+    const typeColor = c.type === 'positive' ? 'var(--pos-fg)' : 'var(--neg-fg)';
     const typeLabel = c.type === 'positive'
       ? (lang === 'zh' ? '當行 (248)' : 'Do')
       : (lang === 'zh' ? '不可 (365)' : 'Don\'t');
@@ -188,15 +188,15 @@ function buildNarTimeline() {
 
   // Group by periods
   const periods = [
-    { id: 'primeval', title_zh: '太古歷史（亞當至挪亞）', title_en: 'Primeval History (Genesis 1–11)', color: '#2B2B2B' },
-    { id: 'abraham', title_zh: '亞伯拉罕生平之約', title_en: 'Patriarch Abraham (Genesis 12–25)', color: '#4A5D73' },
-    { id: 'isaac_jacob', title_zh: '以撒與雅各生平', title_en: 'Isaac and Jacob (Genesis 25–36)', color: '#3E5064' },
-    { id: 'joseph', title_zh: '約瑟生平與以色列入埃及', title_en: 'Joseph in Egypt (Genesis 37–50)', color: '#5D7289' },
-    { id: 'exodus', title_zh: '出埃及與過紅海', title_en: 'The Exodus & Red Sea (Exodus 1–18)', color: '#934B43' },
-    { id: 'sinai', title_zh: '西奈山立約與建造會幕', title_en: 'Sinai Covenant & Tabernacle (Exodus 19–40)', color: '#7D3E37' },
-    { id: 'leviticus', title_zh: '利未記：祭司條例與聖潔生活', title_en: 'Leviticus: Offerings & Holiness (Leviticus 1–27)', color: '#C8A96A' },
-    { id: 'wilderness', title_zh: '曠野四十年流浪', title_en: 'Wilderness Wanderings (Numbers 1–36)', color: '#D6A84C' },
-    { id: 'deuteronomy', title_zh: '摩押平原重申律法與摩西離世', title_en: 'Plains of Moab & Moses\' Farewell (Deuteronomy 1–34)', color: '#526851' }
+    { id: 'primeval', title_zh: '太古歷史（亞當至挪亞）', title_en: 'Primeval History (Genesis 1–11)', color: 'var(--primary)' },
+    { id: 'abraham', title_zh: '亞伯拉罕生平之約', title_en: 'Patriarch Abraham (Genesis 12–25)', color: 'var(--gen)' },
+    { id: 'isaac_jacob', title_zh: '以撒與雅各生平', title_en: 'Isaac and Jacob (Genesis 25–36)', color: 'var(--gen)' },
+    { id: 'joseph', title_zh: '約瑟生平與以色列入埃及', title_en: 'Joseph in Egypt (Genesis 37–50)', color: 'var(--gen)' },
+    { id: 'exodus', title_zh: '出埃及與過紅海', title_en: 'The Exodus & Red Sea (Exodus 1–18)', color: 'var(--exo)' },
+    { id: 'sinai', title_zh: '西奈山立約與建造會幕', title_en: 'Sinai Covenant & Tabernacle (Exodus 19–40)', color: 'var(--exo)' },
+    { id: 'leviticus', title_zh: '利未記：祭司條例與聖潔生活', title_en: 'Leviticus: Offerings & Holiness (Leviticus 1–27)', color: 'var(--lev)' },
+    { id: 'wilderness', title_zh: '曠野四十年流浪', title_en: 'Wilderness Wanderings (Numbers 1–36)', color: 'var(--num)' },
+    { id: 'deuteronomy', title_zh: '摩押平原重申律法與摩西離世', title_en: 'Plains of Moab & Moses\' Farewell (Deuteronomy 1–34)', color: 'var(--deu)' }
   ];
 
   periods.forEach((p, idx) => {
@@ -233,7 +233,7 @@ function buildNarTimeline() {
             data-title="${(t + ' ' + (chars || '') + ' ' + (refs || '')).toLowerCase()}">
             <div class="snum">${ev.id}</div>
             <div class="stitle">${t}${refs ? `<div class="srefs">${refs}${chars ? ` · ${lang === 'zh' ? '人物: ' : 'People: '}${chars}` : ''}</div>` : ''}</div>
-            <span class="type-tag" style="background:#78716C20;color:#78716C">${lang === 'zh' ? (ev.type || '敘事') : 'Narrative'}</span>
+            <span class="type-tag" style="background:var(--surface);color:var(--muted)">${lang === 'zh' ? (ev.type || '敘事') : 'Narrative'}</span>
             ${allBadges(ev)}
           </div>`;
         }).join('')}

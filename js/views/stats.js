@@ -69,14 +69,14 @@ function buildStats() {
         <div class="stat-card">
           <h3>${lang === 'zh' ? '積極誡命 vs 消極禁令' : 'Positive vs Negative Commandments'}</h3>
           <div class="dist-row" style="margin-bottom:12px">
-            <span class="dist-label" style="color:#16A34A">${lang === 'zh' ? '積極（當行之事）' : 'Positive (Mitzvot Aseh)'}</span>
-            <div class="dist-bar-wrap"><div class="dist-bar" style="width:${pct(posCount)}%;background:#16A34A"></div></div>
-            <span class="dist-stat" style="color:#16A34A">${posCount} · ${pct(posCount)}%</span>
+            <span class="dist-label" style="color:var(--pos-fg)">${lang === 'zh' ? '積極（當行之事）' : 'Positive (Mitzvot Aseh)'}</span>
+            <div class="dist-bar-wrap"><div class="dist-bar" style="width:${pct(posCount)}%;background:var(--pos-fg)"></div></div>
+            <span class="dist-stat" style="color:var(--pos-fg)">${posCount} · ${pct(posCount)}%</span>
           </div>
           <div class="dist-row">
-            <span class="dist-label" style="color:#DC2626">${lang === 'zh' ? '消極（禁止之令）' : 'Negative (Mitzvot Lo Ta\'aseh)'}</span>
-            <div class="dist-bar-wrap"><div class="dist-bar" style="width:${pct(negCount)}%;background:#DC2626"></div></div>
-            <span class="dist-stat" style="color:#DC2626">${negCount} · ${pct(negCount)}%</span>
+            <span class="dist-label" style="color:var(--neg-fg)">${lang === 'zh' ? '消極（禁止之令）' : 'Negative (Mitzvot Lo Ta\'aseh)'}</span>
+            <div class="dist-bar-wrap"><div class="dist-bar" style="width:${pct(negCount)}%;background:var(--neg-fg)"></div></div>
+            <span class="dist-stat" style="color:var(--neg-fg)">${negCount} · ${pct(negCount)}%</span>
           </div>
           <p style="font-size:11px;color:var(--muted);margin-top:16px;line-height:1.6">
             ${lang === 'zh'

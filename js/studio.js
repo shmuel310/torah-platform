@@ -378,11 +378,15 @@ window.TorahStudio = (function () {
       btn.classList.toggle('active', isAct);
       btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
     });
-    const frame = document.getElementById('studyFrame');
-    if (frame && frame.getAttribute('src') !== cfg.src) {
-      frame.setAttribute('src', cfg.src);
-    } else {
-      syncStudyIframeState();
+    const mount = document.getElementById('studyMount');
+    if (mount) {
+      if (activeStudyId === 'jewish-calendar' && window.StudyJewishCalendar) {
+        window.StudyJewishCalendar.render(mount);
+      } else if (activeStudyId === 'patriarchs-lifespan' && window.StudyPatriarchsLifespan) {
+        window.StudyPatriarchsLifespan.render(mount);
+      } else if (activeStudyId === 'genesis-family' && window.StudyGenesisFamily) {
+        window.StudyGenesisFamily.render(mount);
+      }
     }
     renderStudyBridges(activeStudyId);
   }
@@ -740,8 +744,9 @@ window.TorahStudio = (function () {
           CommentaryReader.render(activeParashahId).then(() => {
             window.scrollTo({ top: scrollY, behavior: 'instant' });
           });
+        } else if (activeMode === 'studies') {
+          loadStudyModule(activeStudyId);
         }
-        syncStudyIframeState();
       });
     }
 

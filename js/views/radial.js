@@ -89,8 +89,8 @@ function buildTorahWheel() {
       </defs>
 
       <!-- Background guide circles -->
-      <circle cx="${CX}" cy="${CY}" r="${R_TICKS}" fill="none" stroke="#EAE6DC" stroke-width="1"/>
-      <circle cx="${CX}" cy="${CY}" r="${R_CAT}" fill="none" stroke="#EAE6DC" stroke-width="1"/>
+      <circle cx="${CX}" cy="${CY}" r="${R_TICKS}" fill="none" stroke="var(--border)" stroke-width="1"/>
+      <circle cx="${CX}" cy="${CY}" r="${R_CAT}" fill="none" stroke="var(--border)" stroke-width="1"/>
 
       <!-- 613 Commandment Rays -->
       <g id="radRaysGroup">
@@ -148,21 +148,21 @@ function buildTorahWheel() {
   // Dynamic Needle / Pointer Line & Tip
   svg += `
     <g id="radNeedleGroup" filter="url(#needleGlow)" pointer-events="none">
-      <line id="radNeedleLine" x1="${CX}" y1="${CY - R_INNER}" x2="${CX}" y2="${CY - R_TICKS - 6}" stroke="#C8A96A" stroke-width="3" stroke-linecap="round"/>
-      <circle id="radNeedleTip" cx="${CX}" cy="${CY - R_TICKS - 6}" r="4.5" fill="#C8A96A" stroke="white" stroke-width="1.5"/>
+      <line id="radNeedleLine" x1="${CX}" y1="${CY - R_INNER}" x2="${CX}" y2="${CY - R_TICKS - 6}" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+      <circle id="radNeedleTip" cx="${CX}" cy="${CY - R_TICKS - 6}" r="4.5" fill="var(--gold)" stroke="white" stroke-width="1.5"/>
     </g>
   `;
 
   // Center Circle (Clear & Readable Focal Hub)
   svg += `
     <g id="radCenterHub" style="cursor:pointer" title="${lang === 'zh' ? '點擊開啟經文詳情' : 'Click to view details'}">
-      <circle cx="${CX}" cy="${CY}" r="${R_INNER - 6}" fill="#FFFFFF" filter="url(#radShadow)" stroke="#EAE6DC" stroke-width="2.5"/>
-      <circle id="radCenterRing" cx="${CX}" cy="${CY}" r="${R_INNER - 10}" fill="none" stroke="#C8A96A" stroke-width="1.2" stroke-dasharray="3,3"/>
-      <text id="radCenterId" x="${CX}" y="${CY - 22}" text-anchor="middle" font-size="21" font-weight="800" fill="#2B2B2B">#1</text>
+      <circle cx="${CX}" cy="${CY}" r="${R_INNER - 6}" fill="var(--card)" filter="url(#radShadow)" stroke="var(--border)" stroke-width="2.5"/>
+      <circle id="radCenterRing" cx="${CX}" cy="${CY}" r="${R_INNER - 10}" fill="none" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <text id="radCenterId" x="${CX}" y="${CY - 22}" text-anchor="middle" font-size="21" font-weight="800" fill="var(--ink)">#1</text>
       <rect id="radCenterBookBg" x="${CX - 36}" y="${CY - 10}" width="72" height="18" rx="9" fill="#4A5D73"/>
       <text id="radCenterBookText" x="${CX}" y="${CY + 3}" text-anchor="middle" font-size="10.5" font-weight="700" fill="white">創世記</text>
-      <text id="radCenterType" x="${CX}" y="${CY + 22}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#78716C">✓ 當行 Positive</text>
-      <text id="radCenterAction" x="${CX}" y="${CY + 38}" text-anchor="middle" font-size="9" fill="#A8A29E">${lang === 'zh' ? '點擊查看詳情 ↗' : 'Click for Details ↗'}</text>
+      <text id="radCenterType" x="${CX}" y="${CY + 22}" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--muted)">✓ 當行 Positive</text>
+      <text id="radCenterAction" x="${CX}" y="${CY + 38}" text-anchor="middle" font-size="9" fill="var(--muted)">${lang === 'zh' ? '點擊查看詳情 ↗' : 'Click for Details ↗'}</text>
     </g>
   `;
 

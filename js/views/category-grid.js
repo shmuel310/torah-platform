@@ -49,7 +49,7 @@ function buildCategoryGrid() {
                      data-cat="${cat.id}" data-book="${k}" title="${catTitle} × ${bkName}: ${countLabel}">
                   ${count}
                 </div>
-              ` : `<span style="color:#D4CFC8;font-size:10px">-</span>`}
+              ` : `<span style="color:var(--ink-faint);font-size:10px">-</span>`}
             </td>
           `;
         }).join('')}
@@ -60,7 +60,7 @@ function buildCategoryGrid() {
 
   // Footer Row with Book Totals
   html += `
-      <tr style="background:#F5F3EE;font-weight:700">
+      <tr style="background:var(--surface);font-weight:700">
         <td>${lang === 'zh' ? '各卷書總計' : 'Book Totals'}</td>
         ${BOOK_KEYS.map(k => {
           const bTotal = COMMANDMENTS.filter(c => c.books && c.books[k]).length;
@@ -112,12 +112,12 @@ function showCategoryBookDetail(catId, bookKey) {
         const title = lang === 'zh' ? (c.title_zh || c.title_en) : c.title_en;
         const ref = lang === 'zh' ? c.ref_zh : c.ref;
         const pName = lang === 'zh' ? (c.parashah_zh || c.parashah) : (c.parashah || c.parashah_zh);
-        const typeColor = c.type === 'positive' ? '#16A34A' : '#DC2626';
+        const typeColor = c.type === 'positive' ? 'var(--pos-fg)' : 'var(--neg-fg)';
         const typeLabel = c.type === 'positive' ? (lang === 'zh' ? '當行' : 'Do') : (lang === 'zh' ? '不可' : 'Don\'t');
 
         return `
           <div class="cg-cmd-card" data-id="${c.id}" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .15s">
-            <span style="font-size:10px;font-weight:700;color:#9CA3AF;width:26px">#${c.id}</span>
+            <span style="font-size:10px;font-weight:700;color:var(--muted);width:26px">#${c.id}</span>
             <span style="font-size:8px;padding:1px 5px;border-radius:3px;background:${typeColor}20;color:${typeColor};font-weight:700">${typeLabel}</span>
             <div style="flex:1;min-width:0">
               <div style="font-size:11.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${title}</div>

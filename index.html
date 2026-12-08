@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="css/studio.css" />
   <link rel="stylesheet" href="css/commentary.css" />
   <link rel="stylesheet" href="css/explorer.css" />
+  <link rel="stylesheet" href="css/studies.css" />
 </head>
 <body data-mode="overview">
   <a href="#mainContentAnchor" class="skip-link" data-zh="跳至主要內容" data-en="Skip to main content">跳至主要內容</a>
@@ -179,7 +180,7 @@
             <button type="button" class="book-pill" data-book="Exo" data-zh="出" data-en="Exo">出</button>
             <button type="button" class="book-pill" data-book="Lev" data-zh="利" data-en="Lev">利</button>
             <button type="button" class="book-pill" data-book="Num" data-zh="民" data-en="Num">民</button>
-            <button type="button" class="book-pill" data-book="Deu" data-zh="申" data-en="申">申</button>
+            <button type="button" class="book-pill" data-book="Deu" data-zh="申" data-en="Deu">申</button>
           </div>
         </div>
         <div id="parashahListScroll" class="parashah-list-scroll"></div>
@@ -439,7 +440,7 @@
       </div>
       <div id="studyBridgeGroup" class="study-bridge-group"></div>
     </div>
-    <iframe id="studyFrame" class="study-frame" title="Interactive Torah Study Module"></iframe>
+    <div id="studyMount"></div>
   </main>
 
   <!-- ══ MOBILE BOTTOM NAVIGATION BAR (< 1024px) ══ -->
@@ -511,6 +512,10 @@
   <script src="js/interlinear.js"></script>
   <script src="js/exegesis-drawer.js"></script>
   <script src="js/commentary-reader.js"></script>
+  <script src="data/genesis-family-data.js"></script>
+  <script src="js/studies/jewish-calendar.js"></script>
+  <script src="js/studies/patriarchs-lifespan.js"></script>
+  <script src="js/studies/genesis-family.js"></script>
   <script src="js/studio.js"></script>
 </body>
 </html>
