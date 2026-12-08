@@ -1545,5 +1545,68 @@ document.addEventListener('keydown', function(e) {
   }
 });
 </script>
+
+<style id="torah-studio-harmonizer">
+  :root {
+    --studio-bg: #F6F4EE;
+    --studio-card: #FFFFFF;
+    --studio-ink: #1C1917;
+    --studio-muted: #57534E;
+    --studio-border: #E3DDD0;
+  }
+  html, body {
+    background-color: var(--studio-bg) !important;
+    color: var(--studio-ink);
+    max-width: 100%;
+    overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+  html[data-theme="dark"] {
+    --studio-bg: #141210;
+    --studio-card: #1E1B18;
+    --studio-ink: #F5F1E8;
+    --studio-muted: #A8A095;
+    --studio-border: #332E29;
+  }
+  html[data-theme="dark"], html[data-theme="dark"] body {
+    background-color: #141210 !important;
+    color: #F5F1E8 !important;
+  }
+  html[data-theme="dark"] h1, html[data-theme="dark"] h2, html[data-theme="dark"] h3, html[data-theme="dark"] h4 {
+    color: #F5F1E8 !important;
+  }
+  html[data-theme="dark"] .card, html[data-theme="dark"] .detail-box, html[data-theme="dark"] .bg-white,
+  html[data-theme="dark"] .bg-slate-50, html[data-theme="dark"] .panel, html[data-theme="dark"] .info-box {
+    background-color: #1E1B18 !important;
+    color: #F5F1E8 !important;
+    border-color: #332E29 !important;
+  }
+  html[data-theme="dark"] p, html[data-theme="dark"] li, html[data-theme="dark"] td, html[data-theme="dark"] th {
+    color: #D6CFC4;
+    border-color: #332E29;
+  }
+  @media (max-width: 768px) {
+    body { padding: 14px 12px 32px !important; }
+    svg { max-width: 100% !important; height: auto !important; }
+    table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  }
+</style>
+<script>
+// Torah Studio unified theme, language & keyboard bridge
+(function() {
+  window.addEventListener('message', function(e) {
+    if (!e.data || e.data.type !== 'STUDIO_SYNC_STATE') return;
+    if (e.data.theme) {
+      document.documentElement.setAttribute('data-theme', e.data.theme);
+    }
+    if (e.data.lang) {
+      document.documentElement.lang = e.data.lang === 'en' ? 'en' : 'zh-Hant';
+    }
+  });
+  try {
+    window.parent.postMessage({ type: 'STUDIO_REQUEST_STATE' }, '*');
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>

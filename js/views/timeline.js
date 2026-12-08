@@ -227,7 +227,7 @@ function buildNarTimeline() {
           const hasNum = ev.books && ev.books.Num ? '1' : '0';
           const hasDeu = ev.books && ev.books.Deu ? '1' : '0';
 
-          return `<div class="si" id="nar${ev.id}"
+          return `<div class="si" id="nar${ev.id}" data-nar-id="${ev.id}"
             data-gen="${hasGen}" data-exo="${hasExo}" data-lev="${hasLev}"
             data-num="${hasNum}" data-deu="${hasDeu}"
             data-title="${(t + ' ' + (chars || '') + ' ' + (refs || '')).toLowerCase()}">
@@ -238,6 +238,14 @@ function buildNarTimeline() {
           </div>`;
         }).join('')}
       </div>`;
+
+    partEl.querySelectorAll('.si[data-nar-id]').forEach(row => {
+      row.addEventListener('click', () => {
+        if (window.ExegesisDrawer && row.dataset.narId) {
+          window.ExegesisDrawer.openForNarrative(row.dataset.narId);
+        }
+      });
+    });
 
     setupCollapse(partEl);
     main.appendChild(partEl);

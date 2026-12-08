@@ -93,10 +93,11 @@ function buildReadingPlan() {
         <div class="rp-cb ${isDone ? 'checked' : ''}" title="${cbTooltip}"></div>
         <div class="rp-num">${p.id}</div>
         <div class="rp-info">
-          <div class="rp-name">${title}</div>
+          <div class="rp-name" role="button" tabindex="0">${title}</div>
           <div class="rp-sub">${range} · <span style="color:var(--text);font-weight:600">${countLabel}</span></div>
         </div>
-        ${p.count > 0 ? `<button class="rp-tag" style="cursor:pointer" title="${btnTooltip}">${btnViewText}</button>` : ''}
+        <button type="button" class="rp-open-comm-btn" data-open-pid="${p.id}">${lang === 'zh' ? '釋經 →' : 'Commentary →'}</button>
+        ${p.count > 0 ? `<button type="button" class="rp-tag" style="cursor:pointer" title="${btnTooltip}">${btnViewText}</button>` : ''}
       `;
 
       // Checkbox handler
@@ -114,7 +115,29 @@ function buildReadingPlan() {
         }
         saveCompleted(next);
         updateProgress(next.length, total);
+        if (window.TorahStudio && window.TorahStudio.syncProgressUI) {
+          const pill = document.getElementById('studioProgressPill');
+          if (pill) {
+            const txt = pill.querySelector('.progress-text');
+            if (txt) txt.textContent = `${next.length}/${total}`;
+          }
+        }
       });
+
+      // Open Commentary on title or button click
+      const openComm = () => {
+        if (window.TorahStudio && window.TorahStudio.openCommentary) {
+          window.TorahStudio.openCommentary(p.id);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+      const nameEl = card.querySelector('.rp-name');
+      if (nameEl) {
+        nameEl.addEventListener('click', openComm);
+        nameEl.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openComm(); } });
+      }
+      const commBtn = card.querySelector('.rp-open-comm-btn');
+      if (commBtn) commBtn.addEventListener('click', (e) => { e.stopPropagation(); openComm(); });
 
       // Expand commandments button
       const tagBtn = card.querySelector('.rp-tag');

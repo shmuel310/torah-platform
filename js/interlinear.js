@@ -1,15 +1,58 @@
 // ============================================================================
-// INTERLINEAR.JS — Shared Hebrew/JPS/CUV Renderer + Smart Floating Tooltip
+// INTERLINEAR.JS — Shared Hebrew/JPS/CUV Renderer + Desktop/Touch Inspector
 // ============================================================================
 
 window.InterlinearUI = (function () {
   let tooltipEl = null;
+  let morphBarEl = null;
+  let morphContentEl = null;
+  let activeWordEl = null;
+
+  function isTouchLike() {
+    return window.matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth < 768;
+  }
+
+  function clearActiveWord() {
+    if (activeWordEl) {
+      activeWordEl.classList.remove('active-word');
+      activeWordEl = null;
+    }
+  }
+
+  function showMorphBar(hw) {
+    const tip = hw.getAttribute('data-tip');
+    if (!tip || !morphBarEl || !morphContentEl) return;
+    clearActiveWord();
+    activeWordEl = hw;
+    hw.classList.add('active-word');
+    morphContentEl.textContent = tip;
+    morphBarEl.classList.add('visible');
+  }
+
+  function hideMorphBar() {
+    clearActiveWord();
+    if (morphBarEl) morphBarEl.classList.remove('visible');
+  }
 
   function initTooltip() {
     if (tooltipEl) return;
     tooltipEl = document.createElement('div');
     tooltipEl.className = 'he-tooltip';
+    tooltipEl.setAttribute('role', 'tooltip');
     document.body.appendChild(tooltipEl);
+
+    morphBarEl = document.createElement('div');
+    morphBarEl.id = 'heMorphBar';
+    morphBarEl.className = 'he-morph-bar';
+    morphBarEl.setAttribute('role', 'status');
+    morphBarEl.setAttribute('aria-live', 'polite');
+    morphBarEl.innerHTML = `
+      <div class="he-morph-content" id="heMorphContent"></div>
+      <button type="button" class="he-morph-close" aria-label="Close morphology inspector">&times;</button>
+    `;
+    document.body.appendChild(morphBarEl);
+    morphContentEl = morphBarEl.querySelector('#heMorphContent');
+    morphBarEl.querySelector('.he-morph-close').addEventListener('click', hideMorphBar);
 
     function showTip(hw, clientX, clientY) {
       const tip = hw.getAttribute('data-tip');
@@ -37,25 +80,43 @@ window.InterlinearUI = (function () {
     }
 
     document.addEventListener('mouseover', (e) => {
+      if (isTouchLike()) return;
       const hw = e.target.closest('.hw');
       if (hw) showTip(hw, e.clientX, e.clientY);
     });
+
     document.addEventListener('mousemove', (e) => {
+      if (isTouchLike()) return;
       const hw = e.target.closest('.hw');
       if (hw && tooltipEl.classList.contains('visible')) {
         showTip(hw, e.clientX, e.clientY);
       }
     });
+
     document.addEventListener('mouseout', (e) => {
       if (e.target.closest('.hw')) hideTip();
     });
+
     document.addEventListener('click', (e) => {
       const hw = e.target.closest('.hw');
       if (hw) {
-        const r = hw.getBoundingClientRect();
-        showTip(hw, r.left + r.width / 2, r.top);
-      } else {
+        if (isTouchLike()) {
+          hideTip();
+          showMorphBar(hw);
+        } else {
+          const r = hw.getBoundingClientRect();
+          showTip(hw, r.left + r.width / 2, r.top);
+        }
+      } else if (!e.target.closest('#heMorphBar')) {
         hideTip();
+        hideMorphBar();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        hideTip();
+        hideMorphBar();
       }
     });
   }
@@ -75,18 +136,19 @@ window.InterlinearUI = (function () {
 
     const badgesHtml = [];
     if (cmdIds.length && typeof COMMANDMENTS !== 'undefined') {
-      for (const cid of cmdIds.slice(0, 4)) {
+      const limit = opts.compact ? 3 : 4;
+      for (const cid of cmdIds.slice(0, limit)) {
         const c = COMMANDMENTS.find(x => x.id === cid);
         if (!c) continue;
         const polClass = c.polarity === 'P' ? 'pos' : 'neg';
         const label = lang === 'zh' ? c.title_zh : c.title_en;
         const shortLabel = label.length > 22 ? label.slice(0, 22) + '…' : label;
         badgesHtml.push(
-          `<button class="mitzvah-pill ${polClass}" data-open-cmd="${cid}" title="${escapeHtml(label)}">${c.polarity}#${cid} · ${escapeHtml(shortLabel)}</button>`
+          `<button type="button" class="mitzvah-pill ${polClass}" data-open-cmd="${cid}" title="${escapeHtml(label)}">${c.polarity}#${cid} · ${escapeHtml(shortLabel)}</button>`
         );
       }
-      if (cmdIds.length > 4) {
-        badgesHtml.push(`<span class="il-vkey">+${cmdIds.length - 4}</span>`);
+      if (cmdIds.length > limit) {
+        badgesHtml.push(`<span class="il-vkey">+${cmdIds.length - limit}</span>`);
       }
     }
 
@@ -96,13 +158,14 @@ window.InterlinearUI = (function () {
         if (!n) continue;
         const label = lang === 'zh' ? n.title_zh : n.title_en;
         badgesHtml.push(
-          `<button class="nar-pill" data-open-nar="${nid}">${escapeHtml(label)}</button>`
+          `<button type="button" class="nar-pill" data-open-nar="${nid}">${escapeHtml(label)}</button>`
         );
       }
     }
 
+    const cuvLabel = lang === 'zh' ? '和合本' : 'CUV';
     const cuvBlock = verse.cuv
-      ? `<p class="il-cuv-line"><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-right:6px;">和合本</span>${escapeHtml(verse.cuv)}</p>`
+      ? `<p class="il-cuv-line"><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-right:6px;">${cuvLabel}</span>${escapeHtml(verse.cuv)}</p>`
       : '';
     const noteBlock = verse.note
       ? `<p class="il-note-line">${escapeHtml(verse.note)}</p>`
@@ -122,5 +185,5 @@ window.InterlinearUI = (function () {
     `;
   }
 
-  return { initTooltip, renderVerseRow };
+  return { initTooltip, renderVerseRow, hideMorphBar };
 })();

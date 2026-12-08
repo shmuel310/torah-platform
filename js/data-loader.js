@@ -1,5 +1,5 @@
 // ============================================================================
-// DATA-LOADER.JS — Lazy-Loading Shard Cache & Cross-Index Service
+// DATA-LOADER.JS — Lazy-Loading Shard Cache, Cross-Index & Study Bridges
 // ============================================================================
 
 window.TorahData = (function () {
@@ -39,6 +39,9 @@ window.TorahData = (function () {
     }).then(data => {
       parashahCache.set(id, data);
       return data;
+    }).catch(err => {
+      parashahCache.delete(id);
+      throw err;
     });
     parashahCache.set(id, p);
     return p;
@@ -49,7 +52,6 @@ window.TorahData = (function () {
     for (const part of pdata.parts) {
       const idx = part.verses.findIndex(v => v.key === verseKey);
       if (idx !== -1) {
-        // Find matching exposition blocks
         const matchingExpo = part.exposition.filter(ex =>
           (ex.verseKeys && ex.verseKeys.includes(verseKey))
         );
@@ -83,11 +85,42 @@ window.TorahData = (function () {
     return null;
   }
 
+  // Contextual mapping from Parashah ID to relevant Interactive Study Modules
+  function getRelatedStudiesForParashah(pid) {
+    const id = Number(pid);
+    const out = [];
+    if (id === 1 || id === 2) {
+      out.push({ id: 'patriarchs-lifespan', title_zh: '始祖壽命世代圖', title_en: 'Patriarchs Lifespan' });
+    }
+    if (id >= 3 && id <= 12) {
+      out.push({ id: 'genesis-family', title_zh: '創世記家族動力學', title_en: 'Genesis Family Dynamics' });
+    }
+    if ([15, 21, 31, 41, 47].includes(id)) {
+      out.push({ id: 'jewish-calendar', title_zh: '猶太節期與農業循環', title_en: 'Jewish Calendar & Cycle' });
+    }
+    return out;
+  }
+
+  // Collect all unique narrative IDs referenced in a Parashah
+  function getNarrativesForParashah(pid, crossIndex) {
+    if (!crossIndex || !crossIndex.narToParashah) return [];
+    const target = Number(pid);
+    const ids = [];
+    for (const [nid, info] of Object.entries(crossIndex.narToParashah)) {
+      if (info && Number(info.parashahId) === target) {
+        ids.push(nid);
+      }
+    }
+    return ids;
+  }
+
   return {
     loadCrossIndex,
     loadSearchIndex,
     loadParashah,
     findVerseInParashah,
-    parseQuickVerseQuery
+    parseQuickVerseQuery,
+    getRelatedStudiesForParashah,
+    getNarrativesForParashah
   };
 })();

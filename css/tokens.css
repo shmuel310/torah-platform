@@ -1,72 +1,301 @@
 /* ==========================================================================
-   UNIFIED TORAH STUDY PLATFORM — DESIGN TOKENS
-   Bridges torah-explorer (#F5F3EE + 5-book palette) & torah-commentary (#FAFAF9 archival paper)
+   TORAH STUDIO — UNIFIED DESIGN TOKENS (UI/UX Pro Max: Archival Scriptorium)
+   Light Archival Parchment + Dark Scriptorium Mode | WCAG AA Verified (>=4.5:1)
    ========================================================================== */
 
 :root {
-  /* Surface Hierarchy */
-  --bg: #F5F3EE;
-  --bg-canvas: #F5F3EE;
-  --paper: #FAFAF9;
-  --surface: #F4F4F5;
+  color-scheme: light;
+
+  /* ── Surface Hierarchy (Light Archival Parchment) ── */
+  --bg: #F6F4EE;
+  --bg-canvas: #F6F4EE;
+  --bg-subtle: #EFECE4;
+  --paper: #FAF9F5;
+  --surface: #F2EFE8;
   --card: #FFFFFF;
-  --border: #E6E1D6;
-  --hair: #E4E4E7;
-  --hair-strong: #27272A;
+  --card-hover: #FCFBF8;
+  --border: #E3DDD0;
+  --hair: #EAE5DA;
+  --hair-strong: #292524;
 
-  /* Typography & Ink */
-  --ink: #18181B;
-  --text: #2B2B2B;
-  --ink2: #3F3F46;
-  --muted: #78716C;
-  --mute: #52525B;
+  /* ── Ink & Typography Contrast (WCAG AA >= 4.5:1) ── */
+  --ink: #1C1917;
+  --text: #1C1917;
+  --ink2: #44403C;
+  --muted: #57534E;
+  --mute: #57534E;
+  --ink-faint: #78716C;
 
-  /* 5-Book Semantic Palette (from Torah Explorer) */
-  --gen: #4A5D73;
-  --gen-light: #E8ECF1;
-  --exo: #934B43;
-  --exo-light: #F7ECEB;
-  --lev: #B5924C;
-  --lev-light: #FAF4E8;
-  --num: #C89634;
-  --num-light: #FAF3E5;
-  --deu: #526851;
-  --deu-light: #EEF2EE;
+  /* ── Interactive Brand & Focus ── */
+  --primary: #292524;
+  --on-primary: #FAF9F5;
+  --ring: #9A3412;
+  --ring-soft: rgba(154, 52, 18, 0.18);
+
+  /* ── 5-Book Semantic Palette (Contrast-Tuned) ── */
+  --gen: #3B536B;
+  --gen-light: #E8EEF4;
+  --gen-border: #C3D0DE;
+  --exo: #9B3D35;
+  --exo-light: #F9ECEA;
+  --exo-border: #E5C1BD;
+  --lev: #967026;
+  --lev-light: #FBF4E4;
+  --lev-border: #E6D2A8;
+  --num: #A8761E;
+  --num-light: #FBF2E1;
+  --num-border: #E5CFA3;
+  --deu: #3E5C42;
+  --deu-light: #EAF1EB;
+  --deu-border: #BDD2C0;
+
+  /* Legacy aliases for explorer views */
+  --gold: #A8843E;
+  --charcoal: #1C1917;
+  --slate: #3B536B;
+  --ivory: #EAE5DA;
+  --amber: #B07D22;
+
+  /* Polarity Semantic Colors */
+  --pos-fg: #166534;
+  --pos-bg: #E8F5EC;
+  --pos-border: #B6DEC3;
+  --neg-fg: #991B1B;
+  --neg-bg: #FCECEB;
+  --neg-border: #EBC0BC;
 
   /* Active Book Accent (dynamically updated by JS) */
-  --book-accent: #9A3412;
-  --book-accent-soft: #F7ECEB;
-  --accent: #9A3412;
+  --book-accent: #9B3D35;
+  --book-accent-soft: #F9ECEA;
+  --accent: #9B3D35;
   --accent-text: #7C2D12;
 
-  /* 5 Hebrew Grammar Highlight Tokens (from Torah Commentary) */
+  /* ── 5 Hebrew Discourse Grammar Highlight Tokens ── */
   --c-way-bg: #FEF3C7;
-  --c-way-fg: #92400E;
+  --c-way-fg: #78350F;
   --c-disj-bg: #E0F2FE;
-  --c-disj-fg: #075985;
+  --c-disj-fg: #0C4A6E;
   --c-vol-bg: #FCE7F3;
-  --c-vol-fg: #9D174D;
+  --c-vol-fg: #831843;
   --c-stem-bg: #DCFCE7;
-  --c-stem-fg: #166534;
+  --c-stem-fg: #14532D;
   --c-clue-bg: #F3E8FF;
-  --c-clue-fg: #6B21A8;
+  --c-clue-fg: #581C87;
 
-  /* Typography Stacks */
+  /* ── Typography Stacks ── */
   --font-display: 'Fraunces', 'Noto Serif TC', Georgia, serif;
-  --font-body: 'Outfit', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Cardo', 'Noto Serif TC', Georgia, serif;
-  --font-he: 'Noto Serif Hebrew', 'Frank Ruhl Libre', 'Ezra SIL', serif;
+  --font-serif: 'Crimson Pro', 'Cardo', 'Noto Serif TC', Georgia, serif;
+  --font-body: 'Outfit', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'PingFang TC', sans-serif;
+  --font-he: 'Noto Serif Hebrew', 'SBL Hebrew', 'Frank Ruhl Libre', 'Ezra SIL', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Radii & Elevations */
+  /* Dynamic Reading Scale */
+  --read-scale: 1;
+
+  /* ── Spacing Scale (4/8px Rhythm) ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Radii & Elevations ── */
+  --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 14px;
-  --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.06);
-  --shadow-md: 0 8px 24px rgba(24, 24, 27, 0.10);
-  --shadow-lg: 0 20px 50px rgba(24, 24, 27, 0.18);
+  --radius-xl: 18px;
+  --radius-pill: 999px;
 
-  /* Layout Dimensions */
+  --shadow-xs: 0 1px 2px rgba(28, 25, 23, 0.05);
+  --shadow-sm: 0 2px 6px rgba(28, 25, 23, 0.06);
+  --shadow-md: 0 8px 24px rgba(28, 25, 23, 0.09);
+  --shadow-lg: 0 20px 50px rgba(28, 25, 23, 0.18);
+
+  /* ── Motion Tokens ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-med: 220ms;
+  --dur-slow: 320ms;
+
+  /* ── Z-Index Layers ── */
+  --z-sticky: 100;
+  --z-header: 200;
+  --z-bottom-nav: 220;
+  --z-popover: 300;
+  --z-drawer-backdrop: 400;
+  --z-drawer: 410;
+  --z-modal: 500;
+  --z-tooltip: 600;
+
+  /* ── Layout Dimensions ── */
   --studio-bar-h: 56px;
-  --drawer-w: 540px;
+  --bottom-nav-h: 62px;
+  --drawer-w: 560px;
+  --sidebar-w: 288px;
+  --container-max: 1240px;
+}
+
+/* ==========================================================================
+   DARK SCRIPTORIUM MODE (Warm Obsidian Walnut — Zero Pure Black Smear)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #141210;
+  --bg-canvas: #141210;
+  --bg-subtle: #1C1916;
+  --paper: #171412;
+  --surface: #221E1B;
+  --card: #1E1B18;
+  --card-hover: #26221E;
+  --border: #332E29;
+  --hair: #2A2521;
+  --hair-strong: #D6CFC4;
+
+  --ink: #F5F1E8;
+  --text: #F5F1E8;
+  --ink2: #D6CFC4;
+  --muted: #A8A095;
+  --mute: #A8A095;
+  --ink-faint: #877F75;
+
+  --primary: #F5F1E8;
+  --on-primary: #141210;
+  --ring: #E2A96B;
+  --ring-soft: rgba(226, 169, 107, 0.25);
+
+  /* 5-Book Semantic Palette (Luminous on Dark) */
+  --gen: #7EA3C4;
+  --gen-light: rgba(126, 163, 196, 0.16);
+  --gen-border: rgba(126, 163, 196, 0.36);
+  --exo: #DF8278;
+  --exo-light: rgba(223, 130, 120, 0.16);
+  --exo-border: rgba(223, 130, 120, 0.36);
+  --lev: #DFB968;
+  --lev-light: rgba(223, 185, 104, 0.16);
+  --lev-border: rgba(223, 185, 104, 0.36);
+  --num: #E5B95C;
+  --num-light: rgba(229, 185, 92, 0.16);
+  --num-border: rgba(229, 185, 92, 0.36);
+  --deu: #7EB184;
+  --deu-light: rgba(126, 177, 132, 0.16);
+  --deu-border: rgba(126, 177, 132, 0.36);
+
+  --gold: #DFB968;
+  --charcoal: #F5F1E8;
+  --slate: #7EA3C4;
+  --ivory: #2E2924;
+  --amber: #E5B95C;
+
+  --pos-fg: #6EE7B7;
+  --pos-bg: rgba(16, 185, 129, 0.14);
+  --pos-border: rgba(110, 231, 183, 0.32);
+  --neg-fg: #FCA5A5;
+  --neg-bg: rgba(239, 68, 68, 0.14);
+  --neg-border: rgba(252, 165, 165, 0.32);
+
+  --book-accent: #DF8278;
+  --book-accent-soft: rgba(223, 130, 120, 0.16);
+  --accent: #DF8278;
+  --accent-text: #F2A8A0;
+
+  /* 5 Hebrew Grammar Highlights (Dark Mode Tuned) */
+  --c-way-bg: rgba(245, 158, 11, 0.22);
+  --c-way-fg: #FDE68A;
+  --c-disj-bg: rgba(56, 189, 248, 0.20);
+  --c-disj-fg: #BAE6FD;
+  --c-vol-bg: rgba(244, 114, 182, 0.20);
+  --c-vol-fg: #FBCFE8;
+  --c-stem-bg: rgba(74, 222, 128, 0.18);
+  --c-stem-fg: #BBF7D0;
+  --c-clue-bg: rgba(192, 132, 252, 0.22);
+  --c-clue-fg: #E9D5FF;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.65);
+}
+
+/* ── Global Reset & Accessibility Primitives ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Visible Keyboard Focus Rings (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2.5px solid var(--ring);
+  outline-offset: 2px;
+}
+
+button, a, select, input {
+  touch-action: manipulation;
+}
+
+button {
+  font-family: inherit;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  background: var(--primary);
+  color: var(--on-primary);
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top var(--dur-fast) var(--ease-out);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
