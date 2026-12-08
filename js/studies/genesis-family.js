@@ -43,6 +43,14 @@ window.StudyGenesisFamily = (function () {
   let activeSubsystem = 'all';
   let activeTheoryKey = null;
 
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
   function parseGenesisVerseKey(refStr) {
     const m = String(refStr || '').match(/(\d+)\s*[:：]\s*(\d+)/);
     return m ? `GEN:${Number(m[1])}:${Number(m[2])}` : 'GEN:12:1';
@@ -60,6 +68,19 @@ window.StudyGenesisFamily = (function () {
     return true;
   }
 
+  function formatAnalysisBlock(analysis, lang) {
+    if (!analysis) return '';
+    if (typeof analysis === 'string') return `<p>${escapeHtml(analysis)}</p>`;
+    const parts = [];
+    if (analysis.plot) {
+      parts.push(`<div class="gf-ana-item"><strong>${lang === 'zh' ? '敘事情境與行為：' : 'Narrative Context: '}</strong>${escapeHtml(analysis.plot)}</div>`);
+    }
+    if (analysis.dynamics) {
+      parts.push(`<div class="gf-ana-item"><strong>${lang === 'zh' ? '家庭系統動力學剖析：' : 'Family Systems Dynamics: '}</strong>${escapeHtml(analysis.dynamics)}</div>`);
+    }
+    return parts.join('');
+  }
+
   function render(mountEl) {
     if (!mountEl || !window.GENESIS_FAMILY_DATA) return;
     const { familyData, theoryDatabase } = window.GENESIS_FAMILY_DATA;
@@ -67,7 +88,6 @@ window.StudyGenesisFamily = (function () {
     const node = familyData.nodes[activeNodeId] || familyData.nodes.jacob;
     const enMeta = EN_NAMES[node.id] || { name: node.id, label: '' };
 
-    // Group nodes by generation (1..5) for clean, responsive, unified Archival tree cards
     const gens = [1, 2, 3, 4, 5];
     const genTitles = {
       1: { zh: '第一代 · 立約起點', en: 'Gen 1 · Founding Covenant' },
@@ -101,50 +121,50 @@ window.StudyGenesisFamily = (function () {
       `;
     }).join('');
 
-    // Gather units involving this node
     const units = Object.values(familyData.units).filter(u =>
       Array.isArray(u.characters) && u.characters.includes(activeNodeId)
     );
 
     const theorySet = new Set();
     units.forEach(u => {
-      if (u.theory) {
+      if (Array.isArray(u.theory)) {
+        u.theory.forEach(t => { if (t) theorySet.add(String(t).trim()); });
+      } else if (typeof u.theory === 'string') {
         u.theory.split(/[、,\/]/).map(s => s.trim()).filter(Boolean).forEach(t => theorySet.add(t));
       }
     });
 
     const theoryBadgesHtml = Array.from(theorySet).map(t => `
-      <button type="button" class="comm-stat-chip gf-theory-btn" data-theory="${t}">${t}</button>
+      <button type="button" class="comm-stat-chip gf-theory-btn ${activeTheoryKey === t ? 'active' : ''}" data-theory="${escapeHtml(t)}">${escapeHtml(t)}</button>
     `).join('');
 
     const unitsHtml = units.length
       ? units.map(u => {
           const vk = parseGenesisVerseKey(u.scripture);
-          const analysis = (u.analyses && (u.analyses[activeNodeId] || Object.values(u.analyses)[0])) || '';
+          const analysis = (u.analyses && (u.analyses[activeNodeId] || Object.values(u.analyses)[0])) || null;
           if (activeSubTab === 'events') {
             return `
               <div class="gf-unit-card">
                 <div class="gf-unit-head">
-                  <h4>${u.title}</h4>
-                  <button type="button" class="study-bridge-chip" data-open-vk="${vk}">${u.scripture} →</button>
+                  <h4>${escapeHtml(u.title)}</h4>
+                  <button type="button" class="study-bridge-chip" data-open-vk="${vk}">${escapeHtml(u.scripture)} →</button>
                 </div>
-                ${u.scriptureText ? `<blockquote class="jc-quote" style="margin:8px 0 0;">${u.scriptureText}</blockquote>` : ''}
+                ${u.scriptureText ? `<blockquote class="jc-quote" style="margin:10px 0 0;">${escapeHtml(u.scriptureText)}</blockquote>` : ''}
               </div>
             `;
           }
           return `
             <div class="gf-unit-card">
               <div class="gf-unit-head">
-                <h4>${u.title}</h4>
-                <button type="button" class="study-bridge-chip" data-open-vk="${vk}">${u.scripture} →</button>
+                <h4>${escapeHtml(u.title)}</h4>
+                <button type="button" class="study-bridge-chip" data-open-vk="${vk}">${escapeHtml(u.scripture)} →</button>
               </div>
-              <div class="gf-analysis-body">${analysis}</div>
+              <div class="gf-analysis-body">${formatAnalysisBlock(analysis, lang)}</div>
             </div>
           `;
         }).join('')
       : `<p class="gf-empty">${lang === 'zh' ? '此成員在主要代際單元中作為結構節點呈現，請點選其父母或手足查看完整事件分析。' : 'This member appears as a structural node; select a parent or sibling to inspect detailed narrative units.'}</p>`;
 
-    // Optional inline theory detail panel
     let theoryDetailHtml = '';
     if (activeTheoryKey) {
       let data = theoryDatabase[activeTheoryKey];
@@ -156,11 +176,12 @@ window.StudyGenesisFamily = (function () {
         theoryDetailHtml = `
           <div class="gf-theory-panel">
             <div class="gf-theory-head">
-              <strong>${activeTheoryKey}</strong>
-              <button type="button" class="gf-theory-close" id="gfCloseTheory">&times;</button>
+              <strong>${escapeHtml(data.name || activeTheoryKey)}</strong>
+              <button type="button" class="gf-theory-close" id="gfCloseTheory" aria-label="Close theory note">&times;</button>
             </div>
-            <p>${data.definition || data.desc || ''}</p>
-            ${data.manifestation ? `<p><strong>${lang === 'zh' ? '創世記體現：' : 'In Genesis: '}</strong>${data.manifestation}</p>` : ''}
+            ${data.def ? `<p><strong>${lang === 'zh' ? '理論定義：' : 'Definition: '}</strong>${escapeHtml(data.def)}</p>` : ''}
+            ${data.impact ? `<p><strong>${lang === 'zh' ? '代際影響：' : 'Systemic Impact: '}</strong>${escapeHtml(data.impact)}</p>` : ''}
+            ${data.example ? `<p><strong>${lang === 'zh' ? '創世記體現：' : 'In Genesis: '}</strong>${escapeHtml(data.example)}</p>` : ''}
           </div>
         `;
       }
@@ -174,7 +195,7 @@ window.StudyGenesisFamily = (function () {
             <h2>${lang === 'zh' ? '創世記家族動力學剖析系統' : 'Genesis Family Dynamics & Intergenerational Systems'}</h2>
             <p class="study-lead">${lang === 'zh'
               ? '橫跨亞伯拉罕至以法蓮五代 31 位成員，剖析父母偏愛、代孕三角化、跨代創傷與和解之路。點選任一成員或經文按鈕，直接對照馬所拉希伯來釋經。'
-              : 'Interactive 5-generation systems map (31 figures from Abraham to Ephraim) examining triangulation, parental favoritism, and reconciliation. Note: In-depth systemic essays are preserved in Traditional Chinese with direct Masoretic verse exegesis links.'}</p>
+              : 'Interactive 5-generation systems map (31 figures from Abraham to Ephraim) examining triangulation, parental favoritism, and reconciliation. Click any member or Genesis reference to open live Masoretic verse exegesis.'}</p>
           </div>
           <div class="gf-subsys-pills">
             <button type="button" class="study-pill ${activeSubsystem === 'all' ? 'active' : ''}" data-subsys="all">${lang === 'zh' ? '全家族 (31)' : 'All Family (31)'}</button>
@@ -195,12 +216,12 @@ window.StudyGenesisFamily = (function () {
               </div>
             </div>
 
-            <p class="gf-insp-desc">${node.desc || ''}</p>
+            <p class="gf-insp-desc">${escapeHtml(node.desc || '')}</p>
 
             <div class="gf-meta-grid">
-              <div><span>${lang === 'zh' ? '父親' : 'Father'}</span><strong>${node.father || '—'}</strong></div>
-              <div><span>${lang === 'zh' ? '母親' : 'Mother'}</span><strong>${node.mother || '—'}</strong></div>
-              <div><span>${lang === 'zh' ? '配偶' : 'Spouse'}</span><strong>${node.spouse || '—'}</strong></div>
+              <div><span>${lang === 'zh' ? '父親' : 'Father'}</span><strong>${escapeHtml(node.father || '—')}</strong></div>
+              <div><span>${lang === 'zh' ? '母親' : 'Mother'}</span><strong>${escapeHtml(node.mother || '—')}</strong></div>
+              <div><span>${lang === 'zh' ? '配偶' : 'Spouse'}</span><strong>${escapeHtml(node.spouse || '—')}</strong></div>
             </div>
 
             ${theoryBadgesHtml ? `
@@ -246,7 +267,8 @@ window.StudyGenesisFamily = (function () {
 
     mountEl.querySelectorAll('[data-theory]').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeTheoryKey = activeTheoryKey === btn.dataset.theory ? null : btn.dataset.theory;
+        const key = btn.dataset.theory;
+        activeTheoryKey = activeTheoryKey === key ? null : key;
         render(mountEl);
       });
     });

@@ -167,8 +167,9 @@ window.InterlinearUI = (function () {
     const cuvBlock = verse.cuv
       ? `<p class="il-cuv-line"><span style="font-family:var(--font-mono);font-size:10.5px;color:var(--muted);margin-right:6px;">${cuvLabel}</span>${escapeHtml(verse.cuv)}</p>`
       : '';
-    const noteBlock = verse.note
-      ? `<p class="il-note-line">${escapeHtml(verse.note)}</p>`
+    const noteTxt = verse.note_display || verse.note;
+    const noteBlock = noteTxt
+      ? `<p class="il-note-line">${escapeHtml(noteTxt)}</p>`
       : '';
 
     return `

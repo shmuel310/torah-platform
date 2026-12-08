@@ -107,7 +107,7 @@ window.StudyJewishCalendar = (function () {
       }
     },
     hanukkah: {
-      id: 'hanukkah', deg: 240, vk: 'NUM:28:2',
+      id: 'hanukkah', deg: 240, vk: null,
       short_zh: '修殿節', short_en: 'Hanukkah',
       name_zh: '修殿節 / 光明節 (Hanukkah)', name_en: 'Festival of Dedication (Hanukkah)',
       month_zh: '基斯流月 (Kislev) · 冬季', month_en: 'Kislev · Winter',
@@ -128,7 +128,7 @@ window.StudyJewishCalendar = (function () {
       }
     },
     purim: {
-      id: 'purim', deg: 330, vk: 'DEU:16:1',
+      id: 'purim', deg: 330, vk: null,
       short_zh: '普珥節', short_en: 'Purim',
       name_zh: '普珥節 (Purim)', name_en: 'Feast of Lots (Purim)',
       month_zh: '亞達月 (Adar) · 晚冬/初春', month_en: 'Adar · Late Winter / Early Spring',
@@ -256,11 +256,15 @@ window.StudyJewishCalendar = (function () {
 
             <blockquote class="jc-quote">${lang === 'zh' ? fest.scripture_zh : fest.scripture_en}</blockquote>
 
+            ${fest.vk ? `
             <div class="jc-actions">
               <button type="button" class="btn-primary" data-open-vk="${fest.vk}">
                 ${lang === 'zh' ? `開啟相關經文原文釋經 (${fest.vk}) →` : `Open Masoretic Exegesis (${fest.vk}) →`}
               </button>
-            </div>
+            </div>` : `
+            <div class="jc-actions">
+              <span class="comm-stat-chip">${lang === 'zh' ? '後期歷史節期 · 非摩西五經律法節期' : 'Post-Pentateuchal Historical Festival'}</span>
+            </div>`}
           </div>
         </div>
       </div>

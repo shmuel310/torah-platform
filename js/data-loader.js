@@ -1,11 +1,12 @@
 // ============================================================================
-// DATA-LOADER.JS — Lazy-Loading Shard Cache, Cross-Index & Study Bridges
+// DATA-LOADER.JS — Lazy-Loading Shard Cache, Bilingual Commentary & Cross-Index
 // ============================================================================
 
 window.TorahData = (function () {
   let crossIndexPromise = null;
   let searchIndexPromise = null;
   const parashahCache = new Map();
+  const parashahZhCache = new Map();
 
   function loadCrossIndex() {
     if (!crossIndexPromise) {
@@ -47,6 +48,58 @@ window.TorahData = (function () {
     return p;
   }
 
+  // Lazy-load full Traditional Chinese translation shard (data/commentary-zh/XX.json)
+  function loadParashahZh(pid) {
+    const id = Number(pid);
+    if (parashahZhCache.has(id)) {
+      return Promise.resolve(parashahZhCache.get(id));
+    }
+    const padded = String(id).padStart(2, '0');
+    const p = fetch(`data/commentary-zh/${padded}.json`).then(r => {
+      if (!r.ok) return null;
+      return r.json();
+    }).then(data => {
+      parashahZhCache.set(id, data);
+      return data;
+    }).catch(() => {
+      parashahZhCache.set(id, null);
+      return null;
+    });
+    parashahZhCache.set(id, p);
+    return p;
+  }
+
+  // Merge zh translation shard onto English base parashah data non-destructively
+  function resolveLocalizedParashah(pdata, zhData, lang) {
+    if (lang !== 'zh' || !zhData) return pdata;
+    const partsZh = zhData.parts || {};
+    const notesZh = zhData.notes || {};
+    return {
+      ...pdata,
+      title_display: zhData.title_zh || pdata.name_zh || pdata.title_en,
+      heroSummary_display: zhData.heroSummary_zh || pdata.heroSummary,
+      introHtml_display: zhData.introHtml_zh || pdata.introHtml,
+      parts: pdata.parts.map(pt => {
+        const pzh = partsZh[pt.id] || {};
+        const expoZh = pzh.exposition || [];
+        return {
+          ...pt,
+          title_display: pzh.title_zh || pt.title,
+          marginaliaHtml_display: pzh.marginaliaHtml_zh || pt.marginaliaHtml,
+          exposition: pt.exposition.map((ex, i) => ({
+            ...ex,
+            heading_display: (expoZh[i] && expoZh[i].heading_zh) || ex.heading,
+            html_display: (expoZh[i] && expoZh[i].html_zh) || ex.html
+          })),
+          verses: pt.verses.map(v => ({
+            ...v,
+            note_display: notesZh[v.key] || v.note
+          }))
+        };
+      })
+    };
+  }
+
   function findVerseInParashah(pdata, verseKey) {
     if (!pdata || !verseKey) return null;
     for (const part of pdata.parts) {
@@ -61,14 +114,13 @@ window.TorahData = (function () {
           prevVerse: idx > 0 ? part.verses[idx - 1] : null,
           nextVerse: idx < part.verses.length - 1 ? part.verses[idx + 1] : null,
           exposition: matchingExpo.length ? matchingExpo : part.exposition.slice(0, 1),
-          marginaliaHtml: part.marginaliaHtml || ''
+          marginaliaHtml: part.marginaliaHtml_display || part.marginaliaHtml || ''
         };
       }
     }
     return null;
   }
 
-  // Parse user-typed verse queries like "Gen 1:1", "EXO 20:2", "出 20:2", "申命記 6:4"
   function parseQuickVerseQuery(q) {
     const s = (q || '').trim();
     const bookAliases = [
@@ -85,7 +137,6 @@ window.TorahData = (function () {
     return null;
   }
 
-  // Contextual mapping from Parashah ID to relevant Interactive Study Modules
   function getRelatedStudiesForParashah(pid) {
     const id = Number(pid);
     const out = [];
@@ -101,7 +152,6 @@ window.TorahData = (function () {
     return out;
   }
 
-  // Collect all unique narrative IDs referenced in a Parashah
   function getNarrativesForParashah(pid, crossIndex) {
     if (!crossIndex || !crossIndex.narToParashah) return [];
     const target = Number(pid);
@@ -118,6 +168,8 @@ window.TorahData = (function () {
     loadCrossIndex,
     loadSearchIndex,
     loadParashah,
+    loadParashahZh,
+    resolveLocalizedParashah,
     findVerseInParashah,
     parseQuickVerseQuery,
     getRelatedStudiesForParashah,

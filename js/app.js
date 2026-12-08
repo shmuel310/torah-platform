@@ -117,7 +117,6 @@ function showView(name, opts = {}) {
   }
 
   if (name === 'map' && window.renderJourneyMap) window.renderJourneyMap();
-  if (name === 'radial' && window.renderTorahWheel) window.renderTorahWheel();
   if (name === 'category-grid' && window.renderCategoryGrid) window.renderCategoryGrid();
   if (name === 'reading' && window.renderReadingPlan) window.renderReadingPlan();
   if (name === 'stats' && window.renderStats) window.renderStats();

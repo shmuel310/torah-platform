@@ -17,448 +17,409 @@
   <a href="#mainContentAnchor" class="skip-link" data-zh="跳至主要內容" data-en="Skip to main content">跳至主要內容</a>
   <div id="a11yLiveRegion" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- ══ TIER 1: PERSISTENT UNIFIED COMMAND BAR ══ -->
-  <header class="studio-bar" role="banner">
-    <div class="studio-left">
-      <a href="#/overview" class="studio-brand" onclick="TorahStudio.setMode('overview'); return false;">
-        <span class="studio-brand-mark" aria-hidden="true">ת</span>
-        <span class="studio-brand-text">Torah Studio</span>
-        <span class="studio-brand-sub" data-zh="妥拉研讀平台" data-en="54 Parashot · 613 Mitzvot">妥拉研讀平台</span>
-      </a>
+  <div id="appNavBackdrop" class="app-nav-backdrop"></div>
 
-      <nav class="mode-switcher" aria-label="Primary Workspace Navigation">
-        <button type="button" class="mode-btn active" data-mode="overview">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-          <span data-zh="總覽" data-en="Overview">總覽</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="commentary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          <span data-zh="逐字釋經" data-en="Commentary">逐字釋經</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="explorer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-          <span data-zh="宏觀圖譜" data-en="Atlas">宏觀圖譜</span>
-        </button>
-        <button type="button" class="mode-btn" data-mode="studies">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-          <span data-zh="專題互動" data-en="Studies">專題互動</span>
-        </button>
+  <!-- ══ UNIFIED SINGLE-LEVEL APP SHELL ══ -->
+  <div class="app-shell">
+    <!-- Left Navigation Rail (1-Click Access to Every Screen · Zero Double Navbars) -->
+    <aside id="appNavRail" class="app-nav-rail" aria-label="Main Navigation">
+      <div class="rail-header">
+        <a href="#/overview" class="studio-brand" onclick="TorahStudio.setMode('overview'); return false;">
+          <span class="studio-brand-mark" aria-hidden="true">ת</span>
+          <span class="studio-brand-text">Torah Studio</span>
+        </a>
+        <button id="railCloseBtn" class="rail-close-btn" type="button" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="rail-scroll">
+        <div class="rail-group">
+          <div class="rail-group-lbl" data-zh="起點" data-en="Start">起點</div>
+          <button type="button" class="rail-link active" data-nav-mode="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            <span data-zh="總覽" data-en="Overview">總覽</span>
+          </button>
+          <button type="button" class="rail-link" data-nav-mode="shabbat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span data-zh="本週伴讀" data-en="This Week’s Portion">本週伴讀</span>
+          </button>
+        </div>
+
+        <div class="rail-group">
+          <div class="rail-group-lbl" data-zh="經文釋經" data-en="Scripture">經文釋經</div>
+          <button type="button" class="rail-link" data-nav-mode="commentary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span data-zh="54 篇逐字釋經" data-en="54-Parashah Commentary">54 篇逐字釋經</span>
+          </button>
+        </div>
+
+        <div class="rail-group">
+          <div class="rail-group-lbl" data-zh="宏觀圖譜" data-en="Torah Atlas">宏觀圖譜</div>
+          <button type="button" class="rail-link" data-nav-mode="explorer" data-nav-view="cmd-timeline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            <span data-zh="613 誡命" data-en="613 Mitzvot">613 誡命</span>
+          </button>
+          <button type="button" class="rail-link" data-nav-mode="explorer" data-nav-view="nar-timeline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span data-zh="146 歷史敘事" data-en="146 Narratives">146 歷史敘事</span>
+          </button>
+          <button type="button" class="rail-link" data-nav-mode="explorer" data-nav-view="map">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <span data-zh="救贖旅程地圖" data-en="Journey Map">救贖旅程地圖</span>
+          </button>
+          <button type="button" class="rail-link" data-nav-mode="explorer" data-nav-view="category-grid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            <span data-zh="類別矩陣" data-en="Category Grid">類別矩陣</span>
+          </button>
+          <button type="button" class="rail-link" data-nav-mode="explorer" data-nav-view="matrix">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <span data-zh="五書矩陣" data-en="Five Books Matrix">五書矩陣</span>
+          </button>
+          <button type="button" class="rail-link" data-nav-mode="explorer" data-nav-view="reading">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span data-zh="54 週讀經計劃" data-en="54-Week Plan">54 週讀經計劃</span>
+          </button>
+          <button type="button" class="rail-link" data-nav-mode="explorer" data-nav-view="stats">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span data-zh="統計分析" data-en="Statistics">統計分析</span>
+          </button>
+        </div>
+
+        <div class="rail-group">
+          <div class="rail-group-lbl" data-zh="專題互動" data-en="Thematic Studies">專題互動</div>
+          <button type="button" class="rail-link" data-nav-mode="studies" data-nav-study="jewish-calendar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span data-zh="猶太節期與農業循環" data-en="Jewish Calendar">猶太節期與農業循環</span>
+          </button>
+          <button type="button" class="rail-link" data-nav-mode="studies" data-nav-study="patriarchs-lifespan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span data-zh="始祖壽命世代圖" data-en="Patriarchs Lifespan">始祖壽命世代圖</span>
+          </button>
+          <button type="button" class="rail-link" data-nav-mode="studies" data-nav-study="genesis-family">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.5" x2="6.5" y2="16.5"/><line x1="13.5" y1="7.5" x2="17.5" y2="16.5"/></svg>
+            <span data-zh="創世記家族動力學" data-en="Genesis Family">創世記家族動力學</span>
+          </button>
+        </div>
       </nav>
-    </div>
+    </aside>
 
-    <div class="studio-center">
-      <button id="searchTriggerBtn" class="search-trigger" type="button" data-aria-zh="全站搜尋經文、妥拉篇、誡命與專題" data-aria-en="Global search for verses, parashot, mitzvot, and studies">
-        <span class="search-trigger-left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span class="search-placeholder-long" data-zh="搜尋經文、妥拉篇、613 誡命或專題 (如 出 20:2)…" data-en="Search Parashah, 613 Mitzvot, or Verse (e.g. Exo 20:2)…">搜尋經文、妥拉篇、613 誡命或專題 (如 出 20:2)…</span>
-        </span>
-        <span class="search-kbd">⌘K</span>
-      </button>
-    </div>
-
-    <div class="studio-right">
-      <!-- Smooth Segmented Bilingual Switcher -->
-      <div class="lang-segmented" role="group" aria-label="Language Switcher">
-        <button type="button" class="lang-seg-btn active" data-lang="zh" aria-pressed="true">繁中</button>
-        <button type="button" class="lang-seg-btn" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-
-      <!-- Light / Dark Scriptorium Toggle -->
-      <button id="themeToggleBtn" class="icon-btn" type="button" aria-pressed="false" data-aria-zh="切換亮暗閱讀主題" data-aria-en="Toggle light or dark reading theme" data-title-zh="亮暗模式" data-title-en="Light / Dark Theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <svg class="icon-sun" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      </button>
-
-      <!-- Reading & Grammar Settings Popover -->
-      <div class="settings-popover-wrap">
-        <button id="readingSettingsBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="readingSettingsPopover" data-aria-zh="閱讀與希伯來文法設定" data-aria-en="Reading and Hebrew grammar settings" data-title-zh="閱讀與文法設定" data-title-en="Reading & Grammar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-        </button>
-
-        <div id="readingSettingsPopover" class="settings-popover" role="dialog" aria-label="Reading Settings">
-          <div class="pop-section">
-            <h4 class="pop-label" data-zh="字體大小" data-en="Reading Size">字體大小</h4>
-            <div class="pop-row">
-              <span data-zh="經文與釋經縮放" data-en="Text Scale">經文與釋經縮放</span>
-              <div class="font-scale-group">
-                <button type="button" class="scale-btn" data-scale="0.9">A-</button>
-                <button type="button" class="scale-btn active" data-scale="1">A</button>
-                <button type="button" class="scale-btn" data-scale="1.12">A+</button>
-                <button type="button" class="scale-btn" data-scale="1.25">A++</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="pop-section">
-            <h4 class="pop-label" data-zh="平行譯本" data-en="Parallel Translation">平行譯本</h4>
-            <label class="toggle-switch">
-              <span data-zh="顯示繁體和合本 (CUV)" data-en="Show Chinese Union Version (CUV)">顯示繁體和合本 (CUV)</span>
-              <input id="toggleCuvCheckbox" type="checkbox" checked />
-            </label>
-          </div>
-
-          <div class="pop-section">
-            <h4 class="pop-label" data-zh="希伯來文語篇文法標記" data-en="Hebrew Discourse Grammar">希伯來文語篇文法標記</h4>
-            <label class="grammar-toggle-row">
-              <input type="checkbox" data-cls="c-way" checked />
-              <span class="grammar-swatch" style="background:var(--c-way-bg);border:1px solid var(--c-way-fg);"></span>
-              <span data-zh="敘事主線 Wayyiqtol (c-way)" data-en="Wayyiqtol Mainline (c-way)">敘事主線 Wayyiqtol (c-way)</span>
-            </label>
-            <label class="grammar-toggle-row">
-              <input type="checkbox" data-cls="c-disj" checked />
-              <span class="grammar-swatch" style="background:var(--c-disj-bg);border:1px solid var(--c-disj-fg);"></span>
-              <span data-zh="背景/轉折 Disjunctive (c-disj)" data-en="Disjunctive / Background (c-disj)">背景/轉折 Disjunctive (c-disj)</span>
-            </label>
-            <label class="grammar-toggle-row">
-              <input type="checkbox" data-cls="c-vol" checked />
-              <span class="grammar-swatch" style="background:var(--c-vol-bg);border:1px solid var(--c-vol-fg);"></span>
-              <span data-zh="命令/意願 Volitive (c-vol)" data-en="Volitive / Command (c-vol)">命令/意願 Volitive (c-vol)</span>
-            </label>
-            <label class="grammar-toggle-row">
-              <input type="checkbox" data-cls="c-stem" checked />
-              <span class="grammar-swatch" style="background:var(--c-stem-bg);border:1px solid var(--c-stem-fg);"></span>
-              <span data-zh="關鍵動詞幹 Key Stems (c-stem)" data-en="Key Verb Stems (c-stem)">關鍵動詞幹 Key Stems (c-stem)</span>
-            </label>
-            <label class="grammar-toggle-row">
-              <input type="checkbox" data-cls="c-clue" checked />
-              <span class="grammar-swatch" style="background:var(--c-clue-bg);border:1px solid var(--c-clue-fg);"></span>
-              <span data-zh="神學關鍵詞 Leitwörter (c-clue)" data-en="Theological Leitwörter (c-clue)">神學關鍵詞 Leitwörter (c-clue)</span>
-            </label>
-          </div>
+    <!-- Right Main Content Column -->
+    <div class="app-main-col">
+      <!-- Slim Single Utility Bar (Zero Navigation Tabs — Pure Controls) -->
+      <header class="studio-bar" role="banner">
+        <div class="studio-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" data-aria-zh="開啟導覽選單" data-aria-en="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <span id="topbarPageTitle" class="topbar-page-title">總覽</span>
         </div>
-      </div>
 
-      <!-- Reading Progress Pill -->
-      <button id="studioProgressPill" class="icon-btn progress-pill" type="button" data-title-zh="54 週妥拉讀經進度" data-title-en="54-Week Parashah Reading Progress">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        <span class="progress-text">0/54</span>
-      </button>
-    </div>
-  </header>
-
-  <div id="mainContentAnchor" tabindex="-1"></div>
-
-  <!-- ══ WORKSPACE 1: OVERVIEW COMMAND CENTER ══ -->
-  <main id="overviewWorkspace" class="workspace">
-    <div id="overviewMount"></div>
-  </main>
-
-  <!-- ══ WORKSPACE 2: 54-PARASHAH COMMENTARY STUDIO ══ -->
-  <main id="commentaryWorkspace" class="workspace">
-    <!-- Mobile Sticky Parashah Picker Bar -->
-    <div class="mobile-parashah-bar">
-      <button type="button" id="mobParashahPickerBtn" class="mob-parashah-picker-btn">
-        <span id="mobParashahLabel">01 · 起初篇</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
-      <div class="mob-pnav-arrows">
-        <button type="button" id="mobParashahPrev" class="mob-pnav-arrow" aria-label="Previous Parashah">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <button type="button" id="mobParashahNext" class="mob-pnav-arrow" aria-label="Next Parashah">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div id="psideBackdrop" class="pside-backdrop"></div>
-
-    <div class="comm-shell">
-      <aside id="parashahSidebar" class="parashah-sidebar" aria-label="54 Parashot Navigator">
-        <div class="pside-head">
-          <div class="pside-top-row">
-            <span class="pside-title" data-zh="54 篇妥拉目錄" data-en="54 Parashot">54 篇妥拉目錄</span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <button id="shabbatJumpBtn" class="pside-shabbat-btn" type="button" data-zh="本週伴讀" data-en="This Week">本週伴讀</button>
-              <button id="psideCloseBtn" class="pside-mobile-close" type="button" aria-label="Close Parashah list">&times;</button>
-            </div>
-          </div>
-          <input id="parashahSidebarSearch" class="pside-search" type="search" data-placeholder-zh="篩選篇名、編號或希伯來文…" data-placeholder-en="Filter Parashah name or #…" placeholder="篩選篇名、編號或希伯來文…" />
-          <div class="book-filter-pills">
-            <button type="button" class="book-pill active" data-book="ALL" data-zh="全部" data-en="All">全部</button>
-            <button type="button" class="book-pill" data-book="Gen" data-zh="創" data-en="Gen">創</button>
-            <button type="button" class="book-pill" data-book="Exo" data-zh="出" data-en="Exo">出</button>
-            <button type="button" class="book-pill" data-book="Lev" data-zh="利" data-en="Lev">利</button>
-            <button type="button" class="book-pill" data-book="Num" data-zh="民" data-en="Num">民</button>
-            <button type="button" class="book-pill" data-book="Deu" data-zh="申" data-en="Deu">申</button>
-          </div>
+        <div class="studio-center">
+          <button id="searchTriggerBtn" class="search-trigger" type="button" data-aria-zh="全站搜尋經文、妥拉篇、誡命與專題" data-aria-en="Global search for verses, parashot, mitzvot, and studies">
+            <span class="search-trigger-left">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <span class="search-placeholder-long" data-zh="搜尋經文、妥拉篇、613 誡命或專題 (如 出 20:2)…" data-en="Search Parashah, 613 Mitzvot, or Verse (e.g. Exo 20:2)…">搜尋經文、妥拉篇、613 誡命或專題 (如 出 20:2)…</span>
+            </span>
+            <span class="search-kbd">⌘K</span>
+          </button>
         </div>
-        <div id="parashahListScroll" class="parashah-list-scroll"></div>
-      </aside>
 
-      <div class="comm-main">
-        <div id="commentaryMount"></div>
-      </div>
-    </div>
-  </main>
+        <div class="studio-right">
+          <div class="lang-segmented" role="group" aria-label="Language Switcher">
+            <button type="button" class="lang-seg-btn active" data-lang="zh" aria-pressed="true">繁中</button>
+            <button type="button" class="lang-seg-btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
 
-  <!-- ══ WORKSPACE 3: MACRO ATLAS (8 VIEWS) ══ -->
-  <main id="explorerWorkspace" class="workspace">
-    <div class="atlas-subnav">
-      <div class="atlas-subnav-inner">
-        <div class="view-tabs" role="tablist" aria-label="Atlas Views">
-          <button type="button" class="vtab active" role="tab" aria-selected="true" data-view="cmd-timeline" data-zh="613 誡命" data-en="613 Mitzvot">613 誡命</button>
-          <button type="button" class="vtab" role="tab" aria-selected="false" data-view="nar-timeline" data-zh="歷史敘事" data-en="Narratives">歷史敘事</button>
-          <button type="button" class="vtab" role="tab" aria-selected="false" data-view="map" data-zh="旅程地圖" data-en="Journey Map">旅程地圖</button>
-          <button type="button" class="vtab" role="tab" aria-selected="false" data-view="radial" data-zh="妥拉之輪" data-en="Torah Wheel">妥拉之輪</button>
-          <button type="button" class="vtab" role="tab" aria-selected="false" data-view="category-grid" data-zh="類別矩陣" data-en="Category Grid">類別矩陣</button>
-          <button type="button" class="vtab" role="tab" aria-selected="false" data-view="matrix" data-zh="五書矩陣" data-en="Five Books Matrix">五書矩陣</button>
-          <button type="button" class="vtab" role="tab" aria-selected="false" data-view="reading" data-zh="54 週讀經計劃" data-en="54-Week Plan">54 週讀經計劃</button>
-          <button type="button" class="vtab" role="tab" aria-selected="false" data-view="stats" data-zh="統計分析" data-en="Statistics">統計分析</button>
-        </div>
-      </div>
-    </div>
+          <button id="themeToggleBtn" class="icon-btn" type="button" aria-pressed="false" data-aria-zh="切換亮暗閱讀主題" data-aria-en="Toggle light or dark reading theme" data-title-zh="亮暗模式" data-title-en="Light / Dark Theme">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </button>
 
-    <div class="coverage-strip">
-      <div class="coverage-inner">
-        <div class="coverage-top">
-          <div class="coverage-label" data-en="All 613 Commandments · Click any dot to open Hebrew Interlinear &amp; Exposition" data-zh="全部 613 條誡命分佈 · 點擊任一色塊即時開啟希伯來原文釋經">全部 613 條誡命分佈 · 點擊任一色塊即時開啟希伯來原文釋經</div>
-          <div class="coverage-legend">
-            <span class="legend-item"><span class="lbadge" style="background:var(--gen)">創</span><span data-en="Gen" data-zh="創">創</span></span>
-            <span class="legend-item"><span class="lbadge" style="background:var(--exo)">出</span><span data-en="Exo" data-zh="出">出</span></span>
-            <span class="legend-item"><span class="lbadge" style="background:var(--lev)">利</span><span data-en="Lev" data-zh="利">利</span></span>
-            <span class="legend-item"><span class="lbadge" style="background:var(--num)">民</span><span data-en="Num" data-zh="民">民</span></span>
-            <span class="legend-item"><span class="lbadge" style="background:var(--deu)">申</span><span data-en="Deu" data-zh="申">申</span></span>
-          </div>
-        </div>
-        <div class="coverage-grid" id="covGrid"></div>
-      </div>
-    </div>
+          <div class="settings-popover-wrap">
+            <button id="readingSettingsBtn" class="icon-btn" type="button" aria-expanded="false" aria-controls="readingSettingsPopover" data-aria-zh="閱讀與希伯來文法設定" data-aria-en="Reading and Hebrew grammar settings" data-title-zh="閱讀與文法設定" data-title-en="Reading & Grammar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            </button>
 
-    <!-- View 1: 613 Mitzvot -->
-    <div class="view active" id="view-cmd-timeline">
-      <div class="stats-bar">
-        <div class="stats-inner">
-          <span class="flabel" data-en="Book" data-zh="卷書">卷書</span>
-          <div class="filters" id="cmdBookFilters">
-            <button type="button" class="fbtn fa" data-en="All" data-f="all" data-zh="全部">全部</button>
-            <button type="button" class="fbtn f-Gen" data-en="Genesis" data-f="Gen" data-zh="創世記">創世記</button>
-            <button type="button" class="fbtn f-Exo" data-en="Exodus" data-f="Exo" data-zh="出埃及記">出埃及記</button>
-            <button type="button" class="fbtn f-Lev" data-en="Leviticus" data-f="Lev" data-zh="利未記">利未記</button>
-            <button type="button" class="fbtn f-Num" data-en="Numbers" data-f="Num" data-zh="民數記">民數記</button>
-            <button type="button" class="fbtn f-Deu" data-en="Deuteronomy" data-f="Deu" data-zh="申命記">申命記</button>
-          </div>
-          <div class="stat-pills">
-            <span class="spill gen" id="sGen"></span>
-            <span class="spill exo" id="sExo"></span>
-            <span class="spill lev" id="sLev"></span>
-            <span class="spill num" id="sNum"></span>
-            <span class="spill deu" id="sDeu"></span>
-          </div>
-        </div>
-        <div class="stats-inner" style="margin-top:8px;">
-          <span class="flabel" data-en="Type" data-zh="性質">性質</span>
-          <div class="type-filters" id="typeFilters">
-            <button type="button" class="tfbtn tfa" data-en="All types" data-type="all" data-zh="全部性質">全部性質</button>
-            <button type="button" class="tfbtn" data-type="positive"><span class="type-dot" style="background:#16A34A"></span><span data-en="Positive (248)" data-zh="積極當行 (248)">積極當行 (248)</span></button>
-            <button type="button" class="tfbtn" data-type="negative"><span class="type-dot" style="background:#DC2626"></span><span data-en="Negative (365)" data-zh="消極禁戒 (365)">消極禁戒 (365)</span></button>
-          </div>
-          <div class="search-wrap">
-            <input class="search-input" id="cmdSearchInput" placeholder="搜尋誡命內容、經文或編號..." type="search" />
-          </div>
-          <div class="order-wrap">
-            <select class="cmd-sort-select" id="cmdSortSelect" aria-label="Sort commandments">
-              <option data-en="By 14 Legal Categories" data-zh="按 14 法典分類" value="category">按 14 法典分類</option>
-              <option data-en="By Scripture Order (Gen → Deu)" data-zh="按五書經文順序（創→申）" value="scripture">按五書經文順序（創→申）</option>
-              <option data-en="By Polarity (Positive 248 / Negative 365)" data-zh="按積極 (248) / 消極 (365)" value="polarity">按積極 (248) / 消極 (365)</option>
-            </select>
-          </div>
-          <div class="progress-wrap" id="cmdProgWrap"></div>
-        </div>
-      </div>
-      <main id="cmdMain"></main>
-    </div>
-
-    <!-- View 2: Narratives -->
-    <div class="view" id="view-nar-timeline">
-      <div class="stats-bar">
-        <div class="stats-inner">
-          <span class="flabel" data-en="Book" data-zh="卷書">卷書</span>
-          <div class="filters" id="narFilters">
-            <button type="button" class="fbtn fa" data-en="All" data-f="all" data-zh="全部">全部</button>
-            <button type="button" class="fbtn f-Gen" data-en="Genesis" data-f="Gen" data-zh="創世記">創世記</button>
-            <button type="button" class="fbtn f-Exo" data-en="Exodus" data-f="Exo" data-zh="出埃及記">出埃及記</button>
-            <button type="button" class="fbtn f-Lev" data-en="Leviticus" data-f="Lev" data-zh="利未記">利未記</button>
-            <button type="button" class="fbtn f-Num" data-en="Numbers" data-f="Num" data-zh="民數記">民數記</button>
-            <button type="button" class="fbtn f-Deu" data-en="Deuteronomy" data-f="Deu" data-zh="申命記">申命記</button>
-          </div>
-          <div class="search-wrap" style="margin-left:auto;">
-            <input class="search-input" id="narSearchInput" placeholder="搜尋歷史事件、人物或經文..." type="search" />
-          </div>
-        </div>
-      </div>
-      <main id="narMain"></main>
-    </div>
-
-    <!-- View 3: Matrix -->
-    <div class="view" id="view-matrix">
-      <div class="matrix-intro" data-en="Compact matrix of all 613 commandments × 5 books. Click any row to open its Masoretic exegesis." data-zh="613 條誡命 × 5 卷書對照矩陣。有色格子代表該卷書包含此誡命，點擊任一行即時開啟原文釋經。"></div>
-      <div class="matrix-scroll">
-        <table class="matrix-table" id="matrixTable">
-          <thead>
-            <tr>
-              <th style="width:36px">#</th>
-              <th data-en="Commandment" data-zh="誡命名稱與經文">誡命名稱與經文</th>
-              <th class="gc" data-en="Gen" data-zh="創" style="background:var(--gen-light);color:var(--gen)">創</th>
-              <th class="gc" data-en="Exo" data-zh="出" style="background:var(--exo-light);color:var(--exo)">出</th>
-              <th class="gc" data-en="Lev" data-zh="利" style="background:var(--lev-light);color:var(--lev)">利</th>
-              <th class="gc" data-en="Num" data-zh="民" style="background:var(--num-light);color:var(--num)">民</th>
-              <th class="gc" data-en="Deu" data-zh="申" style="background:var(--deu-light);color:var(--deu)">申</th>
-            </tr>
-          </thead>
-          <tbody id="matrixBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- View 4: Journey Map -->
-    <div class="view" id="view-map">
-      <div class="map-layout">
-        <div class="map-left-col">
-          <div class="map-title-bar">
-            <h3 data-en="Biblical Journey: From Ur of the Chaldees to the Conquest of Canaan" data-zh="救贖歷史旅程地圖：從迦勒底的吾珥到征服迦南">救贖歷史旅程地圖：從迦勒底的吾珥到征服迦南</h3>
-            <p data-en="Interactive Fertile Crescent map: Abraham's calling, Patriarchs, Joseph in Egypt, the Exodus, and Joshua's conquest" data-zh="新月沃土全景互動地圖：亞伯拉罕蒙召、列祖足跡、約瑟下埃及、出埃及曠野四十載與征服應許之地"></p>
-          </div>
-          <div class="map-controls-row">
-            <div class="map-era-bar" id="mapEraFilters">
-              <button type="button" class="map-era-btn active" data-en="All Routes" data-era="all" data-zh="全景總覽">全景總覽</button>
-              <button type="button" class="map-era-btn" data-en="1. Patriarchs" data-era="patriarchs" data-zh="1. 列祖時期">1. 列祖時期</button>
-              <button type="button" class="map-era-btn" data-en="2. Joseph" data-era="joseph" data-zh="2. 約瑟生平">2. 約瑟生平</button>
-              <button type="button" class="map-era-btn" data-en="3. Exodus &amp; Wilderness" data-era="exodus" data-zh="3. 出埃及與曠野">3. 出埃及與曠野</button>
-              <button type="button" class="map-era-btn" data-en="4. Conquest" data-era="conquest" data-zh="4. 征服迦南">4. 征服迦南</button>
-            </div>
-            <button type="button" class="map-zoom-toggle" data-en="Focus: Canaan &amp; Sinai" data-zh="視野：迦南與西奈特寫" id="mapZoomToggleBtn">視野：迦南與西奈特寫</button>
-          </div>
-          <div class="map-svg-wrap" id="mapSvgContainer"></div>
-          <div class="map-legend-row" id="mapLegendRow"></div>
-        </div>
-        <div class="map-sidebar" id="mapSidebar">
-          <div class="station-card" id="stationCard">
-            <div class="station-placeholder" data-en="Click any location marker on the map to see its historical events and commandments" data-zh="請點擊地圖上的站點圖示以查看歷史記事與律法"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- View 5: Torah Wheel -->
-    <div class="view" id="view-radial">
-      <div class="rad-container">
-        <div class="rad-header">
-          <div class="rad-title" data-en="Torah Wheel: 613 Commandments Polar Explorer" data-zh="妥拉之輪：613 條誡命環形輪盤">妥拉之輪：613 條誡命環形輪盤</div>
-          <div class="rad-subtitle" data-en="Scroll over the ring, move cursor, or use the scrubber to inspect every commandment with scripture and exegesis." data-zh="在輪盤上滾動、拖曳或滑動控制桿，即可探索全部 613 條誡命並即時檢視經文與釋經。"></div>
-          <div class="rad-toolbar">
-            <div class="rad-toggle" id="radToggleGroup">
-              <button type="button" class="rad-tog active" data-en="Group by 14 Categories" data-mode="category" data-zh="按 14 大法典主題分類">按 14 大法典主題分類</button>
-              <button type="button" class="rad-tog" data-en="Group by 5 Books" data-mode="book" data-zh="按摩西五卷書分類">按摩西五卷書分類</button>
-            </div>
-          </div>
-        </div>
-        <div class="rad-layout">
-          <div class="rad-wheel-col">
-            <div class="rad-svg-wrap" id="radialSvgWrap"></div>
-            <div class="rad-wheel-tip">
-              <span data-en="Scroll or drag over the ring to navigate commandments #1 to #613" data-zh="在輪盤上滾動或滑動，依序瀏覽第 1 至 613 條誡命"></span>
-            </div>
-          </div>
-          <div class="rad-inspector-col">
-            <div class="rad-scrub-box">
-              <div class="rad-scrub-top">
-                <button type="button" aria-label="Previous Commandment" class="rad-nav-btn" id="radPrevBtn">&#9664;</button>
-                <div class="rad-scrub-center">
-                  <input class="rad-range" id="radScrubber" max="613" min="1" type="range" value="1" aria-label="Commandment scrubber" />
-                  <div class="rad-scrub-label"><span id="radCurrentScrubText">#1 / 613</span></div>
+            <div id="readingSettingsPopover" class="settings-popover" role="dialog" aria-label="Reading Settings">
+              <div class="pop-section">
+                <h4 class="pop-label" data-zh="字體大小" data-en="Reading Size">字體大小</h4>
+                <div class="pop-row">
+                  <span data-zh="經文與釋經縮放" data-en="Text Scale">經文與釋經縮放</span>
+                  <div class="font-scale-group">
+                    <button type="button" class="scale-btn" data-scale="0.9">A-</button>
+                    <button type="button" class="scale-btn active" data-scale="1">A</button>
+                    <button type="button" class="scale-btn" data-scale="1.12">A+</button>
+                    <button type="button" class="scale-btn" data-scale="1.25">A++</button>
+                  </div>
                 </div>
-                <button type="button" aria-label="Next Commandment" class="rad-nav-btn" id="radNextBtn">&#9654;</button>
               </div>
-              <div class="rad-book-pills">
-                <button type="button" class="rad-bpill f-Gen" data-book="Gen">創 Gen</button>
-                <button type="button" class="rad-bpill f-Exo" data-book="Exo">出 Exo</button>
-                <button type="button" class="rad-bpill f-Lev" data-book="Lev">利 Lev</button>
-                <button type="button" class="rad-bpill f-Num" data-book="Num">民 Num</button>
-                <button type="button" class="rad-bpill f-Deu" data-book="Deu">申 Deu</button>
+              <div class="pop-section">
+                <h4 class="pop-label" data-zh="平行譯本" data-en="Parallel Translation">平行譯本</h4>
+                <label class="toggle-switch">
+                  <span data-zh="顯示繁體和合本 (CUV)" data-en="Show Chinese Union Version (CUV)">顯示繁體和合本 (CUV)</span>
+                  <input id="toggleCuvCheckbox" type="checkbox" checked />
+                </label>
+              </div>
+              <div class="pop-section">
+                <h4 class="pop-label" data-zh="希伯來文語篇文法標記" data-en="Hebrew Discourse Grammar">希伯來文語篇文法標記</h4>
+                <label class="grammar-toggle-row"><input type="checkbox" data-cls="c-way" checked /><span class="grammar-swatch" style="background:var(--c-way-bg);border:1px solid var(--c-way-fg);"></span><span data-zh="敘事主線 Wayyiqtol (c-way)" data-en="Wayyiqtol Mainline (c-way)">敘事主線 Wayyiqtol (c-way)</span></label>
+                <label class="grammar-toggle-row"><input type="checkbox" data-cls="c-disj" checked /><span class="grammar-swatch" style="background:var(--c-disj-bg);border:1px solid var(--c-disj-fg);"></span><span data-zh="背景/轉折 Disjunctive (c-disj)" data-en="Disjunctive / Background (c-disj)">背景/轉折 Disjunctive (c-disj)</span></label>
+                <label class="grammar-toggle-row"><input type="checkbox" data-cls="c-vol" checked /><span class="grammar-swatch" style="background:var(--c-vol-bg);border:1px solid var(--c-vol-fg);"></span><span data-zh="命令/意願 Volitive (c-vol)" data-en="Volitive / Command (c-vol)">命令/意願 Volitive (c-vol)</span></label>
+                <label class="grammar-toggle-row"><input type="checkbox" data-cls="c-stem" checked /><span class="grammar-swatch" style="background:var(--c-stem-bg);border:1px solid var(--c-stem-fg);"></span><span data-zh="關鍵動詞幹 Key Stems (c-stem)" data-en="Key Verb Stems (c-stem)">關鍵動詞幹 Key Stems (c-stem)</span></label>
+                <label class="grammar-toggle-row"><input type="checkbox" data-cls="c-clue" checked /><span class="grammar-swatch" style="background:var(--c-clue-bg);border:1px solid var(--c-clue-fg);"></span><span data-zh="神學關鍵詞 Leitwörter (c-clue)" data-en="Theological Leitwörter (c-clue)">神學關鍵詞 Leitwörter (c-clue)</span></label>
               </div>
             </div>
-            <div class="rad-inspector-card" id="radialInspectorCard"></div>
+          </div>
+
+          <button id="studioProgressPill" class="icon-btn progress-pill" type="button" data-title-zh="54 週妥拉讀經進度" data-title-en="54-Week Parashah Reading Progress">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            <span class="progress-text">0/54</span>
+          </button>
+        </div>
+      </header>
+
+      <div id="mainContentAnchor" tabindex="-1"></div>
+
+      <!-- ══ WORKSPACE 1: OVERVIEW ══ -->
+      <main id="overviewWorkspace" class="workspace">
+        <div id="overviewMount"></div>
+      </main>
+
+      <!-- ══ WORKSPACE 2: 54-PARASHAH COMMENTARY STUDIO ══ -->
+      <main id="commentaryWorkspace" class="workspace">
+        <div class="parashah-picker-bar">
+          <button type="button" id="parashahPickerBtn" class="parashah-picker-btn">
+            <span id="parashahPickerLabel">第 01 篇 · 起初篇</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="mob-pnav-arrows">
+            <button type="button" id="parashahPrevArrow" class="mob-pnav-arrow" aria-label="Previous Parashah">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button type="button" id="parashahNextArrow" class="mob-pnav-arrow" aria-label="Next Parashah">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
           </div>
         </div>
-      </div>
-    </div>
+        <div id="commentaryMount"></div>
+      </main>
 
-    <!-- View 6: Category Grid -->
-    <div class="view" id="view-category-grid">
-      <div class="cg-container">
-        <div class="cg-intro" data-en="Dot Matrix: 14 Legal Categories × 5 Books of the Torah" data-zh="點陣矩陣：14 大法典領域 × 摩西五卷書的誡命密度。點擊任一氣泡查看對應清單。"></div>
-        <div id="categoryGridWrap"></div>
-        <div class="cg-detail-panel" id="categoryGridDetail"></div>
-      </div>
-    </div>
-
-    <!-- View 7: 54-Week Study Plan -->
-    <div class="view" id="view-reading">
-      <div class="rp-container">
-        <div class="rp-header">
-          <div>
-            <div class="rp-title" data-en="54-Week Torah Study Plan (Parashat HaShavua)" data-zh="54 週妥拉每週讀經計劃 (Parashat HaShavua)"></div>
-            <div class="rp-subtitle" data-en="Traditional weekly reading cycle mapping scripture ranges and the 613 commandments. Click any portion to open its full interlinear commentary." data-zh="猶太傳統每週讀經循環，完整對應經文範圍與涵蓋之誡命。勾選可儲存進度，點擊篇名直接進入逐字釋經。"></div>
+      <!-- ══ WORKSPACE 3: MACRO ATLAS (7 VIEWS) ══ -->
+      <main id="explorerWorkspace" class="workspace">
+        <div class="coverage-strip">
+          <div class="coverage-inner">
+            <div class="coverage-top">
+              <div class="coverage-label" data-en="All 613 Commandments · Click any dot to open Hebrew Interlinear &amp; Exposition" data-zh="全部 613 條誡命分佈 · 點擊任一色塊即時開啟希伯來原文釋經">全部 613 條誡命分佈 · 點擊任一色塊即時開啟希伯來原文釋經</div>
+              <div class="coverage-legend">
+                <span class="legend-item"><span class="lbadge" style="background:var(--gen)">創</span><span data-en="Gen" data-zh="創">創</span></span>
+                <span class="legend-item"><span class="lbadge" style="background:var(--exo)">出</span><span data-en="Exo" data-zh="出">出</span></span>
+                <span class="legend-item"><span class="lbadge" style="background:var(--lev)">利</span><span data-en="Lev" data-zh="利">利</span></span>
+                <span class="legend-item"><span class="lbadge" style="background:var(--num)">民</span><span data-en="Num" data-zh="民">民</span></span>
+                <span class="legend-item"><span class="lbadge" style="background:var(--deu)">申</span><span data-en="Deu" data-zh="申">申</span></span>
+              </div>
+            </div>
+            <div class="coverage-grid" id="covGrid"></div>
           </div>
-          <button type="button" class="btn-print" data-en="Print Reading Plan" data-zh="列印讀經卡" onclick="window.print()">列印讀經卡</button>
         </div>
-        <div class="rp-prog-wrap">
-          <div class="rp-prog-label" id="rpProgLabel">0 / 54</div>
-          <div class="rp-prog-bar"><div class="rp-prog-fill" id="rpProgFill" style="width:0%"></div></div>
+
+        <!-- View 1: 613 Mitzvot -->
+        <div class="view active" id="view-cmd-timeline">
+          <div class="stats-bar">
+            <div class="stats-inner">
+              <span class="flabel" data-en="Book" data-zh="卷書">卷書</span>
+              <div class="filters" id="cmdBookFilters">
+                <button type="button" class="fbtn fa" data-en="All" data-f="all" data-zh="全部">全部</button>
+                <button type="button" class="fbtn f-Gen" data-en="Genesis" data-f="Gen" data-zh="創世記">創世記</button>
+                <button type="button" class="fbtn f-Exo" data-en="Exodus" data-f="Exo" data-zh="出埃及記">出埃及記</button>
+                <button type="button" class="fbtn f-Lev" data-en="Leviticus" data-f="Lev" data-zh="利未記">利未記</button>
+                <button type="button" class="fbtn f-Num" data-en="Numbers" data-f="Num" data-zh="民數記">民數記</button>
+                <button type="button" class="fbtn f-Deu" data-en="Deuteronomy" data-f="Deu" data-zh="申命記">申命記</button>
+              </div>
+              <div class="stat-pills">
+                <span class="spill gen" id="sGen"></span>
+                <span class="spill exo" id="sExo"></span>
+                <span class="spill lev" id="sLev"></span>
+                <span class="spill num" id="sNum"></span>
+                <span class="spill deu" id="sDeu"></span>
+              </div>
+            </div>
+            <div class="stats-inner" style="margin-top:8px;">
+              <span class="flabel" data-en="Type" data-zh="性質">性質</span>
+              <div class="type-filters" id="typeFilters">
+                <button type="button" class="tfbtn tfa" data-en="All types" data-type="all" data-zh="全部性質">全部性質</button>
+                <button type="button" class="tfbtn" data-type="positive"><span class="type-dot" style="background:var(--pos-fg)"></span><span data-en="Positive (248)" data-zh="積極當行 (248)">積極當行 (248)</span></button>
+                <button type="button" class="tfbtn" data-type="negative"><span class="type-dot" style="background:var(--neg-fg)"></span><span data-en="Negative (365)" data-zh="消極禁戒 (365)">消極禁戒 (365)</span></button>
+              </div>
+              <div class="search-wrap">
+                <input class="search-input" id="cmdSearchInput" placeholder="搜尋誡命內容、經文或編號..." type="search" />
+              </div>
+              <div class="order-wrap">
+                <select class="cmd-sort-select" id="cmdSortSelect" aria-label="Sort commandments">
+                  <option data-en="By 14 Legal Categories" data-zh="按 14 法典分類" value="category">按 14 法典分類</option>
+                  <option data-en="By Scripture Order (Gen → Deu)" data-zh="按五書經文順序（創→申）" value="scripture">按五書經文順序（創→申）</option>
+                  <option data-en="By Polarity (Positive 248 / Negative 365)" data-zh="按積極 (248) / 消極 (365)" value="polarity">按積極 (248) / 消極 (365)</option>
+                </select>
+              </div>
+              <div class="progress-wrap" id="cmdProgWrap"></div>
+            </div>
+          </div>
+          <main id="cmdMain"></main>
         </div>
-        <div class="rp-list" id="readingList"></div>
+
+        <!-- View 2: Narratives -->
+        <div class="view" id="view-nar-timeline">
+          <div class="stats-bar">
+            <div class="stats-inner">
+              <span class="flabel" data-en="Book" data-zh="卷書">卷書</span>
+              <div class="filters" id="narFilters">
+                <button type="button" class="fbtn fa" data-en="All" data-f="all" data-zh="全部">全部</button>
+                <button type="button" class="fbtn f-Gen" data-en="Genesis" data-f="Gen" data-zh="創世記">創世記</button>
+                <button type="button" class="fbtn f-Exo" data-en="Exodus" data-f="Exo" data-zh="出埃及記">出埃及記</button>
+                <button type="button" class="fbtn f-Lev" data-en="Leviticus" data-f="Lev" data-zh="利未記">利未記</button>
+                <button type="button" class="fbtn f-Num" data-en="Numbers" data-f="Num" data-zh="民數記">民數記</button>
+                <button type="button" class="fbtn f-Deu" data-en="Deuteronomy" data-f="Deu" data-zh="申命記">申命記</button>
+              </div>
+              <div class="search-wrap" style="margin-left:auto;">
+                <input class="search-input" id="narSearchInput" placeholder="搜尋歷史事件、人物或經文..." type="search" />
+              </div>
+            </div>
+          </div>
+          <main id="narMain"></main>
+        </div>
+
+        <!-- View 3: Matrix -->
+        <div class="view" id="view-matrix">
+          <div class="matrix-intro" data-en="Compact matrix of all 613 commandments × 5 books. Click any row to open its Masoretic exegesis." data-zh="613 條誡命 × 5 卷書對照矩陣。有色格子代表該卷書包含此誡命，點擊任一行即時開啟原文釋經。"></div>
+          <div class="matrix-scroll">
+            <table class="matrix-table" id="matrixTable">
+              <thead>
+                <tr>
+                  <th style="width:36px">#</th>
+                  <th data-en="Commandment" data-zh="誡命名稱與經文">誡命名稱與經文</th>
+                  <th class="gc" data-en="Gen" data-zh="創" style="background:var(--gen-light);color:var(--gen)">創</th>
+                  <th class="gc" data-en="Exo" data-zh="出" style="background:var(--exo-light);color:var(--exo)">出</th>
+                  <th class="gc" data-en="Lev" data-zh="利" style="background:var(--lev-light);color:var(--lev)">利</th>
+                  <th class="gc" data-en="Num" data-zh="民" style="background:var(--num-light);color:var(--num)">民</th>
+                  <th class="gc" data-en="Deu" data-zh="申" style="background:var(--deu-light);color:var(--deu)">申</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- View 4: Journey Map -->
+        <div class="view" id="view-map">
+          <div class="map-layout">
+            <div class="map-left-col">
+              <div class="map-title-bar">
+                <h3 data-en="Biblical Journey: From Ur of the Chaldees to the Conquest of Canaan" data-zh="救贖歷史旅程地圖：從迦勒底的吾珥到征服迦南">救贖歷史旅程地圖：從迦勒底的吾珥到征服迦南</h3>
+                <p data-en="Interactive Fertile Crescent map: Abraham's calling, Patriarchs, Joseph in Egypt, the Exodus, and Joshua's conquest" data-zh="新月沃土全景互動地圖：亞伯拉罕蒙召、列祖足跡、約瑟下埃及、出埃及曠野四十載與征服應許之地"></p>
+              </div>
+              <div class="map-controls-row">
+                <div class="map-era-bar" id="mapEraFilters">
+                  <button type="button" class="map-era-btn active" data-en="All Routes" data-era="all" data-zh="全景總覽">全景總覽</button>
+                  <button type="button" class="map-era-btn" data-en="1. Patriarchs" data-era="patriarchs" data-zh="1. 列祖時期">1. 列祖時期</button>
+                  <button type="button" class="map-era-btn" data-en="2. Joseph" data-era="joseph" data-zh="2. 約瑟生平">2. 約瑟生平</button>
+                  <button type="button" class="map-era-btn" data-en="3. Exodus &amp; Wilderness" data-era="exodus" data-zh="3. 出埃及與曠野">3. 出埃及與曠野</button>
+                  <button type="button" class="map-era-btn" data-en="4. Conquest" data-era="conquest" data-zh="4. 征服迦南">4. 征服迦南</button>
+                </div>
+                <button type="button" class="map-zoom-toggle" data-en="Focus: Canaan &amp; Sinai" data-zh="視野：迦南與西奈特寫" id="mapZoomToggleBtn">視野：迦南與西奈特寫</button>
+              </div>
+              <div class="map-svg-wrap" id="mapSvgContainer"></div>
+              <div class="map-legend-row" id="mapLegendRow"></div>
+            </div>
+            <div class="map-sidebar" id="mapSidebar">
+              <div class="station-card" id="stationCard">
+                <div class="station-placeholder" data-en="Click any location marker on the map to see its historical events and commandments" data-zh="請點擊地圖上的站點圖示以查看歷史記事與律法"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- View 5: Category Grid -->
+        <div class="view" id="view-category-grid">
+          <div class="cg-container">
+            <div class="cg-intro" data-en="Dot Matrix: 14 Legal Categories × 5 Books of the Torah" data-zh="點陣矩陣：14 大法典領域 × 摩西五卷書的誡命密度。點擊任一氣泡查看對應清單。"></div>
+            <div id="categoryGridWrap"></div>
+            <div class="cg-detail-panel" id="categoryGridDetail"></div>
+          </div>
+        </div>
+
+        <!-- View 6: 54-Week Study Plan -->
+        <div class="view" id="view-reading">
+          <div class="rp-container">
+            <div class="rp-header">
+              <div>
+                <div class="rp-title" data-en="54-Week Torah Study Plan (Parashat HaShavua)" data-zh="54 週妥拉每週讀經計劃 (Parashat HaShavua)"></div>
+                <div class="rp-subtitle" data-en="Traditional weekly reading cycle mapping scripture ranges and the 613 commandments. Click any portion to open its full interlinear commentary." data-zh="猶太傳統每週讀經循環，完整對應經文範圍與涵蓋之誡命。勾選可儲存進度，點擊篇名直接進入逐字釋經。"></div>
+              </div>
+              <button type="button" class="btn-print" data-en="Print Reading Plan" data-zh="列印讀經卡" onclick="window.print()">列印讀經卡</button>
+            </div>
+            <div class="rp-prog-wrap">
+              <div class="rp-prog-label" id="rpProgLabel">0 / 54</div>
+              <div class="rp-prog-bar"><div class="rp-prog-fill" id="rpProgFill" style="width:0%"></div></div>
+            </div>
+            <div class="rp-list" id="readingList"></div>
+          </div>
+        </div>
+
+        <!-- View 7: Statistics -->
+        <div class="view" id="view-stats">
+          <div id="statsContent"></div>
+        </div>
+      </main>
+
+      <!-- ══ WORKSPACE 4: NATIVE INTERACTIVE STUDIES (ZERO SUB-NAVBAR) ══ -->
+      <main id="studiesWorkspace" class="workspace">
+        <div id="studyMount"></div>
+      </main>
+
+      <footer class="studio-footer">
+        <span data-en="Torah Studio · Maimonides’ Sefer HaMitzvot &amp; Mishneh Torah · Revised JPS + CUV + Masoretic WLC · Sefaria.org (CC-BY-SA)" data-zh="Torah Studio 妥拉研讀平台 · 邁蒙尼德《誡命書》與《密西拿妥拉》· 馬所拉原文 + JPS + 和合本 · Sefaria.org (CC-BY-SA)"></span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ══ SLIDE-OVER 54-PARASHAH PICKER DRAWER ══ -->
+  <div id="psideBackdrop" class="pside-backdrop"></div>
+  <aside id="parashahPickerDrawer" class="parashah-picker-drawer" aria-label="54 Parashot Directory">
+    <div class="pside-head">
+      <div class="pside-top-row">
+        <span class="pside-title" data-zh="54 篇妥拉目錄" data-en="54 Parashot Directory">54 篇妥拉目錄</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="shabbatJumpBtn" class="pside-shabbat-btn" type="button" data-zh="本週伴讀" data-en="This Week">本週伴讀</button>
+          <button id="psideCloseBtn" class="drawer-close" style="width:32px;height:32px;" type="button" aria-label="Close Parashah list">&times;</button>
+        </div>
+      </div>
+      <input id="parashahSidebarSearch" class="pside-search" type="search" data-placeholder-zh="篩選篇名、編號或希伯來文…" data-placeholder-en="Filter Parashah name or #…" placeholder="篩選篇名、編號或希伯來文…" />
+      <div class="book-filter-pills">
+        <button type="button" class="book-pill active" data-book="ALL" data-zh="全部" data-en="All">全部</button>
+        <button type="button" class="book-pill" data-book="Gen" data-zh="創" data-en="Gen">創</button>
+        <button type="button" class="book-pill" data-book="Exo" data-zh="出" data-en="Exo">出</button>
+        <button type="button" class="book-pill" data-book="Lev" data-zh="利" data-en="Lev">利</button>
+        <button type="button" class="book-pill" data-book="Num" data-zh="民" data-en="Num">民</button>
+        <button type="button" class="book-pill" data-book="Deu" data-zh="申" data-en="Deu">申</button>
       </div>
     </div>
-
-    <!-- View 8: Statistics -->
-    <div class="view" id="view-stats">
-      <div id="statsContent"></div>
-    </div>
-
-    <footer class="studio-footer">
-      <span data-en="Torah Studio · Maimonides’ Sefer HaMitzvot &amp; Mishneh Torah · Revised JPS + CUV + Masoretic WLC · Sefaria.org (CC-BY-SA)" data-zh="Torah Studio 妥拉研讀平台 · 邁蒙尼德《誡命書》與《密西拿妥拉》· 馬所拉原文 + JPS + 和合本 · Sefaria.org (CC-BY-SA)"></span>
-    </footer>
-  </main>
-
-  <!-- ══ WORKSPACE 4: INTERACTIVE SPECIAL STUDIES ══ -->
-  <main id="studiesWorkspace" class="workspace">
-    <div class="studies-rail-bar">
-      <div class="studies-tabs" role="tablist" aria-label="Interactive Study Modules">
-        <button type="button" class="study-tab-btn active" data-study="jewish-calendar" role="tab" aria-selected="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span data-zh="猶太節期與農業循環" data-en="Jewish Calendar &amp; Cycle">猶太節期與農業循環</span>
-        </button>
-        <button type="button" class="study-tab-btn" data-study="patriarchs-lifespan" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          <span data-zh="始祖壽命世代圖" data-en="Patriarchs Lifespan">始祖壽命世代圖</span>
-        </button>
-        <button type="button" class="study-tab-btn" data-study="genesis-family" role="tab" aria-selected="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.5" x2="6.5" y2="16.5"/><line x1="13.5" y1="7.5" x2="17.5" y2="16.5"/></svg>
-          <span data-zh="創世記家族動力學" data-en="Genesis Family Dynamics">創世記家族動力學</span>
-        </button>
-      </div>
-      <div id="studyBridgeGroup" class="study-bridge-group"></div>
-    </div>
-    <div id="studyMount"></div>
-  </main>
+    <div id="parashahListScroll" class="parashah-list-scroll"></div>
+  </aside>
 
   <!-- ══ MOBILE BOTTOM NAVIGATION BAR (< 1024px) ══ -->
   <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
     <button type="button" class="mob-nav-btn active" data-mode="overview">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
       <span data-zh="總覽" data-en="Overview">總覽</span>
     </button>
     <button type="button" class="mob-nav-btn" data-mode="commentary">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <span data-zh="釋經" data-en="Read">釋經</span>
     </button>
     <button type="button" class="mob-nav-btn" data-mode="explorer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/></svg>
       <span data-zh="圖譜" data-en="Atlas">圖譜</span>
     </button>
     <button type="button" class="mob-nav-btn" data-mode="studies">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
       <span data-zh="專題" data-en="Studies">專題</span>
     </button>
   </nav>
@@ -484,7 +445,7 @@
   <div id="searchBackdrop" class="search-backdrop">
     <div class="search-modal" role="dialog" aria-modal="true" aria-label="Global Torah Search">
       <div class="search-input-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input id="globalSearchInput" class="search-input" type="search" data-placeholder-zh="搜尋 54 篇妥拉、613 誡命、146 敘事、專題或經文 (如 Gen 1:1, 出 20:2)…" data-placeholder-en="Search 54 Parashot, 613 Mitzvot, Narratives, Studies, or Verse (Gen 1:1, Exo 20:2)…" placeholder="搜尋 54 篇妥拉、613 誡命、146 敘事、專題或經文 (如 Gen 1:1, 出 20:2)…" autocomplete="off" />
         <span class="search-kbd">ESC</span>
       </div>
@@ -497,6 +458,7 @@
   <script src="data/commandments.js"></script>
   <script src="data/narratives.js"></script>
   <script src="data/parashot.js"></script>
+  <script src="data/genesis-family-data.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/app.js"></script>
   <script src="js/views/timeline.js"></script>
@@ -504,18 +466,18 @@
   <script src="js/views/stats.js"></script>
   <script src="js/views/reading.js"></script>
   <script src="js/views/map.js"></script>
-  <script src="js/views/radial.js"></script>
   <script src="js/views/category-grid.js"></script>
 
-  <!-- ══ UNIFIED STUDIO PLATFORM SCRIPTS ══ -->
+  <!-- ══ NATIVE INTERACTIVE STUDIES ══ -->
+  <script src="js/studies/jewish-calendar.js"></script>
+  <script src="js/studies/patriarchs-lifespan.js"></script>
+  <script src="js/studies/genesis-family.js"></script>
+
+  <!-- ══ UNIFIED STUDIO CORE ══ -->
   <script src="js/data-loader.js"></script>
   <script src="js/interlinear.js"></script>
   <script src="js/exegesis-drawer.js"></script>
   <script src="js/commentary-reader.js"></script>
-  <script src="data/genesis-family-data.js"></script>
-  <script src="js/studies/jewish-calendar.js"></script>
-  <script src="js/studies/patriarchs-lifespan.js"></script>
-  <script src="js/studies/genesis-family.js"></script>
   <script src="js/studio.js"></script>
 </body>
 </html>

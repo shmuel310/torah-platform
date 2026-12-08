@@ -1,10 +1,9 @@
 // ============================================================================
-// EXEGESIS-DRAWER.JS — Unified Slide-Over / Bottom-Sheet Exegesis Inspector
-// Unifies Commandment Detail + Narrative Detail + Masoretic Interlinear + Exposition
+// EXEGESIS-DRAWER.JS — Unified Bilingual Slide-Over / Bottom-Sheet Inspector
 // ============================================================================
 
 window.ExegesisDrawer = (function () {
-  let activeState = null; // { kind: 'cmd'|'nar'|'verse', id }
+  let activeState = null;
 
   function els() {
     return {
@@ -27,7 +26,6 @@ window.ExegesisDrawer = (function () {
     const { backdrop, drawer } = els();
     if (backdrop) backdrop.classList.remove('open');
     if (drawer) drawer.classList.remove('open');
-    document.body.style.overflow = '';
   }
 
   function showLoading(kickerText, titleText) {
@@ -44,11 +42,14 @@ window.ExegesisDrawer = (function () {
     showLoading(kickerText, titleText);
 
     try {
-      const [ci, pdata] = await Promise.all([
-        TorahData.loadCrossIndex(),
-        TorahData.loadParashah(pid)
-      ]);
       const lang = typeof I18N !== 'undefined' ? I18N.get() : 'zh';
+      const [ci, rawPdata, zhData] = await Promise.all([
+        TorahData.loadCrossIndex(),
+        TorahData.loadParashah(pid),
+        lang === 'zh' ? TorahData.loadParashahZh(pid) : Promise.resolve(null)
+      ]);
+      const curLang = typeof I18N !== 'undefined' ? I18N.get() : 'zh';
+      const pdata = TorahData.resolveLocalizedParashah(rawPdata, zhData, curLang);
       const found = verseKey ? TorahData.findVerseInParashah(pdata, verseKey) : null;
       const { body, openFullBtn, metaInfo } = els();
 
@@ -61,10 +62,10 @@ window.ExegesisDrawer = (function () {
 
         if (found.exposition && found.exposition.length) {
           html += `<div class="comm-expo-main" style="margin-top:16px;">`;
-          html += `<div style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:6px;">${lang === 'zh' ? '經文釋經 · Theological Exposition' : 'Theological Exposition'}</div>`;
+          html += `<div style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:6px;">${curLang === 'zh' ? '經文釋經 · Theological Exposition' : 'Theological Exposition'}</div>`;
           for (const ex of found.exposition) {
-            html += `<h3 style="font-size:17px;margin-top:8px;">${ex.vref ? `<span class="vref-chip">${ex.vref}</span>` : ''}<span>${ex.heading}</span></h3>`;
-            html += ex.html;
+            html += `<h3 style="font-size:17px;margin-top:8px;">${ex.vref ? `<span class="vref-chip">${ex.vref}</span>` : ''}<span>${ex.heading_display || ex.heading}</span></h3>`;
+            html += (ex.html_display || ex.html);
           }
           html += `</div>`;
         }
@@ -73,7 +74,7 @@ window.ExegesisDrawer = (function () {
           html += `<div class="comm-marginalia" style="position:static;margin-top:18px;">${found.marginaliaHtml}</div>`;
         }
       } else {
-        html += `<p style="font-family:var(--font-serif);font-size:16px;color:var(--ink2);line-height:1.68;">${pdata.heroSummary || ''}</p>`;
+        html += `<p style="font-family:var(--font-serif);font-size:16px;color:var(--ink2);line-height:1.68;">${pdata.heroSummary_display || pdata.heroSummary || ''}</p>`;
         if (pdata.parts[0] && pdata.parts[0].verses.length) {
           html += `<div class="il-card" style="padding:10px 14px;">`;
           html += InterlinearUI.renderVerseRow(pdata.parts[0].verses[0], ci, { compact: true });
@@ -83,7 +84,6 @@ window.ExegesisDrawer = (function () {
 
       body.innerHTML = html;
 
-      // Wire nested pills inside the drawer so users can hop across linked mitzvot/narratives
       body.querySelectorAll('[data-open-cmd]').forEach(btn => {
         btn.addEventListener('click', () => openForCommandment(btn.dataset.openCmd));
       });
@@ -91,10 +91,10 @@ window.ExegesisDrawer = (function () {
         btn.addEventListener('click', () => openForNarrative(btn.dataset.openNar));
       });
 
-      metaInfo.textContent = lang === 'zh'
+      metaInfo.textContent = curLang === 'zh'
         ? `第 ${pdata.id} 篇 · ${pdata.name_zh} (${pdata.range_zh})`
         : `Parashah #${pdata.id} · ${pdata.name_en} (${pdata.range})`;
-      openFullBtn.textContent = lang === 'zh'
+      openFullBtn.textContent = curLang === 'zh'
         ? '在釋經模式開啟整篇 →'
         : 'Open Full Parashah →';
       openFullBtn.onclick = () => {

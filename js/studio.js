@@ -1,50 +1,33 @@
 // ============================================================================
-// STUDIO.JS — Unified 4-Pillar Workspace Orchestrator
-// Overview · 54-Parashah Commentary · 8-View Atlas · 3 Harmonized Studies
+// STUDIO.JS — Single-Level Unified Sidebar Orchestrator (Zero Double Navbars)
+// 1-Click Access: Overview · 54-Parashah Commentary · 7 Atlas Views · 3 Studies
 // ============================================================================
 
 window.TorahStudio = (function () {
   const STUDIES_CONFIG = {
     'jewish-calendar': {
       id: 'jewish-calendar',
-      src: 'modules/jewish-calendar.html',
       title_zh: '猶太節期與農業循環',
-      title_en: 'Jewish Calendar & Agricultural Cycle',
+      title_en: 'Jewish Calendar & Cycle',
       desc_zh: '互動節期輪盤，對照猶太曆、以色列農耕季節與摩西五經節期律法。',
-      desc_en: 'Interactive festival wheel mapping the Hebrew calendar, Israelite agricultural seasons, and Torah moedim.',
-      keywords: 'calendar festival moedim passover sukkot shavuot yom kippur 節期 農業 曆法 逾越節 住棚節',
-      bridges: [
-        { label_zh: '利 23:4 節期總綱', label_en: 'Lev 23:4 Appointed Times', vk: 'LEV:23:4' },
-        { label_zh: '民 28:2 節期獻祭', label_en: 'Num 28:2 Festival Offerings', vk: 'NUM:28:2' },
-        { label_zh: '申 16:1 三大朝聖節', label_en: 'Deu 16:1 Pilgrimage Feasts', vk: 'DEU:16:1' }
-      ]
+      desc_en: 'Interactive festival wheel mapping the Hebrew calendar, agricultural seasons, and Torah moedim.',
+      keywords: 'calendar festival moedim passover sukkot shavuot yom kippur 節期 農業 曆法 逾越節 住棚節'
     },
     'patriarchs-lifespan': {
       id: 'patriarchs-lifespan',
-      src: 'modules/patriarchs-lifespan.html',
-      title_zh: '創世記始祖壽命世代圖',
-      title_en: 'Genesis Patriarchs Lifespan',
-      desc_zh: '從亞當到約瑟 23 代始祖壽命重疊時間軸，對照洪水與巴別塔年代。',
-      desc_en: 'Overlapping lifespan timeline from Adam to Joseph, showing Flood and Babel intersections.',
-      keywords: 'patriarchs lifespan genealogy adam noah methuselah abraham 始祖 壽命 世代 家譜 亞當 挪亞 瑪土撒拉',
-      bridges: [
-        { label_zh: '創 5:1 亞當家譜', label_en: 'Gen 5:1 Adam Genealogy', vk: 'GEN:5:1' },
-        { label_zh: '創 11:10 閃的後代', label_en: 'Gen 11:10 Shem to Abram', vk: 'GEN:11:10' }
-      ]
+      title_zh: '始祖壽命世代圖',
+      title_en: 'Patriarchs Lifespan',
+      desc_zh: '從亞當到以實瑪利 21 代始祖壽命重疊時間軸，對照洪水與巴別塔年代。',
+      desc_en: 'Overlapping 21-generation lifespan timeline from Adam to Ishmael across the Flood watershed.',
+      keywords: 'patriarchs lifespan genealogy adam noah methuselah abraham 始祖 壽命 世代 家譜 亞當 挪亞 瑪土撒拉'
     },
     'genesis-family': {
       id: 'genesis-family',
-      src: 'modules/genesis-family.html',
-      title_zh: '創世記家族動力學剖析',
-      title_en: 'Genesis Family Dynamics System',
-      desc_zh: '剖析亞伯拉罕、以撒、雅各到約瑟四代的家族三角關係、創傷傳遞與和解路徑。',
-      desc_en: 'Systemic family-dynamics analysis across Abraham, Isaac, Jacob, and Joseph: triangles, trauma, and reconciliation.',
-      keywords: 'family dynamics trauma genealogy abraham isaac jacob joseph 家族 動力 創傷 亞伯拉罕 以撒 雅各 約瑟',
-      bridges: [
-        { label_zh: '創 12:1 亞伯蘭蒙召', label_en: 'Gen 12:1 Call of Abram', vk: 'GEN:12:1' },
-        { label_zh: '創 25:23 雙子神諭', label_en: 'Gen 25:23 Twin Oracle', vk: 'GEN:25:23' },
-        { label_zh: '創 37:3 彩衣與偏愛', label_en: 'Gen 37:3 Joseph Coat', vk: 'GEN:37:3' }
-      ]
+      title_zh: '創世記家族動力學',
+      title_en: 'Genesis Family Dynamics',
+      desc_zh: '剖析亞伯拉罕、以撒、雅各到約瑟五代 31 位成員的家族三角關係、創傷傳遞與和解路徑。',
+      desc_en: 'Systemic family-dynamics analysis across 5 generations (31 figures): triangles, trauma, and reconciliation.',
+      keywords: 'family dynamics trauma genealogy abraham isaac jacob joseph 家族 動力 創傷 亞伯拉罕 以撒 雅各 約瑟'
     }
   };
 
@@ -56,22 +39,21 @@ window.TorahStudio = (function () {
     { key: 'Deu', abbr: '申', he: 'דְּבָרִים',  en: 'Deuteronomy', zh: '申命記',   firstPid: 44, parashot: 11, color: 'var(--deu)' }
   ];
 
+  // 7 Atlas Views (Torah Wheel removed as requested)
   const ATLAS_TILES = [
-    { view: 'cmd-timeline',  zh: '613 誡命檢索', en: '613 Mitzvot',       desc_zh: '按 14 法典、五卷書或積極/消極檢索全部誡命', desc_en: 'Browse all 613 Mitzvot by book, category, or polarity', icon: 'list' },
-    { view: 'nar-timeline',  zh: '146 歷史敘事', en: '146 Narratives',    desc_zh: '從創世到摩西之死的救贖歷史關鍵事件',        desc_en: 'Key Pentateuch narrative milestones from Creation to Moab', icon: 'book' },
-    { view: 'map',           zh: '救贖旅程地圖', en: 'Journey Map',       desc_zh: '從吾珥、迦南到西奈與曠野四十載互動地圖',    desc_en: 'Interactive Fertile Crescent, Exodus & Wilderness map', icon: 'map' },
-    { view: 'radial',        zh: '妥拉之輪',     en: 'Torah Wheel',       desc_zh: '613 誡命極坐標環形輪盤與即時經文檢視',        desc_en: 'Circular polar explorer for all 613 commandments', icon: 'compass' },
-    { view: 'category-grid', zh: '14×5 類別矩陣', en: 'Category Matrix',   desc_zh: '14 大法典主題與摩西五卷書的氣泡密度圖',      desc_en: '14 legal books × 5 Torah books bubble density grid', icon: 'grid' },
-    { view: 'matrix',        zh: '五書對照矩陣', en: 'Five Books Matrix', desc_zh: '並排比對每條誡命在五卷書中的分佈與重述',      desc_en: 'Compact side-by-side matrix of commandments across 5 books', icon: 'table' },
+    { view: 'cmd-timeline',  zh: '613 誡命',      en: '613 Mitzvot',       desc_zh: '按 14 法典、五卷書或積極/消極檢索全部誡命', desc_en: 'Browse all 613 Mitzvot by book, category, or polarity', icon: 'list' },
+    { view: 'nar-timeline',  zh: '歷史敘事',      en: '146 Narratives',    desc_zh: '從創世到摩西之死的救贖歷史關鍵事件',        desc_en: 'Key Pentateuch narrative milestones from Creation to Moab', icon: 'book' },
+    { view: 'map',           zh: '救贖旅程地圖',  en: 'Journey Map',       desc_zh: '從吾珥、迦南到西奈與曠野四十載互動地圖',    desc_en: 'Interactive Fertile Crescent, Exodus & Wilderness map', icon: 'map' },
+    { view: 'category-grid', zh: '類別矩陣',      en: 'Category Grid',     desc_zh: '14 大法典主題與摩西五卷書的氣泡密度圖',      desc_en: '14 legal books × 5 Torah books bubble density grid', icon: 'grid' },
+    { view: 'matrix',        zh: '五書矩陣',      en: 'Five Books Matrix', desc_zh: '並排比對每條誡命在五卷書中的分佈與重述',      desc_en: 'Compact side-by-side matrix of commandments across 5 books', icon: 'table' },
     { view: 'reading',       zh: '54 週讀經計劃', en: '54-Week Plan',      desc_zh: '猶太傳統每週妥拉伴讀進度追蹤與列印卡',        desc_en: 'Annual Parashat HaShavua cycle with progress & print view', icon: 'check' },
-    { view: 'stats',         zh: '統計分析',     en: 'Statistics',        desc_zh: '卷書分佈、積極/消極比例與法典統計視覺化',     desc_en: 'Book distributions, polarity ratios, and pattern charts', icon: 'chart' }
+    { view: 'stats',         zh: '統計分析',      en: 'Statistics',        desc_zh: '卷書分佈、積極/消極比例與法典統計視覺化',     desc_en: 'Book distributions, polarity ratios, and pattern charts', icon: 'chart' }
   ];
 
   const SVG_ICONS = {
     list:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
     book:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
     map:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>',
-    compass: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
     grid:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
     table:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>',
     check:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
@@ -84,6 +66,7 @@ window.TorahStudio = (function () {
   let crossIndex = null;
   let searchIndex = null;
   let activeMode = 'overview';
+  let activeAtlasView = 'cmd-timeline';
   let activeParashahId = 1;
   let activeStudyId = 'jewish-calendar';
   let activeBookFilter = 'ALL';
@@ -119,7 +102,6 @@ window.TorahStudio = (function () {
         moon.style.display = currentTheme === 'dark' ? 'none' : 'block';
       }
     }
-    syncStudyIframeState();
   }
 
   function applyReadScale(scale) {
@@ -131,32 +113,74 @@ window.TorahStudio = (function () {
     });
   }
 
-  function syncStudyIframeState() {
-    const frame = document.getElementById('studyFrame');
-    if (frame && frame.contentWindow) {
-      try {
-        frame.contentWindow.postMessage({
-          type: 'STUDIO_SYNC_STATE',
-          lang: typeof I18N !== 'undefined' ? I18N.get() : 'zh',
-          theme: currentTheme
-        }, '*');
-      } catch (e) {}
-    }
-  }
-
   function syncProgressUI() {
     const done = getCompleted();
     const pill = document.getElementById('studioProgressPill');
     if (pill) {
       const txt = pill.querySelector('.progress-text');
       if (txt) txt.textContent = `${done.length}/54`;
-      else pill.textContent = `${done.length}/54`;
     }
-    renderParashahSidebar();
-    renderOverview();
+    renderParashahPickerList();
+    if (activeMode === 'overview') renderOverview();
     if (typeof window.renderReadingPlan === 'function') {
       try { window.renderReadingPlan(); } catch (e) {}
     }
+  }
+
+  function updatePageTitle() {
+    const el = document.getElementById('topbarPageTitle');
+    if (!el) return;
+    const lang = typeof I18N !== 'undefined' ? I18N.get() : 'zh';
+    if (activeMode === 'overview') {
+      el.textContent = lang === 'zh' ? '總覽' : 'Overview';
+    } else if (activeMode === 'commentary') {
+      const pm = crossIndex && crossIndex.parashahMeta[activeParashahId - 1];
+      el.textContent = pm
+        ? (lang === 'zh' ? `第 ${pm.id} 篇 · ${pm.name_zh}` : `#${pm.id} · ${pm.name_en}`)
+        : (lang === 'zh' ? '逐字釋經' : 'Commentary');
+    } else if (activeMode === 'explorer') {
+      const tile = ATLAS_TILES.find(t => t.view === activeAtlasView);
+      el.textContent = tile ? (lang === 'zh' ? tile.zh : tile.en) : (lang === 'zh' ? '宏觀圖譜' : 'Atlas');
+    } else if (activeMode === 'studies') {
+      const st = STUDIES_CONFIG[activeStudyId];
+      el.textContent = st ? (lang === 'zh' ? st.title_zh : st.title_en) : (lang === 'zh' ? '專題互動' : 'Studies');
+    }
+  }
+
+  function highlightNavState() {
+    document.querySelectorAll('.rail-link').forEach(btn => {
+      const mode = btn.dataset.navMode;
+      const view = btn.dataset.navView;
+      const study = btn.dataset.navStudy;
+      let isAct = false;
+      if (mode === 'overview' && activeMode === 'overview') isAct = true;
+      else if (mode === 'commentary' && activeMode === 'commentary') isAct = true;
+      else if (mode === 'explorer' && activeMode === 'explorer' && view === activeAtlasView) isAct = true;
+      else if (mode === 'studies' && activeMode === 'studies' && study === activeStudyId) isAct = true;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-current', isAct ? 'page' : 'false');
+    });
+
+    document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+      const isAct = btn.dataset.mode === activeMode;
+      btn.classList.toggle('active', isAct);
+      btn.setAttribute('aria-current', isAct ? 'page' : 'false');
+    });
+    updatePageTitle();
+  }
+
+  function closeMobileAppDrawer() {
+    const rail = document.getElementById('appNavRail');
+    const bd = document.getElementById('appNavBackdrop');
+    if (rail) rail.classList.remove('open');
+    if (bd) bd.classList.remove('open');
+  }
+
+  function openMobileAppDrawer() {
+    const rail = document.getElementById('appNavRail');
+    const bd = document.getElementById('appNavBackdrop');
+    if (rail) rail.classList.add('open');
+    if (bd) bd.classList.add('open');
   }
 
   // ── Render Overview Command Center ──
@@ -215,8 +239,8 @@ window.TorahStudio = (function () {
               <div class="ov-kicker">${lang === 'zh' ? '統一妥拉研讀平台 · 宏觀與微觀互聯' : 'UNIFIED TORAH STUDIO · MACRO & MICRO EXEGESIS'}</div>
               <h1>${lang === 'zh' ? '摩西五經：54 篇希伯來逐字釋經與 613 誡命圖譜' : 'The Five Books of Moses: 54-Parashah Interlinear & 613 Mitzvot Atlas'}</h1>
               <p class="ov-hero-desc">${lang === 'zh'
-                ? '整合 54 篇馬所拉希伯來逐字文法釋經、和合本與 JPS 平行經文、邁蒙尼德 613 條誡命、146 個歷史敘事、新月沃土地圖與三大互動專題——全部內容雙向互聯，一鍵切換。'
-                : 'Unifying all 54 Masoretic Hebrew interlinear commentaries (JPS + CUV), Maimonides’ 613 Mitzvot, 146 narrative milestones, Fertile Crescent Journey Map, and 3 interactive study modules in one cross-linked workspace.'}</p>
+                ? '整合 54 篇馬所拉希伯來逐字文法釋經、和合本與 JPS 平行經文、邁蒙尼德 613 條誡命、146 個歷史敘事、新月沃土地圖與三大互動專題——全部內容單層直達、雙向互聯。'
+                : 'Unifying all 54 Masoretic Hebrew interlinear commentaries (JPS + CUV), Maimonides’ 613 Mitzvot, 146 narrative milestones, Fertile Crescent Journey Map, and 3 interactive study modules in one flat, cross-linked workspace.'}</p>
             </div>
             <div class="ov-hero-stats">
               <div class="ov-stat"><span class="ov-stat-num">${totals.parashot}</span><span class="ov-stat-lbl">${lang === 'zh' ? '週妥拉釋經' : 'Parashot'}</span></div>
@@ -250,15 +274,15 @@ window.TorahStudio = (function () {
         <section class="ov-section">
           <div class="ov-section-head">
             <h2>${lang === 'zh' ? '摩西五經卷書總覽' : 'Five Books of the Torah'}</h2>
-            <p>${lang === 'zh' ? '任選一卷書，直接進入釋經或篩選該卷誡命' : 'Jump directly into any book’s commentary or Mitzvot'}</p>
+            <p>${lang === 'zh' ? '任選一卷書，一鍵進入逐字釋經或篩選該卷誡命' : 'Jump directly into any book’s commentary or Mitzvot'}</p>
           </div>
           <div class="ov-books-grid">${booksHtml}</div>
         </section>
 
         <section class="ov-section">
           <div class="ov-section-head">
-            <h2>${lang === 'zh' ? '宏觀圖譜與 613 誡命視角' : 'Macro Atlas & 613 Mitzvot Views'}</h2>
-            <p>${lang === 'zh' ? '8 種系統化視角，點擊任何條目即時開啟希伯來原文釋經抽屜' : '8 systemic views — click any item to open its Masoretic exegesis drawer'}</p>
+            <h2>${lang === 'zh' ? '宏觀圖譜視角' : 'Macro Atlas Views'}</h2>
+            <p>${lang === 'zh' ? '7 種系統化視角，點擊任何條目即時開啟希伯來原文釋經抽屜' : '7 systemic views — click any item to open its Masoretic exegesis drawer'}</p>
           </div>
           <div class="ov-bento-grid">${atlasHtml}</div>
         </section>
@@ -274,13 +298,10 @@ window.TorahStudio = (function () {
     `;
 
     const shabbatBtn = document.getElementById('ovOpenShabbatBtn');
-    if (shabbatBtn && shabbat) {
-      shabbatBtn.addEventListener('click', () => openCommentary(shabbat.id));
-    }
+    if (shabbatBtn && shabbat) shabbatBtn.addEventListener('click', () => openCommentary(shabbat.id));
     const searchBtn = document.getElementById('ovOpenSearchBtn');
-    if (searchBtn) {
-      searchBtn.addEventListener('click', () => { if (openSearchFn) openSearchFn(); });
-    }
+    if (searchBtn) searchBtn.addEventListener('click', () => { if (openSearchFn) openSearchFn(); });
+
     mount.querySelectorAll('[data-book-comm]').forEach(btn => {
       btn.addEventListener('click', () => openCommentary(Number(btn.dataset.bookComm)));
     });
@@ -300,8 +321,8 @@ window.TorahStudio = (function () {
     });
   }
 
-  // ── Parashah Sidebar & Mobile Picker ──
-  function renderParashahSidebar() {
+  // ── 54-Parashah Slide-Over Picker Drawer (Inside Commentary) ──
+  function renderParashahPickerList() {
     const listEl = document.getElementById('parashahListScroll');
     if (!listEl || !crossIndex) return;
     const lang = typeof I18N !== 'undefined' ? I18N.get() : 'zh';
@@ -334,50 +355,30 @@ window.TorahStudio = (function () {
 
     listEl.querySelectorAll('.pnav-item').forEach(btn => {
       btn.addEventListener('click', () => {
-        closeMobileParashahPicker();
+        closeParashahPicker();
         openCommentary(Number(btn.dataset.pid));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
   }
 
-  function openMobileParashahPicker() {
-    const sb = document.getElementById('parashahSidebar');
+  function openParashahPicker() {
+    const sb = document.getElementById('parashahPickerDrawer');
     const bd = document.getElementById('psideBackdrop');
     if (sb) sb.classList.add('open');
     if (bd) bd.classList.add('open');
   }
 
-  function closeMobileParashahPicker() {
-    const sb = document.getElementById('parashahSidebar');
+  function closeParashahPicker() {
+    const sb = document.getElementById('parashahPickerDrawer');
     const bd = document.getElementById('psideBackdrop');
     if (sb) sb.classList.remove('open');
     if (bd) bd.classList.remove('open');
   }
 
-  // ── Study Bridges & Iframe ──
-  function renderStudyBridges(studyId) {
-    const cfg = STUDIES_CONFIG[studyId];
-    const group = document.getElementById('studyBridgeGroup');
-    if (!group || !cfg) return;
-    const lang = typeof I18N !== 'undefined' ? I18N.get() : 'zh';
-    const label = lang === 'zh' ? '釋經對照:' : 'Exegesis:';
-    group.innerHTML = `<span class="study-bridge-label">${label}</span>` + cfg.bridges.map(b =>
-      `<button class="study-bridge-chip" data-vk="${b.vk}" type="button">${lang === 'zh' ? b.label_zh : b.label_en}</button>`
-    ).join('');
-    group.querySelectorAll('.study-bridge-chip').forEach(btn => {
-      btn.addEventListener('click', () => ExegesisDrawer.openForVerse(btn.dataset.vk));
-    });
-  }
-
   function loadStudyModule(studyId) {
     const cfg = STUDIES_CONFIG[studyId] || STUDIES_CONFIG['jewish-calendar'];
     activeStudyId = cfg.id;
-    document.querySelectorAll('.study-tab-btn').forEach(btn => {
-      const isAct = btn.dataset.study === activeStudyId;
-      btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
-    });
     const mount = document.getElementById('studyMount');
     if (mount) {
       if (activeStudyId === 'jewish-calendar' && window.StudyJewishCalendar) {
@@ -388,10 +389,8 @@ window.TorahStudio = (function () {
         window.StudyGenesisFamily.render(mount);
       }
     }
-    renderStudyBridges(activeStudyId);
   }
 
-  // ── Mode Orchestration ──
   function setMode(mode, opts = {}) {
     if (mode === 'commentary') activeMode = 'commentary';
     else if (mode === 'explorer') activeMode = 'explorer';
@@ -399,16 +398,12 @@ window.TorahStudio = (function () {
     else activeMode = 'overview';
 
     document.body.setAttribute('data-mode', activeMode);
-    document.querySelectorAll('.mode-btn, .mob-nav-btn').forEach(btn => {
-      const isAct = btn.dataset.mode === activeMode;
-      btn.classList.toggle('active', isAct);
-      btn.setAttribute('aria-current', isAct ? 'page' : 'false');
-    });
+    closeMobileAppDrawer();
 
     if (activeMode === 'commentary') {
       const pid = opts.pid || activeParashahId || 1;
       activeParashahId = pid;
-      renderParashahSidebar();
+      renderParashahPickerList();
       CommentaryReader.render(pid, opts.verseKey || null);
       if (!opts.skipHash) {
         const hash = opts.verseKey ? `#/commentary/${pid}#${opts.verseKey}` : `#/commentary/${pid}`;
@@ -422,14 +417,13 @@ window.TorahStudio = (function () {
         if (window.location.hash !== hash) history.pushState(null, '', hash);
       }
     } else if (activeMode === 'explorer') {
-      const targetView = opts.view || null;
-      if (targetView && typeof window.showView === 'function') {
-        window.showView(targetView, { skipHash: true });
+      const targetView = opts.view || activeAtlasView || 'cmd-timeline';
+      activeAtlasView = targetView === 'radial' ? 'cmd-timeline' : targetView;
+      if (typeof window.showView === 'function') {
+        window.showView(activeAtlasView, { skipHash: true });
       }
       if (!opts.skipHash) {
-        const activeView = document.querySelector('#explorerWorkspace .view.active');
-        const vname = targetView || (activeView ? activeView.id.replace('view-', '') : 'cmd-timeline');
-        const hash = `#/explorer/${vname}`;
+        const hash = `#/explorer/${activeAtlasView}`;
         if (window.location.hash !== hash) history.pushState(null, '', hash);
       }
     } else {
@@ -438,6 +432,8 @@ window.TorahStudio = (function () {
         if (window.location.hash !== '#/overview') history.pushState(null, '', '#/overview');
       }
     }
+
+    highlightNavState();
   }
 
   function openCommentary(pid, verseKey = null) {
@@ -453,7 +449,7 @@ window.TorahStudio = (function () {
     if (target) openCommentary(target.id);
   }
 
-  // ── Cmd+K Keyboard-Navigable Global Search Modal ──
+  // ── Cmd+K Global Search Modal ──
   let openSearchFn = null;
   let closeSearchFn = null;
 
@@ -605,7 +601,6 @@ window.TorahStudio = (function () {
     });
   }
 
-  // ── Hash Router (supports browser Back/Forward cleanly) ──
   function handleRoute() {
     const hash = window.location.hash || '';
     const commMatch = hash.match(/^#\/commentary\/(\d+)(?:#([A-Z]{3}:\d+:\d+))?/);
@@ -633,21 +628,45 @@ window.TorahStudio = (function () {
     ExegesisDrawer.init();
     crossIndex = await TorahData.loadCrossIndex();
 
-    // Wire Primary Mode Switchers (Desktop Top Bar + Mobile Bottom Nav)
-    document.querySelectorAll('.mode-btn, .mob-nav-btn').forEach(btn => {
+    // Wire Single-Level Left Navigation Rail
+    document.querySelectorAll('.rail-link').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.navMode;
+        if (mode === 'shabbat') {
+          jumpToCurrentShabbat();
+        } else if (mode === 'explorer') {
+          setMode('explorer', { view: btn.dataset.navView });
+        } else if (mode === 'studies') {
+          openStudy(btn.dataset.navStudy);
+        } else {
+          setMode(mode);
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Wire Mobile Bottom Bar & Mobile Menu Drawer
+    document.querySelectorAll('.mob-nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         setMode(btn.dataset.mode);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
 
-    // Wire Theme Toggle
+    const mobMenuBtn = document.getElementById('mobileMenuBtn');
+    const railCloseBtn = document.getElementById('railCloseBtn');
+    const railBackdrop = document.getElementById('appNavBackdrop');
+    if (mobMenuBtn) mobMenuBtn.addEventListener('click', openMobileAppDrawer);
+    if (railCloseBtn) railCloseBtn.addEventListener('click', closeMobileAppDrawer);
+    if (railBackdrop) railBackdrop.addEventListener('click', closeMobileAppDrawer);
+
+    // Theme Toggle
     const themeBtn = document.getElementById('themeToggleBtn');
     if (themeBtn) {
       themeBtn.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
     }
 
-    // Wire Reading Settings Popover
+    // Reading Settings Popover
     const setBtn = document.getElementById('readingSettingsBtn');
     const setPop = document.getElementById('readingSettingsPopover');
     if (setBtn && setPop) {
@@ -681,21 +700,12 @@ window.TorahStudio = (function () {
       });
     }
 
-    // Wire Study Sub-Tabs & Iframe Load Sync
-    document.querySelectorAll('.study-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => openStudy(btn.dataset.study));
-    });
-    const studyFrame = document.getElementById('studyFrame');
-    if (studyFrame) {
-      studyFrame.addEventListener('load', syncStudyIframeState);
-    }
-
-    // Wire Parashah Sidebar Book Pills & Search
+    // Parashah Picker Controls (Inside Commentary)
     document.querySelectorAll('.book-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         activeBookFilter = pill.dataset.book;
         document.querySelectorAll('.book-pill').forEach(p => p.classList.toggle('active', p === pill));
-        renderParashahSidebar();
+        renderParashahPickerList();
       });
     });
 
@@ -703,42 +713,38 @@ window.TorahStudio = (function () {
     if (psideSearch) {
       psideSearch.addEventListener('input', (e) => {
         sidebarQuery = e.target.value;
-        renderParashahSidebar();
+        renderParashahPickerList();
       });
     }
 
-    // Mobile Parashah Picker Controls
-    const mobPickerBtn = document.getElementById('mobParashahPickerBtn');
+    const pickerBtn = document.getElementById('parashahPickerBtn');
     const psideClose = document.getElementById('psideCloseBtn');
     const psideBackdrop = document.getElementById('psideBackdrop');
-    if (mobPickerBtn) mobPickerBtn.addEventListener('click', openMobileParashahPicker);
-    if (psideClose) psideClose.addEventListener('click', closeMobileParashahPicker);
-    if (psideBackdrop) psideBackdrop.addEventListener('click', closeMobileParashahPicker);
+    if (pickerBtn) pickerBtn.addEventListener('click', openParashahPicker);
+    if (psideClose) psideClose.addEventListener('click', closeParashahPicker);
+    if (psideBackdrop) psideBackdrop.addEventListener('click', closeParashahPicker);
 
-    const mobPrev = document.getElementById('mobParashahPrev');
-    const mobNext = document.getElementById('mobParashahNext');
-    if (mobPrev) mobPrev.addEventListener('click', () => { if (activeParashahId > 1) openCommentary(activeParashahId - 1); });
-    if (mobNext) mobNext.addEventListener('click', () => { if (activeParashahId < 54) openCommentary(activeParashahId + 1); });
+    const prevArrow = document.getElementById('parashahPrevArrow');
+    const nextArrow = document.getElementById('parashahNextArrow');
+    if (prevArrow) prevArrow.addEventListener('click', () => { if (activeParashahId > 1) openCommentary(activeParashahId - 1); });
+    if (nextArrow) nextArrow.addEventListener('click', () => { if (activeParashahId < 54) openCommentary(activeParashahId + 1); });
 
-    // Wire Shabbat Quick Jump
     const shabbatBtn = document.getElementById('shabbatJumpBtn');
     if (shabbatBtn) shabbatBtn.addEventListener('click', () => {
-      closeMobileParashahPicker();
+      closeParashahPicker();
       jumpToCurrentShabbat();
     });
 
-    // Wire Progress Pill -> Jump to 54-Week Study Plan
     const progPill = document.getElementById('studioProgressPill');
     if (progPill) {
       progPill.addEventListener('click', () => setMode('explorer', { view: 'reading' }));
     }
 
-    // Listen to I18N language changes across the entire platform
     if (typeof I18N !== 'undefined' && I18N.onChange) {
       I18N.onChange(() => {
+        updatePageTitle();
         renderOverview();
-        renderParashahSidebar();
-        renderStudyBridges(activeStudyId);
+        renderParashahPickerList();
         if (activeMode === 'commentary') {
           const scrollY = window.scrollY;
           CommentaryReader.render(activeParashahId).then(() => {
@@ -750,27 +756,8 @@ window.TorahStudio = (function () {
       });
     }
 
-    // Listen to postMessage events from integrated study iframes
-    window.addEventListener('message', (e) => {
-      if (!e.data || !e.data.type) return;
-      if (e.data.type === 'STUDIO_OPEN_SEARCH' && openSearchFn) openSearchFn();
-      if (e.data.type === 'STUDIO_ESCAPE') {
-        if (closeSearchFn) closeSearchFn();
-        ExegesisDrawer.close();
-      }
-      if (e.data.type === 'OPEN_VERSE_DRAWER' && e.data.vk) {
-        ExegesisDrawer.openForVerse(e.data.vk);
-      }
-      if (e.data.type === 'OPEN_COMMENTARY' && e.data.pid) {
-        openCommentary(e.data.pid, e.data.vk || null);
-      }
-      if (e.data.type === 'STUDIO_REQUEST_STATE') {
-        syncStudyIframeState();
-      }
-    });
-
     renderOverview();
-    renderParashahSidebar();
+    renderParashahPickerList();
     syncProgressUI();
     initSearchModal();
 

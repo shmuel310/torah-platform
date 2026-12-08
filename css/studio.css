@@ -1327,3 +1327,246 @@ body[data-mode="studies"]    #studiesWorkspace    { display: flex; flex-directio
   .settings-popover { right: -10px; width: min(296px, calc(100vw - 24px)); }
   .studies-rail-bar { padding: 10px 12px; }
 }
+
+/* ==========================================================================
+   SINGLE-LEVEL LEFT NAVIGATION RAIL APP SHELL (ZERO DOUBLE NAVBARS)
+   ========================================================================== */
+.app-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.app-nav-rail {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  z-index: var(--z-header);
+  overflow: hidden;
+}
+
+.rail-header {
+  height: var(--studio-bar-h);
+  padding: 0 16px;
+  border-bottom: 1px solid var(--hair);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.rail-close-btn {
+  display: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.rail-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 12px 10px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rail-group {
+  margin-bottom: 16px;
+}
+
+.rail-group-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--muted);
+  padding: 4px 10px 6px;
+}
+
+.rail-link {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink2);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 2px;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.rail-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.rail-link:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.rail-link.active {
+  background: var(--book-accent-soft);
+  color: var(--book-accent);
+  font-weight: 700;
+}
+
+.rail-link.active svg {
+  opacity: 1;
+}
+
+.app-main-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.topbar-page-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-nav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 18, 16, 0.52);
+  z-index: calc(var(--z-drawer) - 2);
+}
+
+.app-nav-backdrop.open {
+  display: block;
+}
+
+/* Commentary Compact Parashah Selector Strip + Slide-Over 54-Parashah Picker */
+.parashah-picker-bar {
+  position: sticky;
+  top: var(--studio-bar-h);
+  z-index: var(--z-sticky);
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.parashah-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  max-width: 440px;
+  flex: 1;
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.parashah-picker-btn:hover {
+  border-color: var(--book-accent);
+}
+
+.parashah-picker-btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.parashah-picker-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(340px, 90vw);
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  z-index: var(--z-drawer);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-105%);
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.parashah-picker-drawer.open {
+  transform: translateX(0);
+}
+
+/* Genesis Family structured plot/dynamics blocks */
+.gf-ana-item {
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+.gf-ana-item:last-child { margin-bottom: 0; }
+.gf-ana-item strong { color: var(--ink); }
+.gf-theory-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+@media (max-width: 1023px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+  .app-nav-rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(296px, 86vw);
+    z-index: var(--z-drawer);
+    transform: translateX(-105%);
+    transition: transform var(--dur-med) var(--ease-out);
+    box-shadow: var(--shadow-lg);
+  }
+  .app-nav-rail.open {
+    transform: translateX(0);
+  }
+  .rail-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+  .parashah-picker-bar {
+    padding: 8px 12px;
+  }
+}

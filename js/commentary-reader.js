@@ -1,6 +1,5 @@
 // ============================================================================
-// COMMENTARY-READER.JS — Full 54-Parashah Archival Commentary Reader
-// With Contextual Cross-Links (Mitzvot, Narratives, Related Studies)
+// COMMENTARY-READER.JS — Full 54-Parashah Bilingual Archival Commentary Reader
 // ============================================================================
 
 window.CommentaryReader = (function () {
@@ -51,35 +50,35 @@ window.CommentaryReader = (function () {
     mount.innerHTML = `<div style="padding:64px 20px;text-align:center;color:var(--muted);font-size:15px;">${lang === 'zh' ? `正在載入第 ${activeParashahId} 篇釋經…` : `Loading Parashah #${activeParashahId}…`}</div>`;
 
     try {
-      const [ci, pdata] = await Promise.all([
+      const [ci, rawPdata, zhData] = await Promise.all([
         TorahData.loadCrossIndex(),
-        TorahData.loadParashah(activeParashahId)
+        TorahData.loadParashah(activeParashahId),
+        lang === 'zh' ? TorahData.loadParashahZh(activeParashahId) : Promise.resolve(null)
       ]);
       const curLang = typeof I18N !== 'undefined' ? I18N.get() : 'zh';
+      const pdata = TorahData.resolveLocalizedParashah(rawPdata, zhData, curLang);
       const bk = BOOK_ACCENTS[pdata.book] || BOOK_ACCENTS.Gen;
 
-      // Apply active book accent CSS variables
       document.documentElement.style.setProperty('--book-accent', bk.main);
       document.documentElement.style.setProperty('--book-accent-soft', bk.soft);
 
-      // Update mobile parashah sub-bar
-      const mobLabel = document.getElementById('mobParashahLabel');
-      if (mobLabel) {
-        mobLabel.textContent = curLang === 'zh'
-          ? `${String(pdata.id).padStart(2, '0')} · ${pdata.name_zh} (${pdata.range_zh})`
-          : `${String(pdata.id).padStart(2, '0')} · ${pdata.name_en} (${pdata.range})`;
+      // Update Parashah Selector Bar
+      const pickerLabel = document.getElementById('parashahPickerLabel');
+      if (pickerLabel) {
+        pickerLabel.textContent = curLang === 'zh'
+          ? `第 ${String(pdata.id).padStart(2, '0')} 篇 · ${pdata.name_zh} (${pdata.range_zh})`
+          : `#${String(pdata.id).padStart(2, '0')} · ${pdata.name_en} (${pdata.range})`;
       }
-      const mobPrev = document.getElementById('mobParashahPrev');
-      const mobNext = document.getElementById('mobParashahNext');
-      if (mobPrev) mobPrev.disabled = pdata.id <= 1;
-      if (mobNext) mobNext.disabled = pdata.id >= 54;
+      const prevArrow = document.getElementById('parashahPrevArrow');
+      const nextArrow = document.getElementById('parashahNextArrow');
+      if (prevArrow) prevArrow.disabled = pdata.id <= 1;
+      if (nextArrow) nextArrow.disabled = pdata.id >= 54;
 
       const isDone = getCompletedList().includes(pdata.id);
       const doneLabel = isDone
         ? (curLang === 'zh' ? '✓ 已完成研讀' : '✓ Marked Complete')
         : (curLang === 'zh' ? '標記為已研讀' : 'Mark as Read');
 
-      // Build Contextual Cross-Links (Mitzvot + Narratives + Related Studies)
       const cmdIds = pdata.commandments || [];
       const narIds = TorahData.getNarrativesForParashah(pdata.id, ci);
       const relatedStudies = TorahData.getRelatedStudiesForParashah(pdata.id);
@@ -137,22 +136,22 @@ window.CommentaryReader = (function () {
         : '';
 
       const tocHtml = pdata.parts.map(pt =>
-        `<a class="comm-toc-link" href="#part-${pt.id}">${escapeHtml(pt.title)}${pt.ref ? ` · ${escapeHtml(pt.ref)}` : ''}</a>`
+        `<a class="comm-toc-link" href="#part-${pt.id}">${escapeHtml(pt.title_display || pt.title)}${pt.ref ? ` · ${escapeHtml(pt.ref)}` : ''}</a>`
       ).join('');
 
       const partsHtml = pdata.parts.map(pt => {
         const versesHtml = pt.verses.map(v => InterlinearUI.renderVerseRow(v, ci)).join('');
         const expoHtml = pt.exposition.map(ex => `
           <div class="expo-block">
-            ${(ex.vref || ex.heading) ? `<h3>${ex.vref ? `<span class="vref-chip">${escapeHtml(ex.vref)}</span>` : ''}<span>${ex.heading}</span></h3>` : ''}
-            ${ex.html}
+            ${(ex.vref || ex.heading_display || ex.heading) ? `<h3>${ex.vref ? `<span class="vref-chip">${escapeHtml(ex.vref)}</span>` : ''}<span>${ex.heading_display || ex.heading}</span></h3>` : ''}
+            ${ex.html_display || ex.html}
           </div>
         `).join('');
 
         return `
           <section class="comm-part" id="part-${pt.id}">
             <div class="comm-part-header">
-              <h2>${pt.title}</h2>
+              <h2>${pt.title_display || pt.title}</h2>
               <span class="comm-part-ref">${escapeHtml(pt.ref)}</span>
             </div>
             <div class="il-card">
@@ -160,7 +159,7 @@ window.CommentaryReader = (function () {
             </div>
             <div class="comm-expo-grid">
               <div class="comm-expo-main">${expoHtml}</div>
-              <aside class="comm-marginalia">${pt.marginaliaHtml || ''}</aside>
+              <aside class="comm-marginalia">${pt.marginaliaHtml_display || pt.marginaliaHtml || ''}</aside>
             </div>
           </section>
         `;
@@ -175,22 +174,28 @@ window.CommentaryReader = (function () {
         ? `<button type="button" class="comm-nav-btn next" data-jump-pid="${nextMeta.id}">#${nextMeta.id} ${curLang === 'zh' ? nextMeta.name_zh : nextMeta.name_en} →</button>`
         : `<span></span>`;
 
+      const displayTitle = curLang === 'zh'
+        ? (pdata.title_display || `${pdata.name_zh} · ${pdata.title_en}`)
+        : pdata.title_en;
+      const displaySummary = pdata.heroSummary_display || pdata.heroSummary || '';
+      const displayIntro = pdata.introHtml_display || pdata.introHtml || '';
+
       mount.innerHTML = `
         <div class="comm-container">
           <header class="comm-hero">
             <div>
               <div class="comm-book-kicker">
-                <span>PARASHAH ${String(pdata.id).padStart(2, '0')} / 54</span>
+                <span>${curLang === 'zh' ? `第 ${String(pdata.id).padStart(2, '0')} / 54 篇` : `PARASHAH ${String(pdata.id).padStart(2, '0')} / 54`}</span>
                 <span>·</span>
                 <span>${curLang === 'zh' ? `${bk.zh} ${pdata.range}` : `${bk.en} ${pdata.range}`}</span>
                 ${pdata.shabbatDate ? `<span>· Shabbat ${pdata.shabbatDate}</span>` : ''}
               </div>
               <h1>
-                ${curLang === 'zh' ? `${pdata.name_zh} · ${pdata.title_en}` : pdata.title_en}
+                ${displayTitle}
                 ${pdata.name_he ? `<span class="comm-hero-he" dir="rtl" lang="he">${pdata.name_he}</span>` : ''}
               </h1>
-              <p class="comm-hero-zh">${curLang === 'zh' ? pdata.range_zh : `${pdata.name_zh} · ${pdata.range_zh}`}</p>
-              ${pdata.heroSummary ? `<p class="comm-hero-summary">${pdata.heroSummary}</p>` : ''}
+              <p class="comm-hero-zh">${curLang === 'zh' ? `${pdata.name_en} · ${pdata.range_zh}` : `${pdata.name_zh} · ${pdata.range_zh}`}</p>
+              ${displaySummary ? `<p class="comm-hero-summary">${displaySummary}</p>` : ''}
             </div>
             <div class="comm-hero-actions">
               <div class="comm-stat-badges">
@@ -204,7 +209,7 @@ window.CommentaryReader = (function () {
 
           ${crossLinksHtml}
           ${tocHtml ? `<nav class="comm-part-toc" aria-label="Parashah Sections">${tocHtml}</nav>` : ''}
-          ${pdata.introHtml ? `<section class="comm-intro">${pdata.introHtml}</section>` : ''}
+          ${displayIntro ? `<section class="comm-intro">${displayIntro}</section>` : ''}
           ${partsHtml}
           ${pdata.bibliographyHtml ? `<section class="comm-bib">${pdata.bibliographyHtml}</section>` : ''}
 
@@ -215,7 +220,6 @@ window.CommentaryReader = (function () {
         </div>
       `;
 
-      // Bind Mark Complete button
       const doneBtn = document.getElementById('commDoneBtn');
       if (doneBtn) {
         doneBtn.addEventListener('click', () => {
@@ -228,7 +232,6 @@ window.CommentaryReader = (function () {
         });
       }
 
-      // Bind Prev/Next buttons
       mount.querySelectorAll('[data-jump-pid]').forEach(btn => {
         btn.addEventListener('click', () => {
           window.TorahStudio.openCommentary(Number(btn.dataset.jumpPid));
@@ -236,7 +239,6 @@ window.CommentaryReader = (function () {
         });
       });
 
-      // Bind inline Mitzvah, Narrative & Study bridges
       mount.querySelectorAll('[data-open-cmd]').forEach(btn => {
         btn.addEventListener('click', () => ExegesisDrawer.openForCommandment(btn.dataset.openCmd));
       });
@@ -247,7 +249,6 @@ window.CommentaryReader = (function () {
         btn.addEventListener('click', () => window.TorahStudio.openStudy(btn.dataset.openStudy));
       });
 
-      // Smooth-scroll to target verse if specified
       if (targetVerseKey) {
         const el = document.getElementById(`v-${targetVerseKey.replace(/:/g, '-')}`);
         if (el) {
