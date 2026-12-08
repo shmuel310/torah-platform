@@ -1,0 +1,448 @@
+/* ==========================================================================
+   ARCHIVAL 54-PARASHAH COMMENTARY READER & INTERLINEAR STYLES
+   ========================================================================== */
+
+#commentaryWorkspace {
+  background: var(--paper);
+  min-height: calc(100vh - var(--studio-bar-h));
+  padding-bottom: 80px;
+}
+
+.comm-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px;
+}
+
+/* ── Parashah Hero ── */
+.comm-hero {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 22px;
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: end;
+}
+
+.comm-book-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--book-accent);
+  margin-bottom: 8px;
+}
+
+.comm-hero h1 {
+  margin: 0 0 8px 0;
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 40px);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.comm-hero-he {
+  font-family: var(--font-he);
+  font-size: 28px;
+  color: var(--book-accent);
+  margin-left: 10px;
+  font-weight: 600;
+}
+
+.comm-hero-zh {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  color: var(--ink2);
+  margin: 0 0 10px 0;
+}
+
+.comm-hero-summary {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink2);
+  max-width: 72ch;
+  margin: 0;
+}
+
+.comm-hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.comm-stat-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.comm-stat-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  color: var(--ink2);
+}
+
+.comm-done-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--hair-strong);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.comm-done-btn.done {
+  background: #166534;
+  border-color: #166534;
+  color: #FFFFFF;
+}
+
+/* ── Part Navigation Pills ── */
+.comm-part-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+  padding: 12px 14px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.comm-toc-link {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink2);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--card);
+  border: 1px solid var(--hair);
+}
+
+.comm-toc-link:hover {
+  border-color: var(--book-accent);
+  color: var(--book-accent);
+}
+
+/* ── Intro Split ── */
+.comm-intro {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 32px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--ink2);
+}
+
+.comm-intro h2, .comm-intro h3 {
+  font-family: var(--font-display);
+  color: var(--ink);
+  margin-top: 0;
+}
+
+/* ── Parashah Part Section ── */
+.comm-part {
+  margin-bottom: 48px;
+  scroll-margin-top: 135px;
+}
+
+.comm-part-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  border-bottom: 1px solid var(--hair-strong);
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+}
+
+.comm-part-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.comm-part-ref {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--book-accent);
+  font-weight: 600;
+}
+
+/* ── Interlinear Block & Verse Rows ── */
+.il-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  margin-bottom: 24px;
+}
+
+.il-row-item {
+  padding: 14px 10px;
+  border-bottom: 1px solid var(--hair);
+  scroll-margin-top: 145px;
+  border-radius: 6px;
+  transition: background 0.25s ease;
+}
+
+.il-row-item:last-child {
+  border-bottom: none;
+}
+
+.il-row-item.verse-flash {
+  background: #FEF9C3;
+}
+
+.il-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.il-vkey {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--surface);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.il-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.mitzvah-pill {
+  border: 1px solid #DFB7B2;
+  background: var(--exo-light);
+  color: var(--exo);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.mitzvah-pill.pos {
+  border-color: #B8CEBD;
+  background: var(--deu-light);
+  color: var(--deu);
+}
+
+.mitzvah-pill:hover {
+  transform: translateY(-1px);
+}
+
+.nar-pill {
+  border: 1px solid #BCC7D4;
+  background: var(--gen-light);
+  color: var(--gen);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.il-he-line {
+  font-family: var(--font-he);
+  font-size: 23px;
+  line-height: 2.05;
+  direction: rtl;
+  text-align: right;
+  color: var(--ink);
+  margin: 0 0 8px 0;
+}
+
+.il-he-line .hw {
+  cursor: help;
+  padding: 1px 2px;
+  border-radius: 3px;
+  transition: background 0.12s ease;
+}
+
+.il-he-line .hw:hover {
+  background: rgba(24, 24, 27, 0.10);
+}
+
+/* 5 Hebrew Grammar Highlight Categories */
+.hl.c-way  { background: var(--c-way-bg);  color: var(--c-way-fg);  border-radius: 4px; padding: 0 3px; }
+.hl.c-disj { background: var(--c-disj-bg); color: var(--c-disj-fg); border-radius: 4px; padding: 0 3px; }
+.hl.c-vol  { background: var(--c-vol-bg);  color: var(--c-vol-fg);  border-radius: 4px; padding: 0 3px; }
+.hl.c-stem { background: var(--c-stem-bg); color: var(--c-stem-fg); border-radius: 4px; padding: 0 3px; }
+.hl.c-clue { background: var(--c-clue-bg); color: var(--c-clue-fg); border-radius: 4px; padding: 0 3px; }
+
+body.hide-c-way  .hl.c-way  { background: transparent; color: inherit; }
+body.hide-c-disj .hl.c-disj { background: transparent; color: inherit; }
+body.hide-c-vol  .hl.c-vol  { background: transparent; color: inherit; }
+body.hide-c-stem .hl.c-stem { background: transparent; color: inherit; }
+body.hide-c-clue .hl.c-clue { background: transparent; color: inherit; }
+
+.il-jps-line {
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 4px 0;
+}
+
+.il-cuv-line {
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #44403C;
+  background: var(--bg-canvas);
+  border-left: 3px solid var(--book-accent);
+  padding: 5px 10px;
+  margin: 6px 0 4px 0;
+  border-radius: 0 6px 6px 0;
+}
+
+body.hide-cuv .il-cuv-line {
+  display: none;
+}
+
+.il-note-line {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0 0 0;
+  font-style: italic;
+}
+
+/* ── Exposition & Marginalia Split Grid ── */
+.comm-expo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 28px;
+  align-items: start;
+}
+
+.comm-expo-main h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--ink);
+  margin: 22px 0 8px 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.comm-expo-main .vref-chip {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--book-accent);
+  background: var(--book-accent-soft);
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.comm-expo-main p {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  line-height: 1.72;
+  color: var(--ink2);
+  margin: 0 0 14px 0;
+}
+
+.comm-marginalia {
+  position: sticky;
+  top: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.comm-marginalia .marginalia-block {
+  background: var(--bg-canvas);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--book-accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+.comm-marginalia .marginalia-block h4,
+.comm-marginalia .marginalia-block strong {
+  color: var(--ink);
+}
+
+/* ── Bibliography ── */
+.comm-bib {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hair-strong);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink2);
+}
+
+.comm-prev-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+
+.comm-nav-btn {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.comm-nav-btn:hover {
+  border-color: var(--book-accent);
+  color: var(--book-accent);
+}
+
+@media (max-width: 960px) {
+  .comm-hero {
+    grid-template-columns: 1fr;
+  }
+  .comm-hero-actions {
+    align-items: flex-start;
+  }
+  .comm-expo-grid {
+    grid-template-columns: 1fr;
+  }
+  .comm-marginalia {
+    position: static;
+  }
+}

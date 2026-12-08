@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>創世記始祖壽命世代圖 · Genesis Patriarchs Lifespan</title>
+<style>
+  :root {
+    --gold: #C8A96A;
+    --gold-light: #E8D5A8;
+    --blue: #4A5D73;
+    --blue-light: #8BA3BB;
+    --purple: #8B5E8A;
+    --red: #D65A5A;
+    --charcoal: #2B2B2B;
+    --warm-white: #F5F3EE;
+    --mid-gray: #7A7872;
+    --light-gray: #E4E1D9;
+    --text-muted: #9A9690;
+    --border: #D8D4CC;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Hiragino Sans GB', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    min-height: 100vh;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* ── Header ── */
+  .header {
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .header-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--charcoal);
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .header-sub {
+    font-size: 13px;
+    color: var(--mid-gray);
+    line-height: 1.6;
+  }
+
+  /* ── Legend ── */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 1.5rem;
+    padding: 10px 14px;
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    width: fit-content;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: var(--mid-gray);
+  }
+  .legend-swatch {
+    width: 24px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .legend-flood {
+    width: 2px;
+    height: 14px;
+    border-radius: 1px;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  /* ── Stat cards ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 2rem;
+  }
+  .stat-card {
+    background: white;
+    border: 0.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    letter-spacing: 0.03em;
+  }
+  .stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+  .stat-unit {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* ── Chart ── */
+  .chart-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chart-container {
+    min-width: 860px;
+    padding-bottom: 1rem;
+  }
+
+  /* Axis */
+  .axis-row {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 4px;
+    padding-bottom: 6px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .name-col { width: 148px; flex-shrink: 0; }
+  .axis-track {
+    flex: 1;
+    position: relative;
+    height: 28px;
+  }
+  .axis-tick {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateX(-50%);
+  }
+  .axis-tick-line {
+    width: 1px;
+    height: 5px;
+    background: var(--border);
+    margin-bottom: 3px;
+  }
+  .axis-tick-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Rows */
+  .chart-row {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    border-bottom: 0.5px solid var(--light-gray);
+    transition: background 0.1s;
+  }
+  .chart-row:hover { background: rgba(200,169,106,0.06); }
+
+  .name-cell {
+    width: 148px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-right: 10px;
+  }
+  .gen-num {
+    font-size: 9px;
+    font-weight: 600;
+    color: white;
+    background: var(--blue-light);
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .name-zh {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .name-en {
+    font-size: 10px;
+    color: var(--text-muted);
+    display: block;
+    line-height: 1.2;
+  }
+
+  .bar-track {
+    flex: 1;
+    position: relative;
+    height: 100%;
+  }
+
+  .bar {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 14px;
+    border-radius: 3px;
+  }
+
+  .flood-vline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: var(--red);
+    opacity: 0.7;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .bar-label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 9.5px;
+    color: var(--mid-gray);
+    font-weight: 500;
+    white-space: nowrap;
+    padding-left: 5px;
+    z-index: 6;
+  }
+
+  /* Flood header row */
+  .flood-header {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    height: 22px;
+  }
+  .flood-header-spacer { width: 148px; flex-shrink: 0; }
+  .flood-header-track { flex: 1; position: relative; height: 22px; }
+  .flood-marker-label {
+    position: absolute;
+    top: 4px;
+    font-size: 10px;
+    color: var(--red);
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    letter-spacing: 0.02em;
+  }
+  .flood-marker-arrow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1.5px;
+    background: var(--red);
+    opacity: 0.7;
+  }
+
+  /* Section divider */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    margin: 4px 0 2px;
+  }
+  .section-divider-spacer { width: 148px; flex-shrink: 0; }
+  .section-divider-line {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+  }
+  .section-divider-text {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .section-divider-rule { flex: 1; height: 0.5px; background: var(--border); }
+
+  /* Notes */
+  .notes {
+    margin-top: 1.5rem;
+    border-top: 0.5px solid var(--border);
+    padding-top: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+  }
+  .note-item {
+    font-size: 11.5px;
+    color: var(--mid-gray);
+    line-height: 1.7;
+    display: flex;
+    gap: 6px;
+  }
+  .note-ref {
+    color: var(--gold);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .footer {
+    margin-top: 2rem;
+    font-size: 11px;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .footer-brand { color: var(--gold); font-weight: 600; letter-spacing: 0.03em; }
+
+  @media print {
+    body { background: white; padding: 1rem; }
+    .chart-scroll { overflow: visible; }
+    .chart-container { min-width: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="header-eyebrow">釐經伴道 · 聖經年代學</div>
+    <h1>創世記始祖壽命世代圖</h1>
+    <p class="header-sub">Genesis Patriarchs Lifespan · 根據馬索拉文本（MT）創世記五章、十一章 · Anno Mundi 紀年框架</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <div class="stat-label">記錄族長</div>
+      <div class="stat-value">21</div>
+      <div class="stat-unit">代（亞當至以實瑪利）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">洪水前最長壽</div>
+      <div class="stat-value">969</div>
+      <div class="stat-unit">歲 · 瑪土撒拉（創5:27）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">洪水後平均壽命</div>
+      <div class="stat-value">~370</div>
+      <div class="stat-unit">歲（閃至亞伯蘭）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">洪水年份</div>
+      <div class="stat-value">AM 1656</div>
+      <div class="stat-unit">創世紀年（Anno Mundi）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">最短壽命</div>
+      <div class="stat-value">137</div>
+      <div class="stat-unit">歲 · 以實瑪利（創25:17）</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:var(--gold)"></div>
+      洪水前世代（Gen 1–10）
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:var(--blue)"></div>
+      洪水後世代
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:var(--purple)"></div>
+      以諾（被提，non-death）
+    </div>
+    <div class="legend-item">
+      <div class="legend-swatch" style="background:var(--gold-light)"></div>
+      橫跨洪水（過渡段）
+    </div>
+    <div class="legend-item">
+      <div class="legend-flood"></div>
+      洪水分水嶺 AM 1656
+    </div>
+  </div>
+
+  <div class="chart-scroll">
+    <div class="chart-container" id="chart"></div>
+  </div>
+
+  <div class="notes">
+    <div class="note-item">
+      <span class="note-ref">創5:24</span>
+      <span>以諾與上帝同行，被上帝取去，享年365歲，圖中以紫色標記，非正常死亡。</span>
+    </div>
+    <div class="note-item">
+      <span class="note-ref">創5:27</span>
+      <span>瑪土撒拉，969歲，為聖經最長壽者。其卒年 AM 1656 與洪水同年，或死於洪水之中。</span>
+    </div>
+    <div class="note-item">
+      <span class="note-ref">創11:10</span>
+      <span>洪水後世代壽命急劇縮短。法勒（239歲）、拿鶴（148歲）清楚呈現壽命斷崖。</span>
+    </div>
+    <div class="note-item">
+      <span class="note-ref">創10:25</span>
+      <span>法勒（פֶּלֶג）在世時「大地分開」，或指語言混亂、民族分散（參創11:1–9）。</span>
+    </div>
+    <div class="note-item">
+      <span class="note-ref">創25:7</span>
+      <span>亞伯蘭（亞伯拉罕）享年175歲，開創族長敘事的新紀元，但壽命已大幅縮短。</span>
+    </div>
+    <div class="note-item">
+      <span class="note-ref">他拉年齡</span>
+      <span>他拉生亞伯蘭時的年齡，學界依創11:26與12:4、徒7:4計算為130歲（非70歲）。</span>
+    </div>
+  </div>
+
+  <div class="footer">
+    <span>資料來源：馬索拉文本（MT）· 創世記 5:1–32 ; 11:10–32 ; 25:7 ; 25:17</span>
+    <span class="footer-brand">@shmuel310 · 釐經伴道</span>
+  </div>
+</div>
+
+<script>
+const patriarchs = [
+  { zh:'亞當', en:'Adam',       gen:1,  birth:1,    death:930,  note:'' },
+  { zh:'塞特', en:'Seth',       gen:2,  birth:130,  death:1042, note:'' },
+  { zh:'以挪士',en:'Enos',      gen:3,  birth:235,  death:1140, note:'' },
+  { zh:'該南', en:'Cainan',     gen:4,  birth:325,  death:1242, note:'' },
+  { zh:'瑪勒列',en:'Mahalalel', gen:5,  birth:395,  death:1290, note:'' },
+  { zh:'雅列', en:'Jared',      gen:6,  birth:460,  death:1422, note:'' },
+  { zh:'以諾', en:'Enoch',      gen:7,  birth:622,  death:987,  note:'translated' },
+  { zh:'瑪土撒拉',en:'Methuselah',gen:8,birth:687,  death:1656, note:'' },
+  { zh:'拉麥', en:'Lamech',     gen:9,  birth:874,  death:1651, note:'' },
+  { zh:'挪亞', en:'Noah',       gen:10, birth:1056, death:2006, note:'' },
+  { zh:'閃',   en:'Shem',       gen:11, birth:1558, death:2158, note:'' },
+  { zh:'亞法撒',en:'Arpachshad',gen:12, birth:1658, death:2096, note:'' },
+  { zh:'沙拉', en:'Salah',      gen:13, birth:1693, death:2126, note:'' },
+  { zh:'希伯', en:'Eber',       gen:14, birth:1723, death:2187, note:'' },
+  { zh:'法勒', en:'Peleg',      gen:15, birth:1757, death:1996, note:'' },
+  { zh:'拉吳', en:'Reu',        gen:16, birth:1787, death:2026, note:'' },
+  { zh:'西鹿', en:'Serug',      gen:17, birth:1819, death:2049, note:'' },
+  { zh:'拿鶴', en:'Nahor',      gen:18, birth:1849, death:1997, note:'' },
+  { zh:'他拉', en:'Terah',      gen:19, birth:1878, death:2083, note:'' },
+  { zh:'亞伯蘭',en:'Abram',     gen:20, birth:2008, death:2183, note:'' },
+  { zh:'以實瑪利',en:'Ishmael', gen:21, birth:2094, death:2231, note:'' },
+];
+
+const FLOOD = 1656;
+const MIN_AM = 1;
+const MAX_AM = 2260;
+const RANGE = MAX_AM - MIN_AM;
+
+function pct(year) {
+  return ((year - MIN_AM) / RANGE * 100).toFixed(4) + '%';
+}
+
+const chart = document.getElementById('chart');
+
+// ── Flood label row
+const floodHeaderHtml = `
+<div class="flood-header">
+  <div class="flood-header-spacer"></div>
+  <div class="flood-header-track">
+    <div class="flood-marker-arrow" style="left:${pct(FLOOD)};width:1.5px;"></div>
+    <div class="flood-marker-label" style="left:${pct(FLOOD)}">⚡ 洪水 AM&nbsp;1656</div>
+  </div>
+</div>`;
+chart.insertAdjacentHTML('beforeend', floodHeaderHtml);
+
+// ── Axis
+let axisTicks = '';
+[1,200,400,600,800,1000,1200,1400,1600,1800,2000,2200].forEach(t => {
+  axisTicks += `<div class="axis-tick" style="left:${pct(t)}">
+    <div class="axis-tick-line"></div>
+    <div class="axis-tick-label">AM&nbsp;${t}</div>
+  </div>`;
+});
+chart.insertAdjacentHTML('beforeend', `
+<div class="axis-row">
+  <div class="name-col"></div>
+  <div class="axis-track">${axisTicks}</div>
+</div>`);
+
+// ── Section labels
+function sectionDiv(label) {
+  return `<div class="section-divider">
+    <div class="section-divider-spacer"></div>
+    <div class="section-divider-line">
+      <div class="section-divider-rule"></div>
+      <span class="section-divider-text">${label}</span>
+      <div class="section-divider-rule"></div>
+    </div>
+  </div>`;
+}
+
+chart.insertAdjacentHTML('beforeend', sectionDiv('洪水前世代 · Pre-Flood  創 5 章'));
+
+// ── Rows
+patriarchs.forEach((p, i) => {
+  const age = p.death - p.birth;
+  const isTranslated = p.note === 'translated';
+  const isPreFlood = p.death <= FLOOD && !isTranslated;
+  const crossesFlood = p.birth < FLOOD && p.death > FLOOD;
+  const isPostFlood = p.birth >= FLOOD;
+
+  let barColor;
+  if (isTranslated) barColor = 'var(--purple)';
+  else if (isPostFlood) barColor = 'var(--blue)';
+  else if (crossesFlood) barColor = 'var(--gold)';
+  else barColor = 'var(--gold)';
+
+  const leftPct = pct(p.birth);
+  const widthPct = ((p.death - p.birth) / RANGE * 100).toFixed(4) + '%';
+
+  // Post-flood overlay portion
+  let postOverlay = '';
+  if (crossesFlood && !isTranslated) {
+    const postLeft = pct(FLOOD);
+    const postWidth = ((p.death - FLOOD) / RANGE * 100).toFixed(4) + '%';
+    postOverlay = `<div class="bar" style="left:${postLeft};width:${postWidth};background:var(--blue);opacity:0.9;height:14px;border-radius:3px;z-index:3;"></div>`;
+  }
+
+  const barLabelOffset = ((p.death - MIN_AM) / RANGE * 100 + 0.4).toFixed(4) + '%';
+
+  const row = `
+<div class="chart-row">
+  <div class="name-cell">
+    <div class="gen-num">${p.gen}</div>
+    <div>
+      <span class="name-zh">${p.zh}</span>
+      <span class="name-en">${p.en}</span>
+    </div>
+  </div>
+  <div class="bar-track">
+    <div class="flood-vline" style="left:${pct(FLOOD)}"></div>
+    <div class="bar" style="left:${leftPct};width:${widthPct};background:${barColor};z-index:2;"></div>
+    ${postOverlay}
+    <div class="bar-label" style="left:${barLabelOffset}">${age}${isTranslated ? '（被提）' : '歲'}</div>
+  </div>
+</div>`;
+
+  // Insert section break before Shem (post-flood)
+  if (i === 10) {
+    chart.insertAdjacentHTML('beforeend', sectionDiv('過渡 · 挪亞橫跨兩世代'));
+  }
+  if (i === 11) {
+    chart.insertAdjacentHTML('beforeend', sectionDiv('洪水後世代 · Post-Flood  創 11 章'));
+  }
+
+  chart.insertAdjacentHTML('beforeend', row);
+});
+</script>
+
+<script>
+// Torah Studio iframe keyboard & navigation bridge
+document.addEventListener('keydown', function(e) {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    window.parent.postMessage({ type: 'STUDIO_OPEN_SEARCH' }, '*');
+  } else if (e.key === 'Escape') {
+    window.parent.postMessage({ type: 'STUDIO_ESCAPE' }, '*');
+  }
+});
+</script>
+</body>
+</html>
