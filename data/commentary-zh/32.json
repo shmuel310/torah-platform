@@ -1,0 +1,48 @@
+{
+  "id": 32,
+  "title_zh": "妥拉每週讀經《在西奈山篇》（Behar）：土地安息年、禧年自由與經濟救贖",
+  "heroSummary_zh": "利未記 25:1–26:2（共 57 節，בְּהַר）。逐節神學註釋，結合彩色標記與 OSHB 懸停詞形解析的馬所拉希伯來文與修訂版 JPS 英文逐字對照，並融入希伯來文歷史批判釋經、死海古卷、古代近東及拉比學術研究。",
+  "introHtml_zh": "<div class=\"intro-split\">\n<div class=\"measure\">\n<p>《在西奈山篇》（Parashat Behar，「在〔西奈〕山上」）展現了古代世界最激進的生態安息與經濟正義願景。開篇引出一道著名的拉比提問（Rashi 引自 Sifra 問道：「安息年與西奈山有何相干？」答案是：正如安息年（Shemittah）的每一條細則皆在西奈山頒布，所有誡命亦然！）。利未記第 25 章將安息日的韻律從每週人類的歇息，延伸至每第七年土地本身的休耕（shemittah，25:1-7），繼而以第五十年的禧年（yovel，25:8-55；John Sietze Bergsma, The Jubilee from Leviticus to Qumran; Jacob Milgrom, AYB）為七個安息週期加冕。禧年於贖罪日宣告遍地自由（deror，與阿卡德語 anduraru 同源；Baruch A. Levine, JPS），將祖業歸還貧困家庭、禁止放債取利、釋放淪為債奴的以色列同胞，而這一切皆奠基於一道不可動搖的神學根基：「地都是我的；你們在我面前是客旅，是寄居的」（25:23），以及「他們是我的僕人，是我從埃及地領出來的」（25:42, 55）。</p>\n</div>\n<div>\n<ol class=\"toc-list\">\n<li><a href=\"#p1\">第一部分 · 安息年（Shemittah）與第五十年的禧年（Yovel）</a><span class=\"toc-ref\">利 25:1–28</span></li>\n<li><a href=\"#p2\">第二部分 · 城內房屋、禁收利息與贖回貧困弟兄</a><span class=\"toc-ref\">利 25:29–26:2</span></li>\n</ol>\n</div>\n</div>",
+  "parts": {
+    "p1": {
+      "title_zh": "第一部分 · 安息年（Shemittah）與第五十年的禧年（Yovel）",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>Deror 與阿卡德語 Anduraru（Levine &amp; Bergsma）</h4>\n<p>Baruch A. Levine（JPS）與 John S. Bergsma（The Jubilee from Leviticus to Qumran）將希伯來文 deror（「暢流無阻的釋放」）溯源至古巴比倫君王（如 Ammi-saduqa）登基時頒布、用以豁免債務與釋放債奴的 anduraru 赦令。利未記第 25 章將此制度民主化並神聖化：唯獨耶和華是王，解放每五十年自動臨到，最終在昆蘭末世文獻 11QMelchizedek 以及耶穌的拿撒勒宣言（賽 61:1-2；路 4:18-19）中達到高峰。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>與出埃及記第 21 章及申命記第 15 章的調和（Sifra）</h4>\n<p>Shai Cherry 與 Marc Zvi Brettler（Torah Through Time, [BG] JPS）指出，Sifra 如何將出埃及記第 21 章（第六年釋放）、申命記第 15 章（第七年釋放）與利未記第 25 章（禧年釋放）調和為一套人道的法律架構，確保沒有任何以色列人會淪為永久的奴隸財產。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學推進",
+          "html_zh": "<p>John Sietze Bergsma（The Jubilee from Leviticus to Qumran）與 Jacob Milgrom（AYB）論證，利未記第 25 章在結構上是一張逐級遞降的經濟安全網，循著一個以色列家庭逐步陷入貧困的三個階段展開（25-55 節），前方則冠以安息年（1-7 節）與禧年憲章（8-24 節）。Bergsma 證明，禧年絕非被擄後的烏托邦空想，而是植根於古代近東 anduraru／mesharum 赦令的被擄前支派土地保有理想，卻獨創性地將之制度化為獨立於君王喜怒之外、由神頒定的五十年固定週期。</p>"
+        },
+        {
+          "heading_zh": "逐節釋義",
+          "html_zh": "<p><span class=\"vref\">25:1–7</span>每逢第七年，以色列人不可耕種田地，也不可修理葡萄園；田間自然生長的土產（safiach）被宣告為無主公產（拉比律法稱 hefqer，Jewish Traditions），由地主、男女僕婢、雇工、寄居者、牲畜以及地上走獸一同平等享用（25:6-7）。社會階級在土地未經耕作的恩賜面前全然消融。</p><p><span class=\"vref\">25:8–22</span>數算七個安息年（共四十九年）之後，第五十年的贖罪日要在遍地大發角聲（shofar / yovel），將禧年定為聖年，並在遍地給一切居民宣告自由（deror，25:8-10；Bergsma 與 Milgrom 分析了 b. Rosh Hashanah 9a 中拉比猶大與眾賢哲針對四十九年制抑或五十年制的經典辯論）。祖傳土地須歸回原屬宗族，商業性的土地買賣僅能嚴格按距離下個禧年所剩收成年數按比例計價，而非永久產權移轉（25:13-17；Reuven Hammer, 'Do No Wrong'）。預見以色列人焦慮的提問（「這第七年我們吃什麼呢？」），耶和華應許在第六年賜下足供三年的豐收，以維繫休耕週期（25:20-22；參 Michael Fishbane）。</p><p><span class=\"vref\">25:23–28</span>第 23 節宣告絕對原則：「地不可永賣〔li-tzmitut〕，因為地是我的；你們在我面前是客旅，是寄居的。」貧困安全網的第一階段隨即展開（25:25-28）：以色列人若漸漸窮乏、被迫典賣部分祖業，其至近的親屬（go'el，「贖業至親」）便當挺身贖回；若本人日後力所能及，亦可自行贖回；倘若無力贖回，到了禧年土地仍自動無債歸回原主家族。</p>"
+        }
+      ]
+    },
+    "p2": {
+      "title_zh": "第二部分 · 城內房屋、禁收利息與贖回貧困弟兄",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>Rashi 論扶助將傾之鄰舍的比喻（25:35）</h4>\n<p>Rashi（引自 Sifra）註釋 we-hechezakta bo（「你就要幫補／扶持他」）時說：「不要任憑他徹底跌倒，到那時就難以扶起了；倒要在他手開始滑落的那一刻便穩住他！這就好比驢背上的重擔：尚在背上時，一人即可扶穩；一旦掉在地上，五個人也抬不起來。」</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>拉比阿基瓦與本·佩圖拉論「使他與你同活」（25:36）</h4>\n<p>在《巴比倫塔木德·中門篇》（b. Bava Metzia 62a，Ronald Eisenberg, Jewish Traditions, [BG] JPS 所引）中，兩位旅人在沙漠中僅餘夠一人存活的水。本·佩圖拉（Ben Petura）主張兩人分喝同死，不忍目睹同伴喪命；拉比阿基瓦（Rabbi Akiva）則據利未記 25:36（「使你的弟兄在『你』那裡存活」）裁定「你的生命優先於同伴的生命」，奠定了經典的猶太生命倫理學。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學推進",
+          "html_zh": "<p>利未記第 25 章後半段先區分有城牆城內的房屋、鄉間祖傳農地與利未人城邑（29-34 節），繼而完成三階段的貧困安全網（35-55 節）。值得留意的是，經文透過罕見詞彙 parekh（「嚴嚴地轄管」，25:43, 46, 53）刻意呼應出埃及記 1:13-14：蒙釋放的奴隸絕不可在應許之地重演埃及的壓迫（Jacob Milgrom, AYB; Samuel E. Balentine, Interpretation）。</p>"
+        },
+        {
+          "heading_zh": "逐節釋義",
+          "html_zh": "<p><span class=\"vref\">25:29–34</span>有城牆之城內的住宅（非農業商業不動產）在出售後滿一年內可以贖回；逾期未贖則永歸買主（25:29-30）。然而無城牆之村莊房屋在法律上視同農田，到了禧年仍須歸還原主（25:31）。由於利未人沒有分得支派農地，他們所屬的四十八座城邑及周圍郊野（migrash）享有永久贖回權，永不可轉讓（25:32-34）。</p><p><span class=\"vref\">25:35–46</span>貧困的第二階段（25:35-38）：當弟兄漸漸貧窮、手中缺乏時，群體必須以無息借貸扶持他（禁止收取任何 neshekh 與 tarbit 利息），使他得以有尊嚴地與骨肉同活。第三階段（25:39-46）：若貧困加劇至必須賣身給以色列同胞，絕不可當作奴僕使喚（avodat aved）、不可如奴隸般公開拍賣，也不可用埃及式的嚴苛（parekh）轄管他，而須視同雇工與寄居者善待，直到禧年與兒女一同自由歸回祖業。（第 44-46 節反映允許畜養外邦奴僕的古代近東社會現實，然仍受出 21:26-27 傷殘釋放律與申 23:16 逃奴庇護律所約束。）</p><p><span class=\"vref\">25:47–26:2</span>即便貧困的以色列人賣身給富有的寄居外人（ger toshav，25:47-55），其親屬贖回權（ge'ullah）依然不可侵犯，贖價嚴格按距離禧年剩餘年數折算，群體須監督其人道待遇，且禧年一到必獲自動釋放，因為「以色列人都是我的僕人」（25:55）。利未記 26:1-2 則將經濟自由錨定在專一忠於耶和華、守祂的安息日並敬重祂的聖所，為本篇畫下句點。</p>"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "LEV:25:2": "We-shavtah ha-aretz shabbat la-YHWH（「地就要向耶和華守安息」）：生態神學賦予大地本身每逢第七年享有盟約安息的權利。",
+    "LEV:25:9": "Be-yom ha-kippurim ta'aviru shofar（「當贖罪日，你要在遍地大發角聲」）：將屬靈的赦罪（贖罪日）與社會經濟的解放（禧年）直接連結！",
+    "LEV:25:10": "U-qeratem deror ba-aretz le-khol-yosheveha（「在遍地給一切的居民宣告自由」）：希伯來文 deror 與阿卡德語 anduraru（君王豁免債務與奴役的赦令；Levine, JPS; Bergsma）同源；此節銘刻於美國自由鐘上，並迴響於賽 61:1 與路 4:18-19。",
+    "LEV:25:14": "Al-tonu ish et-achiv（「不可彼此虧負」）：拉比律法稱 ona'ah（《密西拿·中門篇》Mishnah Bava Metzia 4:3-10 涵蓋價格詐欺與言語傷害）；土地「買賣」實質上僅是按距離下個禧年折算的收成租約。",
+    "LEV:25:23": "Ki-li ha-aretz ki-gerim we-toshavim attem immadi（「因為地是我的；你們在我面前是客旅，是寄居的」）：防止永久土地壟斷與貴族封建化的神學磐石。",
+    "LEV:25:35": "We-hechezakta bo ger we-toshav wa-chai immakh（「你就要幫補他，使他與你同活，像外人和寄居的一樣」）：在鄰舍徹底破產倒地前主動扶持（Rashi：猶如在驢背重擔滑落前及時扶穩！）。",
+    "LEV:25:36": "Al-tiqqach me-itto neshekh we-tarbit（「不可向他取利，也不可向他多要」）：neshekh 字面意為「啃咬」（吞噬窮人的高利貸）；參拉比阿基瓦在 b. Bava Metzia 62a 就「wa-chai achikha immakh」展開的著名倫理辯論（Jewish Traditions）。",
+    "LEV:25:42": "Ki-avadai hem asher-hotzeti otam me-eretz Mitzrayim（「因為他們是我的僕人，是我從埃及地領出來的」）：以色列蒙救贖脫離法老之手，永久禁止將以色列同胞貶為奴隸財產。",
+    "LEV:25:43": "Lo-tirdeh vo be-farekh（「不可嚴嚴地轄管他」）：parekh 正是出埃及記 1:13-14 形容法老殘酷苦待以色列人所用的同一個罕見字眼！",
+    "LEV:26:1": "結尾橋接（26:1–2）：在進入盟約的祝福與咒詛之前，重申禁止偶像與雕刻柱像，並列守安息日與敬重聖所的誡命，為西奈山的社會經濟律法蓋印。"
+  }
+}

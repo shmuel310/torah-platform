@@ -1,0 +1,87 @@
+{
+  "id": 1,
+  "title_zh": "起初篇（Parashat Bereshit）：宇宙聖所、伊甸放逐、弒兄之罪與孤獨餘民",
+  "heroSummary_zh": "創世記 1:1–6:8（共 146 節，בְּרֵאשִׁית）。逐節神學釋經，結合彩色標記與懸停詞法解析的希伯來文—英文對照逐字譯本，融匯文本批判、古代近東背景、第二聖殿時期與拉比傳統詮釋。",
+  "introHtml_zh": "<div class=\"intro-split\">\n<div class=\"measure\">\n<p>《起初篇》（Parashat Bereshit）橫跨五個緊密交織的文學單元，勾勒出從宇宙聖所落成到道德幾近全面崩解的戲劇性弧線。敘事以宏偉的七日創造揭開序幕，將宇宙井然有序地建構為神的居所（1:1–2:3）；隨後鏡頭拉近至伊甸園聖所，人類原初蒙召看守並耕耘神聖空間的使命，卻在自主決斷與放逐中瓦解（2:4–3:24）。在伊甸園之外，罪惡不斷升級，從該隱弒弟演變為拉麥誇耀血仇（4:1–26）；然而亞當十代的家譜（toledot）仍透過塞特、以諾與挪亞，延續神的形像與得享安慰的盼望（5:1–32）。本篇以「神的兒子們」（benei ha-elohim）越界犯禁與全人類的普遍敗壞作結，致使耶和華為受造界憂傷，卻藉著在耶和華眼前蒙恩（chen）的挪亞，存留了孤獨的餘民（6:1–8）。</p>\n</div>\n<div>\n<ol class=\"toc-list\">\n<li><a href=\"#p1\">第一部 · 宇宙聖所：七日創造</a><span class=\"toc-ref\">創 1:1–2:3</span></li>\n<li><a href=\"#p2\">第二部 · 伊甸園聖所與放逐伊甸東邊</a><span class=\"toc-ref\">創 2:4–3:24</span></li>\n<li><a href=\"#p3\">第三部 · 弒兄之罪、城市文明與拉麥之劍歌</a><span class=\"toc-ref\">創 4:1–26</span></li>\n<li><a href=\"#p4\">第四部 · 從亞當到挪亞的十代必死世代</a><span class=\"toc-ref\">創 5:1–32</span></li>\n<li><a href=\"#p5\">第五部 · 越界犯禁、神聖憂傷與挪亞蒙恩</a><span class=\"toc-ref\">創 6:1–8</span></li>\n</ol>\n</div>\n</div>",
+  "parts": {
+    "p1": {
+      "title_zh": "第一部 · 宇宙聖所：七日創造",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>Bereshit 的附屬結構語法（1:1）</h4>\n<p>由於 bereshit 缺乏定冠詞，Rashi 與 Ibn Ezra 將其解讀為支配動詞子句的附屬結構（「當神起初創造之時」，與創 2:4b 及何 1:2 平行）。儘管七十士譯本（LXX）傾向將其譯為獨立的絕對子句，以申明「從無中創造」（creatio ex nihilo），附屬結構的讀法則將 1:1–2 框架為 1:3 神以諭令建立秩序之前的功能未備背景。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>形像（Tzelem）與樣式（Demut）（1:26–27）</h4>\n<p>tzelem（具體代表）與 demut（相似樣式）並非蘊含柏拉圖式的靈肉二元論，而是將活生生的人類呈現在這座無偶像的宇宙聖殿中，作為神唯一授權的君王—祭司形像（Okoye；Habel）。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學脈動",
+          "html_zh": "<p>摩西五經的開篇序幕呈現為一個兼具禮儀性與建築性的七重結構，由刻意的首尾呼應（inclusio）框定（bara elohim et ha-shamayim we'et ha-aretz，1:1；bara elohim la'asot，2:3；Ronald Hendel，Genesis 1-11，AYB）。第一至第三日確立宇宙的領域與功能（光、穹蒼／諸水、旱地），而第四至第六日則以各領域的執行者加以充滿（光體、海空生物、陸地動物與人類；Nahum M. Sarna，JPS；John H. Walton，ZIBBC）。全段的高潮並非第六日人類的受造，而是第七日（2:1–3）——神登基安息的啟用禮。</p>"
+        },
+        {
+          "heading_zh": "逐節釋經",
+          "html_zh": "<p><span class=\"vref\">1:1–5</span>創世記第一章以引人注目的語音呼應（bereshit bara）與罕見的語法結構開篇：附屬名詞 bereshit 支配一個限定動詞子句（「當神起初創造之時」），其背景條件在 1:2 以三個分離式 waw + 名詞子句展開，隨後才在 1:3 進入敘事主線的連續未完成式（wayyiqtol：wayyomer elohim，「神說」；Hendel，Genesis 1-11；Sarna，JPS）。動詞 bara 在整本聖經中唯獨以神為語法主詞，突顯其毫不費力的主權。在 1:2 中，tohu wabohu（Robert Alter 譯為「渾沌荒蕪」）描繪的是無人居住的荒涼狀態，而非源於神祇爭戰的混亂；同時神的靈（ruach elohim）運行（merachefet，Piel 分詞，喚起申 32:11 鷹鳥護雛的意象）在原初的淵面（tehom）上。</p><p><span class=\"vref\">1:6–25</span>面對古代近東（ANE）的宇宙起源神話，創世記第一章運用共享的文化詞彙，在不直接借用文本的前提下展開激進的神學護教與反駁。誠如 W. G. Lambert、David Tsumura 與 John H. Walton 所論證的，《埃努瑪·埃利什》（Enuma Elish）頌揚瑪爾杜克（Marduk）在斬殺女神提阿瑪特（Tiamat）之後登基；但在創世記第一章中，既無神譜演生（theogony），亦無混亂爭戰（Chaoskampf）的殺戮（John Goldingay，BCOT）：tehom 僅是指稱深淵的普通閃語名詞，大魚（ha-tanninim ha-gedolim，1:21）只是神一句話所造的普通受造物，而太陽與月亮（1:14–18）更被剝去美索不達米亞神祇之名（Shamash 與 Sin），降格為標記神聖節期的無名「光體」（me'orot）。</p><p><span class=\"vref\">1:26–2:3</span>全段高潮出現在 1:26–28，神聖勸勉式（cohortative）na'aseh（「我們要照著我們的形像、按著我們的樣式造人」）指向天庭議會的商議（b. Sanhedrin 38b）。在古代近東君王意識形態中，tzelem（阿卡德語 salmu）原指中介君王臨在的祭祀雕像；創世記第一章將此君王特權民主化，平等地賦予男性與女性人類（Norman Habel；James Okoye）。最後，2:1–3 映照古代為期七日的聖殿落成典禮（Gudea Cylinder B；王上 6–8；Walton，Lost World of Genesis One）：神的歇息（wayyishbot）意指祂在已完工的宇宙聖所中登基掌權，這幅圖景日後在約翰福音 1:1–14（Richard B. Hays）與啟示錄 21–22（G. K. Beale）中獲得深遠的迴響。</p>"
+        }
+      ]
+    },
+    "p2": {
+      "title_zh": "第二部 · 伊甸園聖所與放逐伊甸東邊",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>分別善惡的知識（2:17；3:5–7）</h4>\n<p>學者對於 da'at tov wara 究係指性意識（Ibn Ezra）、全面性的智慧，抑或自主的道德判斷，各有爭論。Wenham 與 Hendel 指出，雖然直接後果是身體的羞恥（3:7），但耶和華在 3:22 證實人類僭越了神聖特權，使「脫離神的道德自主」成為核心關鍵。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>創世記 3:15 與原始福音（Protoevangelium）</h4>\n<p>儘管 Goldingay 提醒勿將後期的基督論強加於表層原意，但 Wenham 觀察到，七十士譯本（以陽性代名詞 autos 指代中性名詞 sperma）與巴勒斯坦塔古姆譯本（Palestinian Targums）早已從「傷頭」（rosh）與「傷腳跟」（aqev）的對比中，看見人類最終勝過蛇的軌跡。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學脈動",
+          "html_zh": "<p>創世記 2:4 標誌著貫穿全書十個「後代／來歷」（toledot）標題之首，將視角從宇宙全景轉向大地的親密互動，並首次引入立約聖名「耶和華神」（YHWH Elohim）。一組尖銳的雙關語（paronomasia）將田園詩般的聖所（2:4b–25）與違命被逐的悲劇（3:1–24）緊緊相扣：從無愧的赤身露體（arummim，2:25）急轉直下為蛇的狡猾（arum，3:1；Sarna；Hendel）。</p>"
+        },
+        {
+          "heading_zh": "逐節釋經",
+          "html_zh": "<p><span class=\"vref\">2:4–17</span>耶和華神用地上的塵土（ha-adamah）塑造（wayyitzer，陶匠用詞）人（ha-adam），並將生氣吹在他鼻孔裡（2:7）。伊甸園由一道分為四條宇宙源頭之河所滋潤，扮演宇宙聖殿內室（至聖所）的角色，與以色列的會幕及以西結書第二十八章相互呼應（Walton，Lost World of Adam and Eve）。2:15 賦予人類的職責使用了兩個動詞（le'ovdah uleshomrah，「修理看守」），這對詞組在摩西五經中並用時，專指利未人在聖所中的祭司事奉（民 3:7–8；8:26）。在強調性的絕對不定詞（akhol tokhel「可以隨意吃」對比 mot tamut「你必定死」，2:16–17）的框架下，分別善惡樹考驗人類究竟願在信靠與倚賴中領受智慧，抑或脫離神而奪取道德自主權（Wenham）。</p><p><span class=\"vref\">2:18–25</span>受造界中第一個「不好」是人的獨居（2:18），這促使耶和華為他造一個「配偶幫助他」（ezer kenegdo）。ezer 絕非暗示從屬地位，而是指不可或缺的盟友（在聖經中多用於指稱神，如詩 121:1–2），而 kenegdo 則意指面對面並立的平等對應者（Hendel；von Rad）。耶和華使亞當沉睡（tardemah，2:21）後，用他的肋旁（tzela）建造女人，引出人類史上第一首頌讚骨肉親情的詩歌（2:23）。</p><p><span class=\"vref\">3:1–24</span>第三章以一個分離子句揭幕（we-ha-nachash hayah arum，3:1；Seow，Grammar）。蛇刻意略去立約之名「耶和華」（YHWH）而只稱「神」（Elohim），以半真半假的話語作武器，誘使這對夫婦去攫取虛假的神化（「如神」，3:5）——殊不知他們本已承載神的形像。與美索不達米亞《阿達帕神話》（Adapa myth）將人類必死歸咎於神祇欺騙不同（Walton），創世記第三章將疏離的根源定格於自由的悖逆。他們的眼睛明亮了（wattippaqachnah，Niphal 關身語態，3:7），迎來的卻非主權，而是羞恥與互相推諉（3:12–13）。然而審判之中仍織入存留的恩典：唯有蛇與地受直接咒詛，夏娃被命名為「眾生之母」（3:20），耶和華在東邊安設基路伯把守之前，先用皮子為流亡者作衣服穿（3:21、24），從而開啟了羅馬書 5:12–21 亞當—基督預表論的先河（Goppelt，Typos）。</p>"
+        }
+      ]
+    },
+    "p3": {
+      "title_zh": "第三部 · 弒兄之罪、城市文明與拉麥之劍歌",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>伏在門前的罪（4:7）</h4>\n<p>陰性名詞 chatta't（「罪」）與陽性分詞 rovetz（「伏臥者」）之間的性屬不一致，將罪擬人化為潛伏的猛獸（參創 49:9），或喚起阿卡德語中埋伏於門檻伺機襲擊受害者的門口惡魔 rabisu（Walton，ZIBBC）。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>4:8 缺失的對話</h4>\n<p>雖然七十士譯本（LXX）、撒馬利亞五經（Samaritan Pentateuch）與武加大譯本（Vulgate）補上了「我們往田間去吧」，但馬所拉抄本（Masoretic Text）在 wayyomer 之後突如其來的省略，極具張力地傳達出弒弟前夕手足情誼與言語溝通的徹底斷裂。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學脈動",
+          "html_zh": "<p>創世記第四章以標記伊甸園外首樁人類誕生的分離子句開篇（we-ha-adam yada，4:1），追蹤罪惡在該隱七代子孫中迅速的社會化升級：敬拜危機與亞伯遇害（4:1–16）、城市文明的興起與拉麥毫無節制的血仇（4:17–24），以及塞特出生與呼求耶和華之名的沉靜反題（4:25–26）。</p>"
+        },
+        {
+          "heading_zh": "逐節釋經",
+          "html_zh": "<p><span class=\"vref\">4:1–8</span>夏娃生下該隱時的呼喊（qaniti ish et-YHWH，4:1）交織著感恩與驕矜，而亞伯的名字（Hevel，「虛氣／短暫氣息」）則預示了他脆弱短促的一生（Alter）。經文對比了該隱普通的地裡出產與亞伯「頭生的和羊的脂油」（4:3–4），卻刻意隱去耶和華看中與否的明文解釋，使戲劇焦點集中於該隱發怒變臉的內心反應（4:5）。在 4:7 中，耶和華以一句凝練的箴言勸戒該隱：lappetach chatta't rovetz（「罪就伏在門前」），既喚起阿卡德語的門口惡魔 rabisu（Walton，ZIBBC；Habel），也呼應 3:16 關於戀慕與管轄的用語。在 4:8 中，簡潔的馬所拉抄本省去了該隱行兇前對亞伯所說的話（LXX 與撒馬利亞五經補上「我們往田間去吧」），戲劇化地呈現兄弟對話的崩潰。</p><p><span class=\"vref\">4:9–16</span>呼應 3:9 的「你在哪裡？」，耶和華追問亞伯的下落；該隱桀驁不馴的雙關反問（ha-shomer achi anokhi，「我豈是看守我兄弟的嗎？」，4:9）直接顛覆了人類在伊甸園蒙召「看守」（shamar，2:15）的使命。複數的「血」（demei achikha，4:10）從地裡哀告，加劇了伊甸的咒詛，使該隱本人從這地受咒詛，被趕往東邊的挪得之地（Nod，「流蕩」，4:16）；然而耶和華仍在公義中施以憐憫，立下保護記號（ot，4:15）以遏止無止境的血親復仇。</p><p><span class=\"vref\">4:17–26</span>該隱家譜揭示了墮落文明的雙面性：該隱的後裔開創了城市、畜牧業（雅八）、音樂（猶八）與冶金術（土八該隱），然而卓越的技術成就卻與道德淪喪並存。到了第七代，拉麥引入多妻制並吟唱狂妄的《劍歌》（4:23–24），將神保護性的「七倍」約束升級為「七十七倍」的私刑報復。面對這股暴力高潮，第 25–26 節引出塞特（「立定」）與以挪士（「必死之人」），在此時期人類開始求告耶和華的名（參珥 2:32；徒 2:21）。</p>"
+        }
+      ]
+    },
+    "p4": {
+      "title_zh": "第四部 · 從亞當到挪亞的十代必死世代",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>各抄本見證中的大洪水前壽數</h4>\n<p>馬所拉抄本（MT）、撒馬利亞五經與七十士譯本（LXX）保存了從創造到洪水之間互異的總年數（MT 為 1,656 年，LXX 則為 2,242 年），這反映的是具神學意涵的圖式年表，而非現代人口統計紀錄（Walton）。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>以諾被神取去（5:24）</h4>\n<p>簡潔的動詞 laqach（「神將他取去」）將以諾與以利亞升天（王下 2:3–5）以及詩人超越死亡的信心（詩 49:16；73:24）聯繫起來，證明與神同行超越了 wayyamot（「就死了」）的統治。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學脈動",
+          "html_zh": "<p>創世記第五章以獨特的標題 zeh sefer toledot adam（「亞當的後代記在下面」，直譯「這是亞當世代的書卷」，5:1）展開，藉著十代線性家譜銜接伊甸園與大洪水。貫穿全章如喪鐘般無情反覆的死亡疊句（wayyamot，「就死了」），刻意襯托出兩處打破常規的亮點：第七代族長以諾（5:21–24）與第十代挪亞（5:28–32）。</p>"
+        },
+        {
+          "heading_zh": "逐節釋經",
+          "html_zh": "<p><span class=\"vref\">5:1–20</span>創世記 5:1–3 重申 1:26–28 的創造神學，肯定儘管歷經放逐與弒弟，神的形像（imago Dei）依然存留：亞當生塞特，「形像樣式和自己相似」（bidmuto ketzalmo，5:3；Okoye）。與《蘇美王表》（Sumerian King List，WB 444）採用六十進位宣傳體系、頌揚八位大洪水前君王統治長達 241,000 年不同，創世記第五章是一份採用十進位數字的單源家族譜系，拒絕神化遠古帝王（Walton，Ancient Israelite Literature）。</p><p><span class=\"vref\">5:21–32</span>在古代閃族家譜中，第七順位享有特殊尊榮（Hendel 引用 Sasson）。為了直接對抗暴虐的該隱第七代拉麥（4:23–24），塞特第七代以諾在世度過象徵太陽週期的 365 年，「與神同行」（Hithpael 詞幹 wayyithallekh，呼應 3:8 伊甸園中的神人相交），最後「就不在世了，因為神將他取去」（5:24；參王下 2:3–5；來 11:5；《以諾一書》）。章末，享壽 777 歲的塞特支系拉麥為兒子取名挪亞（Noach），寄望他能帶來「安慰／舒解」（yenachamenu，nacham 的 Piel 詞幹，5:29），使人脫離受咒詛之地的勞苦；這個主題關鍵詞（Leitwort）隨後悲劇性地反轉為神的憂傷後悔（wayyinnachem，6:6），直到挪亞築壇獻祭（8:21）才獲得局部的安息。</p>"
+        }
+      ]
+    },
+    "p5": {
+      "title_zh": "第五部 · 越界犯禁、神聖憂傷與挪亞蒙恩",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>神的兒子們（Benei Ha-Elohim）的身份（6:2）</h4>\n<p>雖然第二聖殿時期文獻（《以諾一書》、《禧年書》）與猶大書第 6 節將 benei ha-elohim 解讀為跨越神人界線的悖逆天界靈體，但古代近東君王意識形態（Sarna；Walton）指出，美索不達米亞君王常自稱神子並廣納後宮。兩種解讀皆匯聚於狂妄越界犯禁的核心主題。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>挪亞（Noach）與恩典（Chen）的交錯對稱（6:8）</h4>\n<p>在希伯來文子音中，「挪亞」（נח）恰好是「恩典／蒙恩」（חן）的精確鏡像反轉。甚至在 6:9 提及挪亞的義行之前，恩典便已先於順服，成為拯救的錨點。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學脈動",
+          "html_zh": "<p>創世記 6:1–8 構成結束《起初篇》並引發大洪水的幽暗樞紐。一段僅四節卻隱晦深沉的序曲，描繪了神的兒子們（benei ha-elohim）的越界之舉與偉人（Nephilim）的出現（6:1–4）；緊接著是耶和華對人心的道德診斷、憂傷決意要除滅受造界（6:5–7），以及 6:8 那句孤獨卻滿載恩典的轉折子句。</p>"
+        },
+        {
+          "heading_zh": "逐節釋經",
+          "html_zh": "<p><span class=\"vref\">6:1–4</span>本段以伊甸園墮落的精確倒影開篇：神的兒子們（benei ha-elohim）「看見」（wayyir'u）人的女子「美貌／好」（ki tovot hennah），就隨意「挑選娶來」（wayyiqchu），直接呼應 3:6 夏娃的看見與摘取。關於 benei ha-elohim 的身份，歷來有三種主要詮釋相競：墮落的天界靈體（見於伯 1:6；38:7；《以諾一書》6–16；猶 6；彼後 2:4；Wenham；Hendel）、廣納後宮的古代近東暴虐神化君王（Walton；Sarna），或敬虔的塞特後裔與該隱後裔通婚（Augustine 及後期拉比調和解讀）。對此，耶和華宣告祂的靈不永遠住／相爭（yadon）在人裡面，將必死之人的壽限定為 120 年（6:3），隨後提及偉人（Nephilim，「墮落者／巨人」）與上古英武有名的人（gibborim，6:4）。</p><p><span class=\"vref\">6:5–8</span>創世記 6:5 給出整本聖經最黯淡的人類學判決：人心裡終日所思想的盡都是惡（yetzer，「意念／傾向」；raq ra kol-hayyom，「終日唯獨是惡」）。敘事以深切的神人同情修辭（anthropopathism），描寫耶和華心中憂傷後悔（wayyinnachem ... wayyit'atzev el-libbo，6:6），直接反轉了拉麥在 5:29 對安慰（yenachamenu）的期盼，並決意將人與走獸一併除滅（emcheh）。然而《起初篇》拒絕在絕望中收尾：分離轉折子句 we-Noach matza chen be-einei YHWH（「唯有挪亞在耶和華眼前蒙恩」，6:8；留意 Noach 與 chen 的子音鏡像交錯）確立了無條件的恩典乃是存活的唯一根基。</p>"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "GEN:1:1": "附屬結構 bereshit（「當神起初創造之時」，Rashi／Hendel）在 1:2 鋪陳三個分離式背景子句，隨後才於 1:3 進入主線連續未完成式（wayyiqtol）。",
+    "GEN:1:26": "神聖勸勉式 na'aseh 打破了前文非人格化的命令語氣；tzelem 將古代近東君王形像意識形態民主化，賦予男女兩性人類。",
+    "GEN:2:15": "Le'ovdah uleshomrah（「修理看守」）這對動詞在摩西五經中並用時，專指利未人在聖所中的祭司事奉（民 3:7–8）。",
+    "GEN:3:1": "分離子句藉著尖銳的雙關語引出蛇：赤身露體（arummim，2:25）對比狡猾（arum，3:1）。",
+    "GEN:4:7": "陰性名詞 chatta't 與陽性分詞 rovetz（「伏臥者」）的性屬不一致，喚起潛伏猛獸或阿卡德門口惡魔（rabisu）的意象。",
+    "GEN:5:24": "以諾以 Hithpael 詞幹「與神同行」，打破了橫跨十代、反覆出現八次的死亡疊句 wayyamot。",
+    "GEN:6:8": "轉折分離結構 waw + 主詞 + 完成式（qatal，「唯有挪亞蒙恩」）在無條件恩典的基調上暫止了洪水的審判令。"
+  }
+}

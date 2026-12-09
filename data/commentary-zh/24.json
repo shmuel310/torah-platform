@@ -1,0 +1,50 @@
+{
+  "id": 24,
+  "title_zh": "呼叫篇（Parashat Vayikra）：會幕中的呼喚與五祭的神聖架構",
+  "heroSummary_zh": "利未記 1:1–5:26（共 111 節，וַיִּקְרָא）。逐節神學註釋，結合彩色標記與 OSHB 懸停詞法解析的馬所拉希伯來文／修訂版 JPS 英文逐詞對照，並融合希伯來文聖經批判釋經、死海古卷、古代近東與拉比學術研究。",
+  "introHtml_zh": "<div class=\"intro-split\">\n<div class=\"measure\">\n<p>《呼叫篇》（Parashat Vayikra）開啟妥拉第三卷書——拉比傳統稱之為 Torat Kohanim（「祭司的訓誨」）——直接化解《出埃及記》結尾的戲劇性僵局（出 40:35）：正因耶和華的榮光充盈會幕以致摩西無法進入，耶和華遂滿有恩慈地從會幕裡面呼叫他（利 1:1；Jacob Milgrom, AYB；Samuel E. Balentine, Interpretation）。第 1 至 5 章從獻祭者的視角呈現五種核心祭祀，經由《西夫拉》（Sifra）與 Jacob Milgrom 的梳理，可見其刻意編排為兩大樂章：三種表達委身、進貢與喜樂團契的甘心祭（nedavah）——燔祭（olah）、素祭（minchah）與平安祭（zevach shelamim，1–3 章）；緊接著是兩種修復無意玷污與背信過犯的強制性贖罪祭儀（chovah）——贖罪祭／潔淨祭（chattat）與贖愆祭／賠償祭（asham，4–5 章；Baruch A. Levine, JPS；Gordon J. Wenham, NICOT）。貫穿每一項禮儀的經濟分級制度（公牛、綿羊／山羊、飛鳥或細麵；拉比 Levi ben Sisi 於《利未記米大示》［Leviticus Rabbah］中所指明），確保最貧窮的以色列人也能在耶和華面前享有同等的禮儀地位。</p>\n</div>\n<div>\n<ol class=\"toc-list\">\n<li><a href=\"#p1\">第一部分 · 會幕中的呼喚與三種甘心祭（燔祭、素祭、平安祭）</a><span class=\"toc-ref\">利 1:1–3:17</span></li>\n<li><a href=\"#p2\">第二部分 · 強制性贖罪祭儀：贖罪祭（Chattat）與贖愆祭（Asham）</a><span class=\"toc-ref\">利 4:1–5:26</span></li>\n</ol>\n</div>\n</div>",
+  "parts": {
+    "p1": {
+      "title_zh": "第一部分 · 會幕中的呼喚與三種甘心祭（燔祭、素祭、平安祭）",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>Vayikra 末尾的微小 Alef 字母（1:1）</h4>\n<p>馬所拉抄寫傳統將 wayyiqra 末尾的字母 alef 寫得比一般字體更小。《米大示・坦胡瑪》（Midrash Tanchuma）與 Baal HaTurim 解釋，摩西出於極致的謙卑，本想寫作 wayyiqar（「祂偶然遇見」，即民 23:4 用於巴蘭的動詞），彷彿神只是偶然向他發言；但耶和華堅持要保留表達深情呼喚的完整 alef，摩西遂折衷將它寫小。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>Milgrom 與 Levine 論平安祭（Zevach Shelamim）</h4>\n<p>Jacob Milgrom（AYB）將 shelamim 追溯至 shalom（「整全、安康」），論證它表達喜樂的感恩，除了利 17:11 獨特的血贖語境之外，並不具備贖罪（kippur）功能。Baruch A. Levine（JPS）則將其譯為「致敬的聖祭」（sacred offering of greeting），突顯它在開啟立約團契與向天上君王致意上的作用。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學脈絡",
+          "html_zh": "<p>利未記 1 至 3 章依循精密的文學與經濟對稱結構編排（Wilfried Warning, Literary Artistry in Leviticus；Jacob Milgrom, AYB）。妥拉並未按照聖潔等級排列諸祭（若依聖潔等級，應如 6–7 章那樣將燔祭［olah］、素祭［minchah］、贖罪祭［chattat］與贖愆祭［asham］同列為「至聖的」［qodshei qodashim］，置於「次聖的」平安祭［shelamim］之前），反而將 1–3 章歸為一組，因為這三種祭皆源自獻祭者的自願主動（《西夫拉》［Sifra］；Abravanel）。在每一種祭之中，經文皆由最昂貴的祭物遞減至最容易負擔的祭物（牛群、羊群、飛鳥與無酵穀餅），突顯耶和華同樣悅納富人與窮人的虔敬（b. Menachot 110a）。</p>"
+        },
+        {
+          "heading_zh": "逐節釋義",
+          "html_zh": "<p><span class=\"vref\">1:1–9</span>開篇的連續未完成式動詞 wayyiqtol（wayyiqra，「祂呼叫」）將《利未記》直接銜接至出埃及記 40:34–38 雲彩充滿的會幕。耶和華從會幕（ohel mo'ed）中向摩西頒布燔祭（olah，字面意為「上升之物」，除祭牲的皮以外全然在壇上化為煙氣升上，參 7:8；Samuel E. Balentine, Interpretation）的條例。獻祭者須獻上沒有殘疾的公牲（tamim zakhar），單手緊按在祭牲頭上（semikhah，1:4）以確立所有權與贖罪意向（le-khapper alaw），在壇的北邊宰殺並剝皮；亞倫的兒子作祭司的則把血灑在壇的周圍，並將洗淨的脂塊擺在火上，作為「馨香的火祭」（reach nichoach；Baruch A. Levine, JPS）。</p><p><span class=\"vref\">1:10–17</span>平行的條例將燔祭依序下調至羊群（綿羊或山羊，1:10–13），最終至飛鳥（斑鳩或雛鴿，1:14–17），由祭司親自揪下鳥頭（malaq），把血擠在壇的旁邊，並將嗉子和髒物［羽毛］除掉，丟在倒灰的地方（deshen）。正如拉希（Rashi）與拉比 Levi ben Sisi 所強調的（《利未記米大示》；b. Menachot 110a），「獻與耶和華為馨香的火祭」這句完全相同的評語，同時為公牛（1:9）、公羊（1:13）與微小的飛鳥（1:17）蓋上印記，證明上天衡量的乃是心意，而非財富。</p><p><span class=\"vref\">2:1–16</span>素祭（minchah，與向宗主國進獻的政治貢禮同源；Gordon J. Wenham, NICOT）是燔祭的無血對應，也是為窮人所設的終極經濟寬容（留意 2:1 使用了 nefesh「一個人／靈魂」，促使拉希引述 b. Menachot 104b 問道：「通常誰會獻素祭？窮人！神看這就如同他獻上了自己的性命［nefesh］」）。無論是澆上橄欖油並加上乳香的未烤細麵（solet，2:1–3），或是爐中烤的、鐵鏊上作的、煎盤裡作的無酵餅（2:4–10），都只取具象徵意義的一把作為「紀念的部分」（azkarah）在壇上燒掉，其餘歸亞倫和他的兒子們為「至聖的」。第 11 至 13 節禁止將酵（se'or）與蜜（devash）燒在壇上，卻明令一切供物皆須配鹽，即「你神立約的鹽」；接著是新穗初熟之物（bikkurim，2:14–16）的條例。</p><p><span class=\"vref\">3:1–17</span>第 3 章制定平安祭（zevach shelamim；Milgrom, AYB 譯為「安康之祭」［sacrifice of well-being］；Levine, JPS 譯為「致敬的聖禮」［sacred gift of greeting］）的條例，可取自牛群或羊群，無論公母皆可（但不用飛鳥，因為群體筵席需要足夠的肉食）。唯有上好的內部脂油（chelev）、腰子與肝上的網子在壇上化煙，作為「食物」（lechem isheh，3:11、16），其餘肉食則留給祭司與獻祭者在神面前同享喜樂的聖餐（參 7:15–16）。第 17 節以「永遠的定例」（chuqqat olam）為本單元作結，並預告利未記 17 章：「脂油［chelev］和血［dam］都不可吃」，將生命活力的象徵嚴格保留給造物主。</p>"
+        }
+      ]
+    },
+    "p2": {
+      "title_zh": "第二部分 · 強制性贖罪祭儀：贖罪祭（Chattat）與贖愆祭（Asham）",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>Kipper：潔淨清除 vs. 贖價代贖（Milgrom 與 Wenham）</h4>\n<p>Jacob Milgrom（AYB）將 kipper 與阿卡德語 kuppuru（「擦拭潔淨、清除」）相連，指出在贖罪祭（chattat）禮儀中，血所擦除的是沾染在聖物（sancta）上的污穢瘴氣（miasma），而非罪人本身。Gordon J. Wenham（NICOT）則突顯互補的希伯來文名詞 kofer（「贖命的價銀」，出 21:30；30:12），主張血既潔淨聖所，也贖回獻祭者本當喪失的性命。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>悔改、賠償與良心（5:20–26）</h4>\n<p>為何在 5:20–26 中，一個蓄意詐欺並起假誓的人仍能藉獻祭得贖？Milgrom 指出，妥拉開創了一套道德良心神學：正因犯罪者並未被人間法庭查獲，卻在內心生出罪疚（asham）、主動承認，並先向人間受害者歸還 120% 的賠償，神的憐憫才接納他的贖愆祭公綿羊。向鄰舍作出的水平賠償，是與神垂直復和的絕對前提。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學脈絡",
+          "html_zh": "<p>第 4 與第 5 章從自願敬拜轉向強制性修復（chovah）。不同於 1–3 章按祭牲價值排序，4–5 章按犯罪者的社會位階（大祭司、全會眾、支派官長［nasi］、平民）以及聖所受玷污的嚴重程度加以編排（Gordon J. Wenham, NICOT；Jacob Milgrom, AYB）。Milgrom 劃時代的論點證明，chattat 源自 Piel 詞幹動詞 chitte（「除罪、清除、潔淨」），其運作有如屬靈的潔淨劑：無意間的罪行會產生污穢瘴氣，附著在祭壇與會幕之上，必須藉血進行潔淨（kipper），免得耶和華離棄受玷污的聖所。</p>"
+        },
+        {
+          "heading_zh": "逐節釋義",
+          "html_zh": "<p><span class=\"vref\">4:1–21</span>兩種高度嚴重的誤犯（shegagah）會玷污會幕內部：受膏大祭司（ha-kohen ha-mashiach，4:3–12）的過失，以及以色列全會眾（kol adat Yisrael，4:13–21，由長老按手在公牛頭上）的過失。在這兩種情況下，祭牲的血皆須帶進會幕內，對著幔子（parokhet）彈血七次，並抹在金香壇的四角上；正因血帶進了會幕，祭肉不得由祭司食用（參 6:23［和合本 6:30］），而必須搬到營外潔淨倒灰之處徹底焚燒。</p><p><span class=\"vref\">4:22–35</span>若是支派官長（nasi，4:22–26；留意罕見的開首連接詞 asher，促使拉比 Yochanan ben Zakkai 在 b. Horayot 10b 中讚嘆：「Ashrei［有福了］！一個世代的領袖肯為自己的誤犯獻上贖罪祭，這世代何等有福！」）或普通以色列平民（am ha-aretz，4:27–35）誤犯，污穢僅及於外院的銅祭壇。血只抹在外壇四角上，脂油在壇上焚燒，祭肉隨後由祭司食用（6:19［和合本 6:26］）。每一段落皆以滿有恩典的副歌作結：「祭司要為他贖罪［潔淨］……他必蒙赦免」（we-nislach lo）。</p><p><span class=\"vref\">5:1–13</span>Milgrom 將 5:1–13 命名為「分級贖罪祭」（Graduated Purification Offering，拉比稱之為 qorban oleh we-yored），涵蓋疏忽不作為、延遲察覺或輕率起誓等邊界案例：在法庭誓言下隱瞞見證（5:1）、接觸屍體或人的污穢卻一時遺忘（5:2–3；《西夫拉》［Sifra］將此聯繫至在不潔狀態下進入聖所，即 tum'at miqdash we-qodashaw），或是冒失發誓（5:4）。第 5 節明令獻祭前必須口頭認罪（we-hitwaddah）。出於深切憐憫，祭物可從母綿羊／母山羊（5:6），降級為兩隻飛鳥（5:7–10），再降至不加油也不加乳香的伊法十分之一素細麵（5:11–13），證明對赤貧者而言，連無血的細麵也能達成完全的潔淨與赦免。</p><p><span class=\"vref\">5:14–26</span>贖愆祭（asham，「罪疚／賠償」）處理的是 ma'al（「褻瀆聖物」或「背信干犯」）：無意間誤用聖物（5:14–16）、疑似誤犯卻不自知（5:17–19，即拉比所稱的 asham talui，「懸疑贖愆祭」），以及最引人注目的——蓄意詐欺、偷竊或侵吞寄存之物，並妄指耶和華之名起假誓（5:20–26［英文聖經與和合本為 6:1–7］）。正如 Milgrom（Continental Commentary）所強調的，悔改與良心自責（動詞 asham，「自覺有罪」）能將原本無法靠獻祭贖回的蓄意之罪轉化為可贖之誤犯，前提是犯罪者在向神獻上公綿羊之前，必須先向人間受害者全額歸還所奪之物並另加五分之一罰款（chomesh，即 20%）（參《密西拿・巴瓦卡瑪》［Mishnah Bava Qamma］9:12；太 5:23–24）。</p>"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "LEV:1:1": "Wayyiqra（「祂呼叫」）：抄寫傳統將末尾的 alef 寫作微小字母（alef ze'ira）。拉希（引述《西夫拉》［Sifra］）指出，神每一次向摩西發言之前，皆先有充滿慈愛的呼喚（qeri'ah），與神「偶然遇見」巴蘭（wayyiqar，民 23:4）形成對比。",
+    "LEV:1:2": "Adam ki-yaqriv mikkem qorban（「你們中間若有人獻供物給耶和華」）：動詞（hiqriv）與名詞（qorban）皆源自字根 q-r-v（「親近、帶近」）。拉希觀察到，「從你們中間」（mikkem）置於「供物」之前，表明獻祭者自身的奉獻先於所獻之禮。",
+    "LEV:1:4": "We-samakh yado（「他要按手在燔祭牲的頭上」）：semikhah（單手用力按壓）用以確認祭牲為獻祭者本人的財產與供物（Milgrom, AYB；Levine, JPS），有別於利 16:21 雙手按頭轉移罪孽的禮儀。",
+    "LEV:1:9": "Reach nichoach la-YHWH（「獻與耶和華為馨香的火祭」）：Milgrom 指出，聖經祭司神學將美索不達米亞「餵養飢餓神明」的神話母題去神話化，使升起的煙氣成為神聖悅納的象徵記號。",
+    "LEV:2:13": "Melach berit elohekha（「你神立約的鹽」）：鹽象徵恆久與不朽壞（民 18:19；代下 13:5）；酵與蜜不得燒在壇上，因為發酵象徵腐敗變質。",
+    "LEV:3:1": "Zevach shelamim（「平安祭／安康之祭／致敬的聖禮」）：唯一可由獻祭者及其家人喜樂共享祭肉的甘心動物祭（Milgrom, AYB；Levine, JPS；在《密西拿・祭祀卷》［Mishnah Zevachim］中歸類為 qodashim qallim，「次聖之物」）。",
+    "LEV:4:2": "Nefesh ki-techeta bi-shgagah（「若有人……誤犯了罪」）：shegagah 指無意的過失或疏忽。至於擅敢行事、公然悖逆之罪（be-yad ramah，民 15:30–31），私人贖罪祭（chattat）無法潔淨，必須留待贖罪日（Yom Kippur，利 16 章）處理。",
+    "LEV:4:3": "Le-ashmat ha-am（「使百姓陷在罪裡」）：受膏大祭司的誤犯會直接玷污內層聖所本身，因此必須對著內幔（parokhet）彈血七次，並將血抹在金香壇四角上（4:6–7）。",
+    "LEV:4:20": "We-khupper alaw... we-nislach lo（「祭司要為他贖罪［潔淨］……他必蒙赦免」）：留意 Niphal 神聖被動語態 we-nislach。正如 Samuel Balentine 所指出，祭司執行潔淨禮儀，但唯有神能賜下赦免。",
+    "LEV:5:1": "We-nefesh ki-techeta（「若有人……犯了罪」，包括隱瞞見證、沾染不潔或冒失發誓）：拉比律法（《西夫拉》；《密西拿・剪除卷》［Mishnah Keritot］）將 5:1–13 稱為 qorban oleh we-yored（「升降祭／分級祭」），依經濟能力調整祭物。",
+    "LEV:5:15": "Ki-tim'ol ma'al（「行了詭詐／褻瀆背信」）：ma'al 是祭司傳統的專門術語，指挪用聖物（sancta）或以假誓褻瀆耶和華的名，須獻上贖愆祭公綿羊，並作出 120% 賠償（本金另加五分之一，chomesh）。",
+    "LEV:5:21": "分節註記：馬所拉抄本（MT）與 JPS 譯本將利未記第 5 章結束於 5:26（而基督教英文聖經與和合本則將 5:20–26 編為 6:1–7）。在此，伴隨假誓的蓄意財產詐欺，當犯罪者內心生出悔疚（asham）、認罪並全額歸還本金外加五分之一後，即可獲得贖罪（Milgrom, Continental Commentary）。"
+  }
+}

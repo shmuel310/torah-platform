@@ -1,0 +1,46 @@
+{
+  "id": 27,
+  "title_zh": "懷孕篇（Parashat Tazria）：分娩、潔淨之血與祭司對鱗屑病變（Tzara'at）的診斷",
+  "heroSummary_zh": "利未記 12:1–13:59（共 67 節，תַזְרִיעַ）。逐節神學釋經，結合彩色標記與 OSHB 懸停詞法解析的馬所拉希伯來文及修訂版 JPS 英文對照逐字譯本，融匯批判性希伯來文釋經、死海古卷、古代近東背景與拉比傳統詮釋。",
+  "introHtml_zh": "<div class=\"intro-split\">\n<div class=\"measure\">\n<p>《懷孕篇》（Parashat Tazria，意為「〔婦人若〕懷孕生子／結種」）將潔淨律法的焦點從外在的動物屍體（第 11 章）轉向人類身體本身的邊界（第 12–15 章；Samuel E. Balentine，Interpretation；Dorothea Erbele-Kuster，Body, Gender and Purity in Leviticus 12 and 15）。利未記第十二章以非凡的溫柔框定分娩：產後惡露出血雖帶來禮儀上的不潔、須暫時與聖物區隔，卻絕非罪愆，並以依經濟能力分級的獻祭作結（路加福音 2:22–24 正與此呼應）。利未記第十三章繼而提供一份極為詳盡的臨床—禮儀手冊，指導祭司診斷出現在人體皮膚、頭皮、鬍鬚與織物上的 tzara'at（「鱗屑病變」，傳統譯作「大痲瘋」，但並非現代漢生氏麻風病；Jacob Milgrom，AYB；Baruch A. Levine，JPS）。關鍵在於，全章隻字未提任何罪愆指控，反倒囑咐祭司以七日為期耐心觀察，守護群體在生命與可見死亡表徵之間的分界。</p>\n</div>\n<div>\n<ol class=\"toc-list\">\n<li><a href=\"#p1\">第一部 · 分娩、第八日割禮與產後潔淨禮</a><span class=\"toc-ref\">利 12:1–8</span></li>\n<li><a href=\"#p2\">第二部 · 皮膚、頭皮與衣物鱗屑病變（Tzara'at）的診斷手冊</a><span class=\"toc-ref\">利 13:1–59</span></li>\n</ol>\n</div>\n</div>",
+  "parts": {
+    "p1": {
+      "title_zh": "第一部 · 分娩、第八日割禮與產後潔淨禮",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>為何新手母親要獻上 Chattat？（Milgrom 與拉比觀點對比）</h4>\n<p>由於 b. Niddah 31b 曾納悶獻上 chattat 是否暗示有罪（推測母親可能在分娩劇痛中草率起誓永不再懷孕），Jacob Milgrom 的語文學突破（AYB）便顯得深具轉化意義：chattat 意為「潔淨祭」（purification offering），旨在清除大量失血所帶來的禮儀瘴氣以潔淨聖所，對分娩本身毫無任何道德污名。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>潔淨之血（Demei Tohorah，12:4）</h4>\n<p>Dorothea Erbele-Kuster（Body, Gender and Purity）強調，利未記從未稱血本身為不潔：血乃是生命的所在（利 17:11），既用以潔淨祭壇（利 14；16），也標記生命中最脆弱的生理轉折。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學脈動",
+          "html_zh": "<p>利未記第十二章與第十五章前後呼應，共同將皮膚災病章節（第 13–14 章）框定於中央，顯明祭司潔淨體系關切的是整全的具性別人類身體，男女皆然（Balentine，Interpretation；Erbele-Kuster，Body, Gender and Purity）。這段精煉的八節單元採用標準案例律法句式（以 ki 引出主案生男，12:2；以 im 引出附案生女，12:5；Gordon J. Wenham，NICOT）。</p>"
+        },
+        {
+          "heading_zh": "逐節釋經",
+          "html_zh": "<p><span class=\"vref\">12:1–5</span>生下男孩後，新手母親須守七日等同於經期（niddah）的初級禮儀不潔（12:2），隨後於第八日為男嬰行割禮（12:3）。接著她在「潔淨之血」（demei tohorah，12:4）中家居三十三天（共計四十天），此時她已完全恢復家庭與社群生活，僅須暫停觸摸聖物或進入聖所。若生下女孩，兩段時期皆加倍為十四天加六十六天（共計八十天，12:5）；學者對這組長期備受討論的對稱數字，多將其聯繫至女嬰自身未來具孕育與流血能力的生命潛質，或古代近東的產後習俗（Milgrom，AYB；Levine，JPS）。</p><p><span class=\"vref\">12:6–8</span>潔淨的日子滿了之後，母親須攜帶一隻一歲的羊羔作燔祭（olah），並一隻雛鴿或斑鳩作潔淨祭（chattat；若家境貧寒，則獻兩隻鳥，12:8）。正如 Milgrom 所證明的，此處的 chattat 決定性地證實該詞意為「潔淨祭」（purification offering）而非「贖罪祭」（sin offering）：生育乃是履行神賜給人類的第一項祝福（「生養眾多」，創 1:28），絕非罪惡；然而承載生命之血的大量流失，使母親暫時置身於死亡的門檻邊緣，故於重返聖所之際須行聖所潔淨禮。</p>"
+        }
+      ]
+    },
+    "p2": {
+      "title_zh": "第二部 · 皮膚、頭皮與衣物鱗屑病變（Tzara'at）的診斷手冊",
+      "marginaliaHtml_zh": "<div class=\"marginalia-block\">\n<h4>為何 Tzara'at 象徵死亡？（Milgrom，Continental Commentary）</h4>\n<p>Jacob Milgrom 引述民數記 12:12 亞倫為米利暗所作的禱告（「求你不要使她像那出母腹、半肉已爛的死胎」），以此闡明其象徵意義：皮膚肉眼可見的剝落與枯萎，在視覺上喚起屍體腐爛瓦解的意象。不同於不可見的身體漏症（第 12、15 章），可見的衰敗要求當事人暫時隔離於營外，直到生命與整全重新歸回。</p>\n</div>\n<div class=\"marginalia-block\">\n<h4>利未記第十三章毫無罪愆語彙（Balentine）</h4>\n<p>Samuel Balentine（Interpretation）指出，儘管後期的歷史敘事（米利暗、基哈西、烏西雅）與米德拉什（midrashim）將 tzara'at 與毀謗惡言（lashon ha-ra）掛鉤，利未記第十三章本身對罪或罪咎卻是隻字未提。祭司刻意建立了一套不帶控訴的診斷程序，在靜候患者康復的同時守護群體的聖潔。</p>\n</div>",
+      "exposition": [
+        {
+          "heading_zh": "背景與文學脈動",
+          "html_zh": "<p>利未記第十三章是聖經中最為詳密的診斷分類學，系統性地檢視七類表層病變：初期皮膚腫脹／癬／火斑（第 2–8 節）、慢性 tzara'at（第 9–17 節）、瘡毒（第 18–23 節）、火灼傷（第 24–28 節）、頭皮與鬍鬚的頭疥（neteq，第 29–37 節）、無害的白斑與禿頭（第 38–44 節），以及織物與皮革的黴斑（第 47–59 節）。請留意祭司的角色：他既非行醫治病的大夫，亦非控告病患犯罪的審判官，而是公正客觀的禮儀診斷者，負責看守整全／生命與衰敗／死亡之間的分界（Milgrom，Continental Commentary；Balentine，Interpretation）。</p>"
+        },
+        {
+          "heading_zh": "逐節釋經",
+          "html_zh": "<p><span class=\"vref\">13:1–17</span>祭司察看腫脹（se'et）、癬（sappachat）或火斑（baheret）時，須核對兩項決定性徵候：災病現象窪於皮下，且毛髮變白（13:3）。若徵候尚不明朗，祭司便將其隔離觀察七日（若病灶靜止則再觀察第二個七日，13:4–8），絕不倉促將人逐出群體。耐人尋味的是，若白色斑疹從頭到腳均勻遍布全身且無紅肉外露（13:12–13），祭司反倒宣告他為潔淨，這證實 tzara'at 是活躍瓦解狀態的禮儀徵象，而非單純的醫學傳染病（Wenham，NICOT；Mishnah Negaim 8:1）。</p><p><span class=\"vref\">13:18–44</span>這套審慎的診斷標準同樣適用於已癒合的瘡毒（shechin，13:18–23）、火毒灼傷（mikhvat esh，13:24–28），以及頭上或鬍鬚的頭疥（neteq，13:29–37，以細黃毛及剃除病灶周圍毛髮為特徵）。第 38–44 節明文保護長有暗淡白斑（bohaq）或自然脫髮禿頭（qereach／gibbeach）的人免受社會排擠：「他是潔淨的！」（13:39、40–41）。</p><p><span class=\"vref\">13:45–59</span>唯有在確診活躍性 tzara'at 時，患者才須呈現哀悼者的記號（撕裂衣服、蓬頭散髮、蒙著上唇），呼喊「不潔淨了！不潔淨了！」以示警路人，並獨居於營外（13:45–46；參 b. Moed Qatan 5a 將此呼喊解讀為懇求旁人為其祈求憐憫）。第 47–59 節將完全相同的七日察看程序延伸至羊毛、細麻布或皮件上發綠或發紅的災斑：持續蔓延者須予焚燒，消退者則可撕去患處並兩次洗濯。</p>"
+        }
+      ]
+    }
+  },
+  "notes": {
+    "LEV:12:2": "Ishah ki tazria（「若有婦人懷孕／結種」）：Hiphil 詞幹動詞 tazria 呼應創世記 1:11–12；Erbele-Kuster 指出，這反映古代對女性在受孕過程中具主動貢獻的理解。",
+    "LEV:12:3": "U-va-yom ha-shemini yimmol besar orlato（「第八天，要給嬰孩行割禮」）：創世記 17:12 的立約記號被織入母親七日初級不潔的週期之中（b. Shabbat 132a：割禮凌駕於安息日禁令之上）。",
+    "LEV:12:4": "Bi-dmei tohorah（「在潔淨之血中」）：Milgrom（Continental Commentary）與 Erbele-Kuster 強調此一引人注目的片語：血本身本質上並不污穢；在這三十三天（或六十六天）內，她僅被禁止接觸聖物，並未被隔絕於家庭或婚姻生活之外。",
+    "LEV:12:8": "We-im lo timtza yadah dei seh（「她的力量若不夠獻一隻羊羔」）：體恤貧者的分級寬減條款，容許改獻兩隻斑鳩或兩隻雛鴿（參路加福音 2:24，馬利亞與約瑟在聖殿中所獻的祭）。",
+    "LEV:13:2": "Nega tzara'at（「大痲瘋／鱗屑病變的災病」）：Milgrom（AYB；Continental Commentary）與 Levine（JPS）證實這並非現代漢生氏麻風病（leprosy），因漢生氏病既不會在 7–14 日內痊癒，也不會侵襲羊毛、細麻布與灰泥牆壁；它是一套指稱可見鱗屑／腐蝕災變的禮儀分類。",
+    "LEV:13:12": "We-khissetah ha-tzara'at et kol-or ha-nega... we-tihar ha-kohen（「災病若發遍全身的皮……祭司就要定他為潔淨」）：反直覺的是，全身均勻變白竟獲判為潔淨，因為病變已不再活躍蔓延或破壞身體表面的整全性（Wenham，NICOT）。",
+    "LEV:13:45": "Tame tame yiqra（「他要喊叫說：不潔淨了！不潔淨了！」）：確診的 metzora 採取居喪者的舉止（撕裂衣服、蓬頭散髮、蒙上唇）並獨居營外（13:46），象徵其身處死亡的臨界狀態（參民 12:12）。",
+    "LEV:13:47": "We-ha-beged ki-yihyeh vo nega tzara'at（「染了大痲瘋／鱗屑災病的衣服」）：羊毛、細麻布或皮件上的黴菌斑點或腐蝕，在焚燒或洗濯之前，皆須經歷同樣耐心的七日診斷程序。"
+  }
+}
